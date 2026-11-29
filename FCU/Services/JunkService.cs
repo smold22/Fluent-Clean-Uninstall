@@ -24,8 +24,10 @@ public sealed class JunkService
         return await Task.Run(() =>
         {
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            progress?.Report(new LoadProgress("Поиск остатков удалённых программ…", 30));
-            var found = ScanAppFolders(apps, seen, token, skipInstalled: true);
+            progress?.Report(new LoadProgress("Поиск остатков удалённых программ…", 20));
+            var found = ScanAppFolders(apps, seen, token, skipInstalled: true, includeNested: true);
+            progress?.Report(new LoadProgress("Поиск оставшихся файлов…", 70));
+            found.AddRange(ScanAppFiles(apps, seen, token));
             progress?.Report(new LoadProgress("Готово", 100));
             return found.OrderByDescending(x => x.SizeBytes).ToList();
         }, token);
@@ -160,22 +162,24 @@ public sealed class JunkService
         }, token);
     }
 
+    private static string[] GetScanRoots() =>
+    [
+        Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+        Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Low")
+    ];
+
     private static List<JunkItem> ScanAppFolders(
         IEnumerable<InstalledApp> apps,
         HashSet<string> seen,
         CancellationToken token,
-        bool skipInstalled)
+        bool skipInstalled,
+        bool includeNested = false)
     {
         var found = new List<JunkItem>();
-        var roots = new[]
-        {
-            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
-            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
-            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Low")
-        };
 
         foreach (var app in apps)
         {
@@ -183,28 +187,26 @@ public sealed class JunkService
             var normal = Normalize(app.Name);
             if (normal.Length < 3) continue;
 
-            foreach (var root in roots)
+            foreach (var root in GetScanRoots())
             {
                 if (!Directory.Exists(root)) continue;
                 try
                 {
                     foreach (var dir in Directory.EnumerateDirectories(root))
                     {
-                        var name = Path.GetFileName(dir);
-                        if (!FuzzyMatch(Normalize(name), normal)) continue;
-                        if (!seen.Add(dir)) continue;
-                        if (IsOwnFolder(dir)) continue;
-                        if (skipInstalled && HasUninstallKey(dir)) continue;
+                        AddFolderCandidate(dir, app, normal, seen, skipInstalled, found, token);
+                        if (!includeNested) continue;
 
-                        found.Add(new JunkItem
+                        // Many apps store data as %AppData%\Publisher\AppName.
+                        try
                         {
-                            Path = dir,
-                            Name = name,
-                            Reason = $"Остаток после «{app.Name}»",
-                            SizeBytes = SafeFolderSize(dir, token),
-                            // Only exact name matches are pre-checked; similar folders need a human look.
-                            IsSelected = string.Equals(name.Trim(), app.Name.Trim(), StringComparison.OrdinalIgnoreCase)
-                        });
+                            foreach (var nested in Directory.EnumerateDirectories(dir))
+                                AddFolderCandidate(nested, app, normal, seen, skipInstalled, found, token);
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                        {
+                            Debug.WriteLine($"Nested scan skipped {dir}: {ex.Message}");
+                        }
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -214,6 +216,131 @@ public sealed class JunkService
             }
         }
         return found;
+    }
+
+    private static void AddFolderCandidate(
+        string path, InstalledApp app, string normal, HashSet<string> seen,
+        bool skipInstalled, List<JunkItem> found, CancellationToken token)
+    {
+        var name = Path.GetFileName(path);
+        if (!FuzzyMatch(Normalize(name), normal)) return;
+        if (!seen.Add(path)) return;
+        if (IsOwnFolder(path)) return;
+        if (skipInstalled && HasUninstallKey(path)) return;
+
+        found.Add(new JunkItem
+        {
+            Path = path,
+            Name = name,
+            Reason = $"Остаток после «{app.Name}»",
+            SizeBytes = SafeFolderSize(path, token),
+            // Only exact name matches are pre-checked; similar folders need a human look.
+            IsSelected = ExactName(name, app.Name)
+        });
+    }
+
+    private static List<JunkItem> ScanAppFiles(
+        IEnumerable<InstalledApp> apps, HashSet<string> seen, CancellationToken token)
+    {
+        var found = new List<JunkItem>();
+
+        foreach (var app in apps)
+        {
+            token.ThrowIfCancellationRequested();
+            var normal = Normalize(app.Name);
+            if (normal.Length < 4) continue;
+
+            foreach (var root in GetScanRoots())
+            {
+                if (!Directory.Exists(root)) continue;
+                try
+                {
+                    foreach (var file in Directory.EnumerateFiles(root, "*", SearchOption.TopDirectoryOnly).Take(400))
+                    {
+                        var name = Path.GetFileNameWithoutExtension(file);
+                        if (!FuzzyMatch(Normalize(name), normal)) continue;
+                        if (!seen.Add(file)) continue;
+                        // Never offer FCU's own settings, logs or caches for deletion.
+                        if (Normalize(name) == "fcu") continue;
+
+                        found.Add(new JunkItem
+                        {
+                            Path = file,
+                            Name = Path.GetFileName(file),
+                            Reason = $"Файл после «{app.Name}»",
+                            SizeBytes = SafeFileSize(file),
+                            IsSelected = ExactName(name, app.Name)
+                        });
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    Debug.WriteLine($"File scan skipped {root}: {ex.Message}");
+                }
+            }
+        }
+        return found;
+    }
+
+    private static long SafeFileSize(string path)
+    {
+        try { return new FileInfo(path).Length; }
+        catch { return 0; }
+    }
+
+    private static bool ExactName(string candidate, string appName) =>
+        string.Equals(candidate.Trim(), appName.Trim(), StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Checks whether the app's own uninstall registry entry still exists.
+    /// Used to include uninstalls whose exit code is non-zero but which actually removed the entry.
+    /// </summary>
+    public static bool RegistryKeyStillExists(InstalledApp app)
+    {
+        if (app.Source == AppSource.Store) return false;
+
+        var parts = (app.RegistryPath ?? "").Split('\\');
+        if (parts.Length >= 4)
+        {
+            RegistryHive? hive = parts[0].Equals("HKLM", StringComparison.OrdinalIgnoreCase)
+                ? RegistryHive.LocalMachine
+                : parts[0].Equals("HKCU", StringComparison.OrdinalIgnoreCase)
+                    ? RegistryHive.CurrentUser
+                    : null;
+            var view = parts[1].Equals("Registry32", StringComparison.OrdinalIgnoreCase)
+                ? RegistryView.Registry32
+                : RegistryView.Registry64;
+            var subKey = string.Join('\\', parts.Skip(2));
+
+            if (hive is not null && !string.IsNullOrWhiteSpace(subKey))
+            {
+                try
+                {
+                    using var baseKey = RegistryKey.OpenBaseKey(hive.Value, view);
+                    return baseKey.OpenSubKey(subKey) != null;
+                }
+                catch { /* fall through to the name-based lookup */ }
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(app.RegistryKeyName)) return false;
+        foreach (var hive in new[] { RegistryHive.LocalMachine, RegistryHive.CurrentUser })
+        foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
+        foreach (var path in new[]
+        {
+            @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+            @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"
+        })
+        {
+            try
+            {
+                using var baseKey = RegistryKey.OpenBaseKey(hive, view);
+                using var root = baseKey.OpenSubKey(path);
+                if (root?.OpenSubKey(app.RegistryKeyName) != null) return true;
+            }
+            catch { /* keep looking */ }
+        }
+        return false;
     }
 
     private static bool HasUninstallKey(string folderPath)

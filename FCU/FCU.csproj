@@ -5,9 +5,9 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>BCU.WinUI</RootNamespace>
     <AssemblyName>FCU</AssemblyName>
-    <Version>1.2.0</Version>
-    <AssemblyVersion>1.2.0.0</AssemblyVersion>
-    <FileVersion>1.2.0.0</FileVersion>
+    <Version>1.2.1</Version>
+    <AssemblyVersion>1.2.1.0</AssemblyVersion>
+    <FileVersion>1.2.1.0</FileVersion>
     <AssemblyTitle>Fluent Clean &amp; Uninstall</AssemblyTitle>
     <Product>Fluent Clean &amp; Uninstall</Product>
     <FileDescription>Fluent Clean &amp; Uninstall</FileDescription>

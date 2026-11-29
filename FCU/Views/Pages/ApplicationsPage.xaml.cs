@@ -74,20 +74,23 @@ public sealed partial class ApplicationsPage : Page
         }
         await showing;
 
+        if (App.State.Settings.Current.SearchLeftoversAfterUninstall)
+            await OfferLeftoverCleanupAsync(results, targets);
+
+        // Report errors only after the leftover dialog: a modal message here would
+        // block the automatic post-uninstall scan until the user dismisses it.
         var failures = results.Count(r => !r.Success);
         if (failures > 0)
             await ShowMessage("Удаление завершено с ошибками",
                 $"Не удалось удалить программ: {failures}. Подробности — в журнале окна удаления.", "Понятно");
-
-        if (App.State.Settings.Current.SearchLeftoversAfterUninstall)
-            await OfferLeftoverCleanupAsync(results, targets);
     }
 
     private async Task OfferLeftoverCleanupAsync(
         IReadOnlyList<UninstallResult> results, IReadOnlyList<InstalledApp> targets)
     {
         var removedApps = targets
-            .Where((app, index) => index < results.Count && results[index].Success)
+            .Where((app, index) => index < results.Count &&
+                                   (results[index].Success || !JunkService.RegistryKeyStillExists(app)))
             .ToList();
         if (removedApps.Count == 0) return;
 
