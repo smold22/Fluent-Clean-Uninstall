@@ -12,6 +12,25 @@ namespace BCU.WinUI.Services;
 /// </summary>
 public sealed class JunkService
 {
+    /// <summary>
+    /// Searches only for folders left by apps that have just been uninstalled.
+    /// Folders with a still-existing uninstaller registry key are skipped.
+    /// </summary>
+    public async Task<List<JunkItem>> FindLeftoversAsync(
+        IReadOnlyCollection<InstalledApp> apps,
+        IProgress<LoadProgress>? progress = null,
+        CancellationToken token = default)
+    {
+        return await Task.Run(() =>
+        {
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            progress?.Report(new LoadProgress("Поиск остатков удалённых программ…", 30));
+            var found = ScanAppFolders(apps, seen, token, skipInstalled: true);
+            progress?.Report(new LoadProgress("Готово", 100));
+            return found.OrderByDescending(x => x.SizeBytes).ToList();
+        }, token);
+    }
+
     public async Task<List<JunkItem>> ScanAsync(
         IReadOnlyCollection<InstalledApp> apps,
         IProgress<LoadProgress>? progress = null,
@@ -23,48 +42,7 @@ public sealed class JunkService
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             progress?.Report(new LoadProgress("Поиск остатков приложений…", 20));
-            var roots = new[]
-            {
-                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
-                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
-                Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Low")
-            };
-
-            foreach (var app in apps)
-            {
-                token.ThrowIfCancellationRequested();
-                var normal = Normalize(app.Name);
-                if (normal.Length < 3) continue;
-
-                foreach (var root in roots)
-                {
-                    if (!Directory.Exists(root)) continue;
-                    try
-                    {
-                        foreach (var dir in Directory.EnumerateDirectories(root))
-                        {
-                            var name = Path.GetFileName(dir);
-                            if (!FuzzyMatch(Normalize(name), normal)) continue;
-                            if (!seen.Add(dir)) continue;
-
-                            found.Add(new JunkItem
-                            {
-                                Path = dir,
-                                Name = name,
-                                Reason = $"Остаток после «{app.Name}»",
-                                SizeBytes = SafeFolderSize(dir, token)
-                            });
-                        }
-                    }
-                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                    {
-                        Debug.WriteLine($"Junk scan skipped {root}: {ex.Message}");
-                    }
-                }
-            }
+            found.AddRange(ScanAppFolders(apps, seen, token, skipInstalled: false));
 
             progress?.Report(new LoadProgress("Поиск временных файлов…", 70));
             foreach (var temp in new[]
@@ -182,6 +160,62 @@ public sealed class JunkService
         }, token);
     }
 
+    private static List<JunkItem> ScanAppFolders(
+        IEnumerable<InstalledApp> apps,
+        HashSet<string> seen,
+        CancellationToken token,
+        bool skipInstalled)
+    {
+        var found = new List<JunkItem>();
+        var roots = new[]
+        {
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Low")
+        };
+
+        foreach (var app in apps)
+        {
+            token.ThrowIfCancellationRequested();
+            var normal = Normalize(app.Name);
+            if (normal.Length < 3) continue;
+
+            foreach (var root in roots)
+            {
+                if (!Directory.Exists(root)) continue;
+                try
+                {
+                    foreach (var dir in Directory.EnumerateDirectories(root))
+                    {
+                        var name = Path.GetFileName(dir);
+                        if (!FuzzyMatch(Normalize(name), normal)) continue;
+                        if (!seen.Add(dir)) continue;
+                        if (IsOwnFolder(dir)) continue;
+                        if (skipInstalled && HasUninstallKey(dir)) continue;
+
+                        found.Add(new JunkItem
+                        {
+                            Path = dir,
+                            Name = name,
+                            Reason = $"Остаток после «{app.Name}»",
+                            SizeBytes = SafeFolderSize(dir, token),
+                            // Only exact name matches are pre-checked; similar folders need a human look.
+                            IsSelected = string.Equals(name.Trim(), app.Name.Trim(), StringComparison.OrdinalIgnoreCase)
+                        });
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    Debug.WriteLine($"Junk scan skipped {root}: {ex.Message}");
+                }
+            }
+        }
+        return found;
+    }
+
     private static bool HasUninstallKey(string folderPath)
     {
         var name = Path.GetFileName(folderPath.TrimEnd(Path.DirectorySeparatorChar));
@@ -209,11 +243,34 @@ public sealed class JunkService
         return new string(chars);
     }
 
-    private static bool FuzzyMatch(string candidate, string appName) =>
-        candidate.Length >= 3 &&
-        (candidate.Contains(appName) || appName.Contains(candidate) ||
-         (candidate.Length > 6 && appName.Length > 6 &&
-          candidate[..6].Equals(appName[..6], StringComparison.OrdinalIgnoreCase)));
+    private static bool FuzzyMatch(string candidate, string appName)
+    {
+        if (candidate.Length < 4 || appName.Length < 4) return false;
+
+        // Very short names such as "FCU" must not match every app starting with them.
+        var shorter = Math.Min(candidate.Length, appName.Length);
+        var longer = Math.Max(candidate.Length, appName.Length);
+        var contained = candidate.Contains(appName) || appName.Contains(candidate);
+        if (contained && shorter >= 6 && (double)shorter / longer >= 0.5) return true;
+
+        return candidate.Length > 6 && appName.Length > 6 &&
+               candidate[..6].Equals(appName[..6], StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsOwnFolder(string path)
+    {
+        var full = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar);
+        var candidates = new[]
+        {
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FCU"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FCU"),
+            AppContext.BaseDirectory
+        };
+        return candidates
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Any(x => string.Equals(full, Path.GetFullPath(x).TrimEnd(Path.DirectorySeparatorChar),
+                StringComparison.OrdinalIgnoreCase));
+    }
 
     private static long SafeFolderSize(string path, CancellationToken token)
     {

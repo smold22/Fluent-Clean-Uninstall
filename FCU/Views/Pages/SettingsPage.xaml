@@ -93,10 +93,13 @@
                         <ToggleSwitch Header="Использовать тихий режим деинсталлятора"
                                       IsOn="{x:Bind Settings.SilentUninstall, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
+                        <ToggleSwitch Header="Искать остатки после удаления программы"
+                                      IsOn="{x:Bind Settings.SearchLeftoversAfterUninstall, Mode=TwoWay}"
+                                      Toggled="Setting_Changed" />
                         <muxc:NumberBox x:Name="ConcurrencyBox" Header="Одновременных деинсталляторов"
                                         Minimum="1" Maximum="8" SpinButtonPlacementMode="Compact"
                                         Width="220" HorizontalAlignment="Left" ValueChanged="Concurrency_Changed" />
-                        <TextBlock Text="Тихий режим поддерживается не всеми деинсталляторами — в этом случае откроется обычное окно удаления."
+                        <TextBlock Text="Тихий режим поддерживается не всеми деинсталляторами — в этом случае откроется обычное окно удаления. После успешного удаления FCU ищет оставшиеся файлы и папки и предлагает удалить только отмеченное; при желании перед удалением создаётся ZIP-копия."
                                    Opacity="0.7" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>

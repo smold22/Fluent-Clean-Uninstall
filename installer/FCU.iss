@@ -1,5 +1,5 @@
 #define MyAppName "Fluent Clean & Uninstall"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "smold22"
 #define MyAppExeName "FCU.exe"
 #define PublishDir "..\publish"

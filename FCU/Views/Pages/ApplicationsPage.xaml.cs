@@ -54,6 +54,10 @@ public sealed partial class ApplicationsPage : Page
             if (await confirm.ShowAsync() != ContentDialogResult.Primary) return;
         }
 
+        // Snapshot before uninstalling: removed apps disappear from the list, but their
+        // names are still needed to look for leftover files afterwards.
+        var targets = ViewModel.Apps.Where(a => a.IsSelected).ToList();
+
         var progress = new UninstallProgressDialog { XamlRoot = XamlRoot };
         var showing = progress.ShowAsync();
         List<UninstallResult> results;
@@ -64,6 +68,9 @@ public sealed partial class ApplicationsPage : Page
         finally
         {
             progress.Complete();
+            // The dialog closes by itself so the leftover scan can start immediately.
+            await Task.Delay(700);
+            try { progress.Hide(); } catch { /* already closed by the user */ }
         }
         await showing;
 
@@ -71,6 +78,23 @@ public sealed partial class ApplicationsPage : Page
         if (failures > 0)
             await ShowMessage("Удаление завершено с ошибками",
                 $"Не удалось удалить программ: {failures}. Подробности — в журнале окна удаления.", "Понятно");
+
+        if (App.State.Settings.Current.SearchLeftoversAfterUninstall)
+            await OfferLeftoverCleanupAsync(results, targets);
+    }
+
+    private async Task OfferLeftoverCleanupAsync(
+        IReadOnlyList<UninstallResult> results, IReadOnlyList<InstalledApp> targets)
+    {
+        var removedApps = targets
+            .Where((app, index) => index < results.Count && results[index].Success)
+            .ToList();
+        if (removedApps.Count == 0) return;
+
+        var dialog = new LeftoversAfterUninstallDialog(removedApps) { XamlRoot = XamlRoot };
+        await dialog.ShowAsync();
+        if (!string.IsNullOrWhiteSpace(dialog.ResultMessage))
+            await ShowMessage("Очистка остатков", dialog.ResultMessage, "Понятно");
     }
 
     private async void Wizard_Click(object sender, RoutedEventArgs e)

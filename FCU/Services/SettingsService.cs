@@ -13,6 +13,7 @@ public sealed class AppSettings
     public bool MeasureInstallFolders { get; set; } = true;
     public bool ConfirmUninstall { get; set; } = true;
     public bool SilentUninstall { get; set; } = true;
+    public bool SearchLeftoversAfterUninstall { get; set; } = true;
     public int MaxConcurrentUninstalls { get; set; } = 1;
     public bool ShowProtected { get; set; }
     public bool WelcomeShown { get; set; }
