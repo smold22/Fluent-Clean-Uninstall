@@ -3,18 +3,17 @@ namespace FluentCleaner.Services;
 // All my external URLs in one place
 public static class AppLinks
 {
-    public const string GitHub        = "https://github.com/builtbybel/FluentCleaner";
-    public const string LatestRelease = "https://github.com/builtbybel/FluentCleaner/releases/latest";
-    public const string Issues        = "https://github.com/builtbybel/FluentCleaner/issues";
+    public const string GitHub        = "https://github.com/smold22/FluentCleaner";
+    public const string LatestRelease = "https://github.com/smold22/FluentCleaner/releases/latest";
+    public const string Issues        = "https://github.com/smold22/FluentCleaner/issues";
     public const string Donate        = "https://www.paypal.com/donate/?hosted_button_id=99X8UQJQP96WN";
     public const string KoFi          = "https://ko-fi.com/builtbybel";
-    public const string Faq           = "https://github.com/builtbybel/FluentCleaner/blob/main/README.md#faq";
+    public const string Faq           = "https://github.com/smold22/FluentCleaner#readme";
     public const string IconCredit    = "https://github.com/naderi";
-    public const string Site          = "https://builtbybel.github.io/FluentCleaner/";
+    public const string Site          = "https://github.com/smold22/FluentCleaner";
 
-    // The page compares what it is told against versions.json and offers the download.
-    public static string CreateUpdateUrl(string edition, string version) =>
-        $"{Site}?edition={Uri.EscapeDataString(edition)}&version={Uri.EscapeDataString(version)}";
+    // Updates are published in our own GitHub releases, not on the upstream site.
+    public static string CreateUpdateUrl(string edition, string version) => LatestRelease;
 
     public static string CreatePayPalDonationUrl(int amount, string currency)
     {
