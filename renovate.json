@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
 
-  "description": "Renovate manages all dependencies for FluentCleaner: NuGet packages and GitHub Actions.",
+  "description": "Renovate manages all dependencies for FCU: NuGet packages and GitHub Actions.",
 
   "extends": ["config:recommended"],
 

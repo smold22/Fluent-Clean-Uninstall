@@ -1,0 +1,67 @@
+<Page
+    x:Class="BCU.WinUI.Views.Pages.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Spacing="14" MaxWidth="760" HorizontalAlignment="Left" Padding="0,0,16,24">
+            <TextBlock Text="Fluent Clean &amp;&amp; Uninstall" FontSize="28" FontWeight="SemiBold" />
+            <TextBlock Text="FCU • порт интерфейса на WinUI 3 • русская сборка" Opacity="0.75" />
+            <TextBlock x:Name="VersionText" Opacity="0.75" />
+            <TextBlock TextWrapping="Wrap" Text="Утилита для массового удаления программ. Показывает список установленного ПО, позволяет искать, сортировать, просматривать свойства, запускать собственные деинсталляторы, находить остатки и управлять автозагрузкой." />
+            <HyperlinkButton Content="https://github.com/smold22/FluentCleaner"
+                             NavigateUri="https://github.com/smold22/FluentCleaner" Padding="0" />
+
+            <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Основа проекта" FontWeight="SemiBold" />
+                    <TextBlock Text="Bulk Crap Uninstaller — Klocman и участники (Apache-2.0)." TextWrapping="Wrap" Opacity="0.8" />
+                    <HyperlinkButton Content="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller"
+                                     NavigateUri="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller" />
+                </StackPanel>
+            </Border>
+
+            <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Что реализовано в порте" FontWeight="SemiBold" />
+                    <TextBlock Text="Список программ с поиском и сортировкой • мастер удаления • окно хода удаления • свойства с сертификатом • поиск остатков с архивацией • режим правил Winapp2 с исключениями • менеджер автозагрузки • инструменты экспорта и буфера обмена • настройки • мастер первого запуска." TextWrapping="Wrap" Opacity="0.8" />
+                </StackPanel>
+            </Border>
+
+            <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Интеграция и лицензии" FontWeight="SemiBold" />
+                    <TextBlock Text="Парсер, движок очистки и база правил Winapp2 портированы из FluentCleaner (MIT, Copyright (c) 2026 A Belim app creation)." TextWrapping="Wrap" Opacity="0.8" />
+                    <TextBlock Text="Winapp2.ini — оригинальная работа проекта Winapp2, лицензия CC BY-SA 4.0. Текст атрибуции находится в Resources\Winapp2-LICENSE.txt." TextWrapping="Wrap" Opacity="0.8" />
+                    <HyperlinkButton Content="https://github.com/MoscaDotTo/Winapp2"
+                                     NavigateUri="https://github.com/MoscaDotTo/Winapp2" />
+                    <HyperlinkButton Content="https://github.com/smold22/FluentCleaner"
+                                     NavigateUri="https://github.com/smold22/FluentCleaner" />
+                    <TextBlock Text="Иконка приложения от naderi (из Fluent Cleaner)." TextWrapping="Wrap" Opacity="0.8" />
+                    <HyperlinkButton Content="https://github.com/naderi"
+                                     NavigateUri="https://github.com/naderi" />
+                </StackPanel>
+            </Border>
+
+            <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Обновление программы" FontWeight="SemiBold" />
+                    <TextBlock Text="Проверяет последний выпуск в этом репозитории. Обновление — скачивание портативной сборки; установка не требуется."
+                               TextWrapping="Wrap" Opacity="0.8" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="CheckUpdateButton" Content="Проверить обновления" Click="CheckUpdate_Click" />
+                        <HyperlinkButton Content="Все выпуски"
+                                         NavigateUri="https://github.com/smold22/FluentCleaner/releases" />
+                    </StackPanel>
+                    <TextBlock x:Name="UpdateStatusText" TextWrapping="Wrap" Opacity="0.8" />
+                    <HyperlinkButton x:Name="ReleaseLink" Content="Открыть выпуск" Visibility="Collapsed" />
+                    <HyperlinkButton x:Name="DownloadLink" Content="Скачать сборку" Visibility="Collapsed" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

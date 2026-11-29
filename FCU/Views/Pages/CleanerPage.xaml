@@ -1,0 +1,207 @@
+<Page
+    x:Class="BCU.WinUI.Views.Pages.CleanerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:models="using:BCU.WinUI.Models">
+
+    <Page.Resources>
+        <Style x:Key="CompactListItem" TargetType="ListViewItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+    </Page.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <CommandBar Grid.Row="0" DefaultLabelPosition="Right" OverflowButtonVisibility="Auto">
+            <AppBarButton Icon="Refresh" Label="Обновить правила" Command="{x:Bind ViewModel.ReloadCommand}" />
+            <AppBarButton Icon="SelectAll" Label="Выбрать все" Command="{x:Bind ViewModel.SelectAllCommand}" />
+            <AppBarButton Icon="ClearSelection" Label="Снять все" Command="{x:Bind ViewModel.SelectNoneCommand}" />
+            <AppBarButton Icon="Accept" Label="По умолчанию" Command="{x:Bind ViewModel.SelectDefaultCommand}" />
+            <AppBarSeparator />
+            <AppBarButton Icon="Find" Label="Анализировать" Command="{x:Bind ViewModel.AnalyzeCommand}" />
+            <AppBarButton Icon="Delete" Label="Очистить" Click="Clean_Click" />
+            <AppBarButton Icon="Cancel" Label="Отмена" Command="{x:Bind ViewModel.CancelCommand}" />
+            <CommandBar.Content>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,12,0">
+                    <TextBox x:Name="SearchBox" Width="240" PlaceholderText="Поиск правил и категорий"
+                             TextChanged="Search_Changed" AutomationProperties.Name="Поиск правил" />
+                    <TextBlock Text="{x:Bind ViewModel.SelectedRulesCount, Mode=OneWay}" VerticalAlignment="Center"
+                               AutomationProperties.Name="Выбрано правил" />
+                </StackPanel>
+            </CommandBar.Content>
+        </CommandBar>
+
+        <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Warning" Margin="0,8,0,8"
+                      Title="Проверьте список вручную"
+                      Message="Удаляются только отмеченные объекты. Правила Winapp2 могут удалять данные программ, поэтому сначала сохраните нужные файлы." />
+
+        <!-- Дерево категорий и записей Winapp2 -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*">
+            <Border Grid.Column="0" Padding="10"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <TextBlock Grid.Row="0" Text="Правила Winapp2" FontSize="17" FontWeight="SemiBold"
+                               TextWrapping="Wrap" Margin="0,0,0,4" />
+                    <TextBlock Grid.Row="1" Text="{x:Bind ViewModel.RulesStatusText, Mode=OneWay}"
+                               FontSize="12" Opacity="0.75" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="0,0,12,0">
+                        <ItemsControl ItemsSource="{x:Bind ViewModel.Categories, Mode=OneWay}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:CleanerCategoryItem">
+                                    <StackPanel>
+                                        <Button Command="{x:Bind ToggleCommand}"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Stretch"
+                                                Padding="0" BorderThickness="0"
+                                                AutomationProperties.Name="{x:Bind Name}"
+                                                Background="Transparent">
+                                            <Button.ContextFlyout>
+                                                <MenuFlyout>
+                                                    <MenuFlyoutItem Text="Выбрать все" Command="{x:Bind SelectAllCommand}" />
+                                                    <MenuFlyoutItem Text="Снять все" Command="{x:Bind SelectNoneCommand}" />
+                                                    <MenuFlyoutItem Text="По умолчанию" Command="{x:Bind SelectDefaultsCommand}" />
+                                                    <MenuFlyoutSeparator />
+                                                    <MenuFlyoutItem Text="Анализировать категорию" Tag="{x:Bind}"
+                                                                    Click="CategoryAnalyze_Click" />
+                                                    <MenuFlyoutItem Text="Очистить категорию" Tag="{x:Bind}"
+                                                                    Click="CategoryClean_Click" />
+                                                </MenuFlyout>
+                                            </Button.ContextFlyout>
+                                            <Grid Padding="4,2,2,2" ColumnDefinitions="18,*,Auto" MinHeight="28">
+                                                <TextBlock Grid.Column="0" Text="{x:Bind Chevron, Mode=OneWay}"
+                                                           VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontSize="13"
+                                                           FontWeight="SemiBold" TextWrapping="Wrap"
+                                                           VerticalAlignment="Center"
+                                                           ToolTipService.ToolTip="{x:Bind Name}" />
+                                                <TextBlock Grid.Column="2" Text="{x:Bind CountsText, Mode=OneWay}"
+                                                           FontSize="12" Opacity="0.7" VerticalAlignment="Center"
+                                                           Margin="6,0,2,0" />
+                                            </Grid>
+                                        </Button>
+
+                                        <ItemsControl ItemsSource="{x:Bind Entries}"
+                                                      Visibility="{x:Bind IsExpanded, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                                      Margin="20,0,0,0">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="models:CleanerEntryItem">
+                                                    <Grid ColumnDefinitions="3,*,Auto" Padding="0,2,2,2" MinHeight="30">
+                                                        <Grid.ContextFlyout>
+                                                            <MenuFlyout>
+                                                                <MenuFlyoutItem Text="Анализировать правило" Tag="{x:Bind}"
+                                                                                Click="EntryAnalyze_Click" />
+                                                                <MenuFlyoutItem Text="Очистить правило" Tag="{x:Bind}"
+                                                                                Click="EntryClean_Click" />
+                                                                <MenuFlyoutItem Text="Показать исходник правила" Tag="{x:Bind}"
+                                                                                Click="EntrySource_Click" />
+                                                            </MenuFlyout>
+                                                        </Grid.ContextFlyout>
+                                                        <Rectangle Grid.Column="0" Width="3" Height="18" RadiusX="1.5" RadiusY="1.5"
+                                                                   Fill="{ThemeResource AccentFillColorDefaultBrush}"
+                                                                   VerticalAlignment="Center"
+                                                                   Visibility="{x:Bind IsSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                                        <CheckBox Grid.Column="1" MinWidth="0" MinHeight="0" Margin="6,0,0,0"
+                                                                  Padding="6,0,0,0" VerticalAlignment="Center"
+                                                                  IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                                                  Checked="EntryCheck_Changed" Unchecked="EntryCheck_Changed"
+                                                                  AutomationProperties.Name="{x:Bind Name}"
+                                                                  ToolTipService.ToolTip="{x:Bind Warning}">
+                                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                                <FontIcon Glyph="&#xE7BA;" FontSize="11" Foreground="#E8903C"
+                                                                          VerticalAlignment="Center"
+                                                                          Visibility="{x:Bind HasWarning, Converter={StaticResource BoolToVisibility}}" />
+                                                                <TextBlock Text="{x:Bind ShortName}" FontSize="12"
+                                                                           TextWrapping="Wrap" VerticalAlignment="Center"
+                                                                           ToolTipService.ToolTip="{x:Bind Name}" />
+                                                            </StackPanel>
+                                                        </CheckBox>
+                                                        <TextBlock Grid.Column="2" Text="{x:Bind SizeText, Mode=OneWay}"
+                                                                   FontSize="11" Opacity="0.75" VerticalAlignment="Center"
+                                                                   Margin="6,0,4,0" TextWrapping="Wrap" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Результаты анализа -->
+            <Border Grid.Column="1" Padding="10" Margin="8,0,0,0"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" CornerRadius="8">
+                <Grid RowDefinitions="Auto,Auto,*,Auto">
+                    <TextBlock Grid.Row="0" Text="Найденные объекты" FontSize="17" FontWeight="SemiBold"
+                               TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Grid Grid.Row="1" ColumnDefinitions="36,*,Auto" Margin="8,0,16,0"
+                          Padding="0,0,0,6" BorderThickness="0,0,0,1"
+                          BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                        <Button Grid.Column="1" Content="Путь"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                Padding="0" Background="Transparent" BorderThickness="0" />
+                        <Button Grid.Column="2" Content="Размер"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Right"
+                                Padding="0" Background="Transparent" BorderThickness="0" />
+                    </Grid>
+                    <ListView Grid.Row="2" x:Name="ResultsList" ItemsSource="{x:Bind ViewModel.Results, Mode=OneWay}"
+                              SelectionMode="None" ItemContainerStyle="{StaticResource CompactListItem}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:CleanerResultLine">
+                                <Grid ColumnDefinitions="36,*,Auto" Padding="8,4,16,4" MinHeight="52"
+                                      DoubleTapped="ResultRow_DoubleTapped">
+                                    <Grid.ContextFlyout>
+                                        <MenuFlyout>
+                                            <MenuFlyoutItem Text="Исключить файл" Tag="{x:Bind Path}"
+                                                            Click="ExcludeFile_Click" />
+                                            <MenuFlyoutItem Text="Исключить папку" Tag="{x:Bind Path}"
+                                                            Click="ExcludeFolder_Click" />
+                                        </MenuFlyout>
+                                    </Grid.ContextFlyout>
+                                    <CheckBox Grid.Column="0" MinWidth="0" IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                              Click="ResultSelection_Changed"
+                                              AutomationProperties.Name="{x:Bind Path}" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Path}" TextWrapping="Wrap" FontSize="12"
+                                                   ToolTipService.ToolTip="{x:Bind Path}" />
+                                        <TextBlock Text="{x:Bind EntryName}" FontSize="11" Opacity="0.65"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <TextBlock Text="{x:Bind Kind}" FontSize="11" Opacity="0.7" />
+                                        <TextBlock Text="{x:Bind SizeText}" FontSize="12" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <TextBlock Grid.Row="3" Text="{x:Bind ViewModel.CurrentEntryDetails, Mode=OneWay}"
+                               TextWrapping="Wrap" FontSize="12" Opacity="0.75" Margin="0,8,0,0" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,8,0,0" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
+                <muxc:ProgressBar Width="180" Maximum="100" Value="{x:Bind ViewModel.Progress, Mode=OneWay}"
+                                  Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" TextWrapping="Wrap"
+                           VerticalAlignment="Center" Opacity="0.8" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" Opacity="0.8" TextWrapping="Wrap">
+                <Run Text="Выбрано: " /><Run Text="{x:Bind ViewModel.SelectedResultCount, Mode=OneWay}" />
+                <Run Text=" • " /><Run Text="{x:Bind ViewModel.SelectedResultSizeText, Mode=OneWay}" />
+            </TextBlock>
+        </Grid>
+    </Grid>
+</Page>

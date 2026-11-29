@@ -1,0 +1,88 @@
+<Page
+    x:Class="BCU.WinUI.Views.Pages.StartupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    xmlns:models="using:BCU.WinUI.Models">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <CommandBar Grid.Row="0" DefaultLabelPosition="Right" OverflowButtonVisibility="Auto">
+            <AppBarButton Icon="Refresh" Label="Обновить" Click="Refresh_Click" />
+            <AppBarButton Icon="Add" Label="Добавить" Click="Add_Click" />
+            <AppBarSeparator />
+            <AppBarButton Label="Включить" Click="Enable_Click">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE711;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarButton Label="Отключить" Click="Disable_Click">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE72E;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarButton Icon="Delete" Label="Удалить" Click="Remove_Click" />
+            <AppBarSeparator />
+            <AppBarButton Icon="Globe" Label="Открыть" Click="Open_Click" />
+            <AppBarButton Icon="Play" Label="Запустить" Click="Run_Click" />
+            <AppBarButton Icon="Save" Label="Резервная копия" Click="Backup_Click" />
+            <AppBarButton Icon="Download" Label="Экспорт" Click="Export_Click" />
+            <CommandBar.Content>
+                <TextBox x:Name="SearchBox" Width="260" Margin="0,0,12,0"
+                         PlaceholderText="Поиск по названию или команде…" TextChanged="Search_Changed" />
+            </CommandBar.Content>
+        </CommandBar>
+
+        <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Informational" Margin="0,8,0,0"
+                      Title="Изменения сразу влияют на автозагрузку Windows"
+                      Message="Отключение записи сохраняет её в хранилище StartupApproved — вернуть её можно кнопкой «Включить»." />
+
+        <Grid Grid.Row="2" Margin="0,12,0,0" RowDefinitions="Auto,*">
+            <Grid Margin="8,0,16,0" Padding="0,0,0,6" BorderThickness="0,0,0,1"
+                  BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                  ColumnDefinitions="42,2.2*,1.9*,1.1*">
+                <Button Grid.Column="1" Content="Название и источник" Tag="Name" Click="Sort_Click"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        Padding="0" Background="Transparent" BorderThickness="0"
+                        ToolTipService.ToolTip="Название записи; ниже — откуда она прочитана: реестр или папка автозагрузки" />
+                <Button Grid.Column="2" Content="Команда запуска" Tag="Command" Click="Sort_Click"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        Padding="0" Background="Transparent" BorderThickness="0"
+                        ToolTipService.ToolTip="Программа и аргументы, которые Windows выполняет при входе" />
+                <Button Grid.Column="3" Content="Путь / раздел реестра" Tag="Path" Click="Sort_Click"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        Padding="0" Background="Transparent" BorderThickness="0"
+                        ToolTipService.ToolTip="Путь к ярлыку или раздел реестра, где хранится запись" />
+            </Grid>
+
+            <ListView x:Name="StartupList" Grid.Row="1" SelectionMode="Multiple">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0" />
+                        <Setter Property="MinHeight" Value="0" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:StartupItem">
+                        <Grid ColumnDefinitions="42,2.2*,1.9*,1.1*" Padding="8,4,16,4" MinHeight="52">
+                            <CheckBox Grid.Column="0" IsChecked="{x:Bind IsEnabled, Mode=TwoWay}"
+                                      Click="Enabled_Click" MinWidth="0" ToolTipService.ToolTip="Включено в автозагрузке" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{x:Bind Source}" FontSize="12" Opacity="0.6" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{x:Bind Command}" VerticalAlignment="Center"
+                                       TextWrapping="Wrap" Opacity="0.85" />
+                            <TextBlock Grid.Column="3" Text="{x:Bind RegistryPath}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" Opacity="0.6" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+
+        <TextBlock x:Name="Status" Grid.Row="3" Margin="0,8,0,0" Opacity="0.8" />
+    </Grid>
+</Page>

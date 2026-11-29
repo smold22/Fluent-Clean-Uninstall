@@ -1,0 +1,24 @@
+<ContentDialog
+    x:Class="BCU.WinUI.Views.Dialogs.WelcomeDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Добро пожаловать в Fluent Clean &amp;&amp; Uninstall"
+    PrimaryButtonText="Далее"
+    CloseButtonText="Пропустить"
+    DefaultButton="Primary"
+    MinWidth="560">
+
+    <Grid MinWidth="520" MinHeight="240">
+        <StackPanel x:Name="Page1" Spacing="10">
+            <TextBlock Text="WinUI 3-интерфейс" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap" Text="Это современная версия интерфейса BcUninstaller. Приложение показывает установленные программы и запускает их собственные деинсталляторы — файлы удаляются только после вашего подтверждения." />
+            <TextBlock TextWrapping="Wrap" Text="Старый WinForms-интерфейс остался в репозитории и не используется этой сборкой." Opacity="0.75" />
+        </StackPanel>
+        <StackPanel x:Name="Page2" Spacing="12" Visibility="Collapsed">
+            <TextBlock Text="Первый запуск" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock TextWrapping="Wrap" Text="Можно сразу включить приложения Microsoft Store и измерение размеров папок. Это настройки, их всегда можно изменить позже." />
+            <CheckBox x:Name="StoreOption" Content="Учитывать приложения Microsoft Store" IsChecked="True" />
+            <CheckBox x:Name="SizeOption" Content="Измерять размер папок установки" IsChecked="True" />
+        </StackPanel>
+    </Grid>
+</ContentDialog>

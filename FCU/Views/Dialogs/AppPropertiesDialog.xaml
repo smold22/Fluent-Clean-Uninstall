@@ -1,0 +1,53 @@
+<ContentDialog
+    x:Class="BCU.WinUI.Views.Dialogs.AppPropertiesDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    Title="Свойства программы"
+    PrimaryButtonText="Изменить"
+    SecondaryButtonText="Удалить"
+    CloseButtonText="Закрыть"
+    DefaultButton="Close"
+    MinWidth="560"
+    MaxHeight="760">
+
+    <ScrollViewer>
+        <StackPanel Spacing="12" MinWidth="520">
+            <TextBlock Text="{x:Bind App.Name, Mode=OneWay}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="170,*">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Издатель:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind App.Publisher, Mode=OneWay}" TextWrapping="Wrap" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Версия:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind App.Version, Mode=OneWay}" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата установки:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind App.InstallDate, Mode=OneWay}" />
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Размер:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind App.SizeText, Mode=OneWay}" />
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Разрядность:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind App.ArchitectureText, Mode=OneWay}" />
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="Папка установки:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind App.InstallLocation, Mode=OneWay}" TextWrapping="Wrap" />
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Команда удаления:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Bind App.UninstallString, Mode=OneWay}" TextWrapping="Wrap" />
+                <TextBlock Grid.Row="7" Grid.Column="0" Text="Тихая команда:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="7" Grid.Column="1" Text="{x:Bind App.QuietUninstallString, Mode=OneWay}" TextWrapping="Wrap" />
+                <TextBlock Grid.Row="8" Grid.Column="0" Text="Раздел реестра:" FontWeight="SemiBold" />
+                <TextBlock Grid.Row="8" Grid.Column="1" Text="{x:Bind App.RegistryPath, Mode=OneWay}" TextWrapping="Wrap" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Открыть папку" Click="OpenFolder_Click" />
+                <Button Content="Копировать команду" Click="CopyCommand_Click" />
+                <Button Content="Открыть реестр" Click="OpenRegistry_Click" />
+            </StackPanel>
+
+            <muxc:Expander Header="Сведения о файле и сертификате" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="FileInfoText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="CertificateText" TextWrapping="Wrap" Opacity="0.8" />
+                </StackPanel>
+            </muxc:Expander>
+
+            <Button Content="Сохранить отчёт в файл" Click="SaveReport_Click" HorizontalAlignment="Left" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

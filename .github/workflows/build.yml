@@ -5,18 +5,15 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build (${{ matrix.platform }})
+    name: Build (x64)
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: [x64, arm64]
 
     steps:
       - name: Checkout
@@ -28,7 +25,17 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore FluentCleaner/FluentCleaner.csproj -p:Platform=${{ matrix.platform }}
+        run: dotnet restore FCU/FCU.csproj -p:Platform=x64
 
       - name: Build
-        run: dotnet build FluentCleaner/FluentCleaner.csproj --configuration Release --no-restore -p:Platform=${{ matrix.platform }}
+        run: dotnet build FCU/FCU.csproj --configuration Release --no-restore -p:Platform=x64
+
+      - name: Publish portable build
+        run: dotnet publish FCU/FCU.csproj --configuration Release --no-restore -p:Platform=x64 -r win-x64 --self-contained false -o publish
+
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FCU-win-x64
+          path: publish/
+          if-no-files-found: error

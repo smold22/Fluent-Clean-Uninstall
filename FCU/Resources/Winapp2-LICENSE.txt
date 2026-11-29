@@ -1,0 +1,15 @@
+Winapp2.ini attribution
+=======================
+
+This application includes the Winapp2.ini rule database obtained from
+https://github.com/MoscaDotTo/Winapp2
+
+Winapp2.ini is licensed under CC BY-SA 4.0:
+https://github.com/MoscaDotTo/Winapp2/blob/master/License.md
+
+Original work: the Winapp2 project.
+The database is distributed unchanged in Resources/Winapp2.ini.
+
+The Winapp2 parser and cleaning engine in Integration/Winapp2 are adapted
+from FluentCleaner, MIT License, Copyright (c) 2026 A Belim app creation.
+The full FluentCleaner license is in Resources/FluentCleaner-LICENSE.txt.

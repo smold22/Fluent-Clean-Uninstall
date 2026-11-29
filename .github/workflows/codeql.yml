@@ -31,9 +31,13 @@ jobs:
         uses: github/codeql-action/init@68bde559dea0fdcac2102bfdf6230c5f70eb485e  # v4.35.4
         with:
           languages: csharp
-          build-mode: autobuild
-          # Use the security-extended query suite for additional checks
+          build-mode: manual
           queries: security-extended
+
+      - name: Build FCU
+        run: |
+          dotnet restore FCU/FCU.csproj -p:Platform=x64
+          dotnet build FCU/FCU.csproj --configuration Release --no-restore -p:Platform=x64
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@68bde559dea0fdcac2102bfdf6230c5f70eb485e  # v4.35.4
