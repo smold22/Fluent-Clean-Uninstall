@@ -17,6 +17,14 @@
 
 Интерфейс полностью на русском языке. Блок «Внешний вид» перенесён из FluentCleaner; пункты Tweaks, Apps, терминал, «Объяснить через ИИ» и AI-зависимости не переносятся.
 
+## Скриншоты
+
+| | |
+|---|---|
+| ![Fluent Clean & Uninstall — скриншот 1](screenshots/01.png) | ![Fluent Clean & Uninstall — скриншот 2](screenshots/02.png) |
+| ![Fluent Clean & Uninstall — скриншот 3](screenshots/03.png) | ![Fluent Clean & Uninstall — скриншот 4](screenshots/04.png) |
+| ![Fluent Clean & Uninstall — скриншот 5](screenshots/05.png) | ![Fluent Clean & Uninstall — скриншот 6](screenshots/06.png) |
+
 ## Установка
 
 Основной способ — установщик. Приложение также можно использовать портативно.
