@@ -157,12 +157,6 @@ public sealed partial class MainWindow : Window
         else AddTab(SettingsKind);
     }
 
-    private async void Donate_Click(object sender, RoutedEventArgs e) =>
-        await AppLinks.OpenAsync(AppLinks.Donate);
-
-    private async void GitHub_Click(object sender, RoutedEventArgs e) =>
-        await AppLinks.OpenAsync(AppLinks.GitHub);
-
     private async void CheckUpdates_Click(object sender, RoutedEventArgs e) =>
         await AppLinks.OpenAsync(AppLinks.CreateUpdateUrl("modern", AppInfo.VersionString));
 

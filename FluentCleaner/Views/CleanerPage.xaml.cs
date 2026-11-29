@@ -73,21 +73,14 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
     // --- ISearchablePage -----------------------------------------------------
     public void OnSearch(string text) => ViewModel.SearchText = text;
 
-    // Applying a seed runs Analyze, which only scans visible entries, so the filter goes.
-    private async void ShareSelection_Click(object sender, RoutedEventArgs e)
-    {
-        (Application.Current as App)?.MainWindow?.ClearSearch();
-        await FluentSeedDialog.OpenAsync(ViewModel, XamlRoot, ActualTheme);
-    }
-
     // --- IPageActions --------------------------------------------------------
     public void BuildActions(MenuFlyout flyout)
     {
-        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => ViewModel.SelectAllCommand.Execute(null));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => ViewModel.SelectNoneCommand.Execute(null));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectDefaults"), () => ViewModel.SelectDefaultsCommand.Execute(null));
+        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => ViewModel.SelectAllCommand.Execute(null), MenuFlyoutExtensions.SelectAllGlyph);
+        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => ViewModel.SelectNoneCommand.Execute(null), MenuFlyoutExtensions.SelectNoneGlyph);
+        flyout.AddItem(ResourceService.Get("St_MenuSelectDefaults"), () => ViewModel.SelectDefaultsCommand.Execute(null), MenuFlyoutExtensions.SelectDefaultsGlyph);
         flyout.Items.Add(new MenuFlyoutSeparator());
-        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
+        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh, MenuFlyoutExtensions.RefreshGlyph);
     }
 
     // CanExecute keeps F5 from starting a second load while one is running.

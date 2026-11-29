@@ -17,7 +17,7 @@ public partial class CleanerEntryViewModel : ObservableObject
     public string? Warning => Entry.Warning;
 
     // Tree label only: under "Microsoft Edge", "Microsoft Edge Caches" reads as "Caches".
-    // Results, menus, search and FluentSeeds keep the full name.
+    // Results, menus and search keep the full name.
     public string ShortName { get; }
     public bool HasWarning => !string.IsNullOrWhiteSpace(Entry.Warning);
 

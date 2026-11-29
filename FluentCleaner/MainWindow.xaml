@@ -102,20 +102,6 @@
                                         <FontIcon Glyph="&#xE713;" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <!-- Red heart in Windows' own red, which adapts to light and dark. -->
-                                <MenuFlyoutItem x:Uid="AppMenuDonate" Click="Donate_Click">
-                                    <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xEB51;"
-                                                  Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
-                                    </MenuFlyoutItem.Icon>
-                                </MenuFlyoutItem>
-                                <!-- "GitHub" in every language, star in accent color -->
-                                <MenuFlyoutItem Text="GitHub" Click="GitHub_Click">
-                                    <MenuFlyoutItem.Icon>
-                                        <FontIcon Glyph="&#xE734;"
-                                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                    </MenuFlyoutItem.Icon>
-                                </MenuFlyoutItem>
                                 <MenuFlyoutItem x:Uid="AppMenuUpdates" Click="CheckUpdates_Click">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE895;" />

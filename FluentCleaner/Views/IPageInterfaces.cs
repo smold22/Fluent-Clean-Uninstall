@@ -27,9 +27,17 @@ public interface IRefreshablePage
 
 public static class MenuFlyoutExtensions
 {
-    public static void AddItem(this MenuFlyout flyout, string label, Action action)
+    // Segoe Fluent Icons glyphs shared by the select/none/defaults menu items.
+    public const string SelectAllGlyph = "\uE8B3";      // SelectAll
+    public const string SelectNoneGlyph = "\uE8E6";     // ClearSelection
+    public const string SelectDefaultsGlyph = "\uE7A7"; // Undo - restore the saved defaults
+    public const string RefreshGlyph = "\uE72C";        // Refresh
+
+    public static void AddItem(this MenuFlyout flyout, string label, Action action, string? glyph = null)
     {
         var item = new MenuFlyoutItem { Text = label };
+        if (glyph is not null)
+            item.Icon = new FontIcon { Glyph = glyph };
         item.Click += (_, _) => action();
         flyout.Items.Add(item);
     }

@@ -131,25 +131,11 @@ public partial class CleanerPageViewModel : ObservableObject
         _ready.TrySetResult();
     }
 
-    // --- FluentSeeds (the rest lives in FluentSeedDialog) --------------------
+    // --- Load state ---------------------------------------------------------
 
     private readonly TaskCompletionSource _ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
     public Task Ready => _ready.Task;                                   // first catalogue load is in
     public IReadOnlyList<CleanerEntry> LoadedEntries => _loadedEntries;
-
-    // replaces the whole selection (saved + visible), one write
-    public void ApplySelection(IEnumerable<string> names)
-    {
-        var set = names.ToHashSet(StringComparer.OrdinalIgnoreCase);
-        AppSettings.Instance.SelectedEntries = set;
-        AppSettings.Instance.CleanerSelectionInitialized = true;
-        AppSettings.Instance.Save();
-
-        _suppressSave = true;
-        foreach (var entry in Categories.SelectMany(c => c.Entries))
-            entry.IsSelected = set.Contains(entry.Name);
-        _suppressSave = false;
-    }
 
     // --- Catalogue read -----------------------------------------------------
 

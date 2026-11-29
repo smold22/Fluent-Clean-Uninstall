@@ -108,10 +108,10 @@ public sealed partial class TweaksPage : Page, ISearchablePage, IPageActions, IR
 
     public void BuildActions(MenuFlyout flyout)
     {
-        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => SetAll(true));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => SetAll(false));
+        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => SetAll(true), MenuFlyoutExtensions.SelectAllGlyph);
+        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => SetAll(false), MenuFlyoutExtensions.SelectNoneGlyph);
         flyout.Items.Add(new MenuFlyoutSeparator());
-        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
+        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh, MenuFlyoutExtensions.RefreshGlyph);
     }
 
     // Forget() = re-read the ini files, new rules show up without restarting the app

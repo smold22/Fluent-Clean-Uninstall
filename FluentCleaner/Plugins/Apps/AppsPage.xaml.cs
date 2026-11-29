@@ -127,10 +127,10 @@ public sealed partial class AppsPage : Page, ISearchablePage, IPageActions, IRef
 
     public void BuildActions(MenuFlyout flyout)
     {
-        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => SetAll(true));
-        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => SetAll(false));
+        flyout.AddItem(ResourceService.Get("St_MenuSelectAll"), () => SetAll(true), MenuFlyoutExtensions.SelectAllGlyph);
+        flyout.AddItem(ResourceService.Get("St_MenuSelectNone"), () => SetAll(false), MenuFlyoutExtensions.SelectNoneGlyph);
         flyout.Items.Add(new MenuFlyoutSeparator());
-        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh);
+        flyout.AddItem(ResourceService.Get("St_MenuRefresh"), Refresh, MenuFlyoutExtensions.RefreshGlyph);
     }
 
     public async void Refresh() => await ViewModel.ScanAsync();

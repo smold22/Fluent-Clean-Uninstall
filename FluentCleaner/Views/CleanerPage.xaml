@@ -77,11 +77,23 @@
                                         <Button.ContextFlyout>
                                             <MenuFlyout>
                                                 <MenuFlyoutItem x:Uid="MenuSelectAll"
-                                                                Command="{x:Bind SelectAllCommand}" />
+                                                                Command="{x:Bind SelectAllCommand}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE8B3;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
                                                 <MenuFlyoutItem x:Uid="MenuSelectNone"
-                                                                Command="{x:Bind SelectNoneCommand}" />
+                                                                Command="{x:Bind SelectNoneCommand}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE8E6;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
                                                 <MenuFlyoutItem x:Uid="MenuSelectDefaults"
-                                                                Command="{x:Bind SelectDefaultsCommand}" />
+                                                                Command="{x:Bind SelectDefaultsCommand}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE7A7;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
                                                 <MenuFlyoutSeparator />
                                                 <MenuFlyoutItem Text="{x:Bind AnalyzeText}"
                                                                 Tag="{x:Bind}"
@@ -497,28 +509,12 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <!-- FluentSeed beside the selection it shares. -->
-            <Grid Grid.Column="0" ColumnSpacing="12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <HyperlinkButton FontSize="11"
-                                 Padding="0" MinWidth="0" MinHeight="0"
-                                 VerticalAlignment="Center"
-                                 Click="ShareSelection_Click">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="&#xE72D;" FontSize="14" />
-                        <TextBlock x:Uid="ShareSelection" />
-                    </StackPanel>
-                </HyperlinkButton>
-                <TextBlock x:Name="StatusCounts"
-                           Grid.Column="1"
-                           FontSize="11"
-                           VerticalAlignment="Center"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           TextTrimming="CharacterEllipsis" />
-            </Grid>
+            <TextBlock x:Name="StatusCounts"
+                       Grid.Column="0"
+                       FontSize="11"
+                       VerticalAlignment="Center"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextTrimming="CharacterEllipsis" />
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <Grid>
