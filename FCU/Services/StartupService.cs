@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Models;
 using Microsoft.Win32;
 
@@ -53,8 +54,8 @@ public sealed class StartupService
 
         foreach (var (folder, source) in new[]
         {
-            (Environment.GetFolderPath(Environment.SpecialFolder.Startup), "Папка автозагрузки"),
-            (Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), "Общая папка автозагрузки")
+            (Environment.GetFolderPath(Environment.SpecialFolder.Startup), Loc.Get("L38F5906F")),
+            (Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), Loc.Get("L7C4FBECC"))
         })
         {
             if (!Directory.Exists(folder)) continue;
@@ -86,7 +87,7 @@ public sealed class StartupService
                     ? ApprovedRun32 : ApprovedRun;
                 using var baseKey = RegistryKey.OpenBaseKey(item.RegistryHive, item.RegistryView);
                 using var key = baseKey.CreateSubKey(path, true);
-                if (key == null) return "Не удалось открыть хранилище состояния автозагрузки.";
+                if (key == null) return Loc.Get("L41BAE253");
                 byte[] state = enabled
                     ? [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
                     : [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
@@ -122,7 +123,7 @@ public sealed class StartupService
     public string? Create(string name, string command, bool allUsers)
     {
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(command))
-            return "Укажите название и команду.";
+            return Loc.Get("L8E2ECF62");
 
         try
         {

@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using BCU.WinUI.Localization;
 
 namespace BCU.WinUI.Models;
 
@@ -72,10 +73,10 @@ public partial class InstalledApp : ObservableObject
     public string SizeText => EstimatedSizeBytes <= 0
         ? "—"
         : EstimatedSizeBytes >= 1024L * 1024 * 1024
-            ? $"{EstimatedSizeBytes / (1024.0 * 1024 * 1024):F2} ГБ"
-            : $"{EstimatedSizeBytes / (1024.0 * 1024):F1} МБ";
+            ? Loc.Format("LACA07FFB", EstimatedSizeBytes / (1024.0 * 1024 * 1024))
+            : Loc.Format("L63976663", EstimatedSizeBytes / (1024.0 * 1024));
 
-    public string ArchitectureText => Is64Bit ? "64 бит" : "32 бит";
+    public string ArchitectureText => Is64Bit ? Loc.Get("L1497D966") : Loc.Get("L63781204");
 
     public string KindText => Kind switch
     {
@@ -83,7 +84,7 @@ public partial class InstalledApp : ObservableObject
         UninstallerKind.InnoSetup => "Inno Setup",
         UninstallerKind.Nsis => "NSIS",
         UninstallerKind.Store => "Microsoft Store",
-        _ => "Другой"
+        _ => Loc.Get("LE3DCEEBD")
     };
 
     public override string ToString() => Name;

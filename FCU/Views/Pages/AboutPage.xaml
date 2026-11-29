@@ -6,17 +6,17 @@
     <ScrollViewer>
         <StackPanel Spacing="14" MaxWidth="760" HorizontalAlignment="Left" Padding="0,0,16,24">
             <TextBlock Text="Fluent Clean &amp;&amp; Uninstall" FontSize="28" FontWeight="SemiBold" />
-            <TextBlock Text="FCU • порт интерфейса на WinUI 3 • русская сборка" Opacity="0.75" />
+            <TextBlock Text="{StaticResource LCB2AFFE3}" Opacity="0.75" />
             <TextBlock x:Name="VersionText" Opacity="0.75" />
-            <TextBlock TextWrapping="Wrap" Text="Утилита для массового удаления программ. Показывает список установленного ПО, позволяет искать, сортировать, просматривать свойства, запускать собственные деинсталляторы, находить остатки и управлять автозагрузкой." />
+            <TextBlock TextWrapping="Wrap" Text="{StaticResource LC86EBE37}" />
             <HyperlinkButton Content="https://github.com/smold22/Fluent-Clean-Uninstall"
                              NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall" Padding="0" />
 
             <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Основа проекта" FontWeight="SemiBold" />
-                    <TextBlock Text="Bulk Crap Uninstaller — Klocman и участники (Apache-2.0)." TextWrapping="Wrap" Opacity="0.8" />
+                    <TextBlock Text="{StaticResource L6463D548}" FontWeight="SemiBold" />
+                    <TextBlock Text="{StaticResource L45D5F0C7}" TextWrapping="Wrap" Opacity="0.8" />
                     <HyperlinkButton Content="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller"
                                      NavigateUri="https://github.com/BCUninstaller/Bulk-Crap-Uninstaller" />
                 </StackPanel>
@@ -25,22 +25,22 @@
             <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Что реализовано в порте" FontWeight="SemiBold" />
-                    <TextBlock Text="Список программ с поиском и сортировкой • мастер удаления • окно хода удаления • поиск остатков после удаления с архивацией • свойства с сертификатом • поиск остатков с архивацией • режим правил Winapp2 с исключениями • менеджер автозагрузки • инструменты экспорта и буфера обмена • настройки • мастер первого запуска." TextWrapping="Wrap" Opacity="0.8" />
+                    <TextBlock Text="{StaticResource LC42A6747}" FontWeight="SemiBold" />
+                    <TextBlock Text="{StaticResource L94AF9166}" TextWrapping="Wrap" Opacity="0.8" />
                 </StackPanel>
             </Border>
 
             <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Интеграция и лицензии" FontWeight="SemiBold" />
-                    <TextBlock Text="Парсер, движок очистки и база правил Winapp2 портированы из FluentCleaner (MIT, Copyright (c) 2026 A Belim app creation)." TextWrapping="Wrap" Opacity="0.8" />
-                    <TextBlock Text="Winapp2.ini — оригинальная работа проекта Winapp2, лицензия CC BY-SA 4.0. Текст атрибуции находится в Resources\Winapp2-LICENSE.txt." TextWrapping="Wrap" Opacity="0.8" />
+                    <TextBlock Text="{StaticResource L99F8D4A5}" FontWeight="SemiBold" />
+                    <TextBlock Text="{StaticResource LE23CF64E}" TextWrapping="Wrap" Opacity="0.8" />
+                    <TextBlock Text="{StaticResource LB8230A0B}" TextWrapping="Wrap" Opacity="0.8" />
                     <HyperlinkButton Content="https://github.com/MoscaDotTo/Winapp2"
                                      NavigateUri="https://github.com/MoscaDotTo/Winapp2" />
                     <HyperlinkButton Content="https://github.com/smold22/Fluent-Clean-Uninstall"
                                      NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall" />
-                    <TextBlock Text="Иконка приложения от naderi (из Fluent Cleaner)." TextWrapping="Wrap" Opacity="0.8" />
+                    <TextBlock Text="{StaticResource L7BA093F7}" TextWrapping="Wrap" Opacity="0.8" />
                     <HyperlinkButton Content="https://github.com/naderi"
                                      NavigateUri="https://github.com/naderi" />
                 </StackPanel>
@@ -49,21 +49,21 @@
             <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Обновление программы" FontWeight="SemiBold" />
-                    <TextBlock Text="Проверяет последний выпуск в этом репозитории. Обновление скачивается exe-установщиком: после загрузки программа закроется и установка начнётся автоматически."
+                    <TextBlock Text="{StaticResource L185854F5}" FontWeight="SemiBold" />
+                    <TextBlock Text="{StaticResource L3853833A}"
                                TextWrapping="Wrap" Opacity="0.8" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button x:Name="CheckUpdateButton" Content="Проверить обновления" Click="CheckUpdate_Click" />
-                        <Button x:Name="InstallUpdateButton" Content="Скачать и установить" Click="InstallUpdate_Click"
+                        <Button x:Name="CheckUpdateButton" Content="{StaticResource LFA7BFC55}" Click="CheckUpdate_Click" />
+                        <Button x:Name="InstallUpdateButton" Content="{StaticResource L00473686}" Click="InstallUpdate_Click"
                                 Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" />
-                        <HyperlinkButton Content="Все выпуски"
+                        <HyperlinkButton Content="{StaticResource L605F32AF}"
                                          NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall/releases" />
                     </StackPanel>
                     <TextBlock x:Name="UpdateStatusText" TextWrapping="Wrap" Opacity="0.8" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <HyperlinkButton x:Name="ReleaseLink" Content="Открыть выпуск" Visibility="Collapsed" />
-                        <HyperlinkButton x:Name="SetupLink" Content="Скачать установщик" Visibility="Collapsed" />
-                        <HyperlinkButton x:Name="DownloadLink" Content="Скачать архив" Visibility="Collapsed" />
+                        <HyperlinkButton x:Name="ReleaseLink" Content="{StaticResource L37DC75A6}" Visibility="Collapsed" />
+                        <HyperlinkButton x:Name="SetupLink" Content="{StaticResource LCC4A5654}" Visibility="Collapsed" />
+                        <HyperlinkButton x:Name="DownloadLink" Content="{StaticResource LB40E65C6}" Visibility="Collapsed" />
                     </StackPanel>
                 </StackPanel>
             </Border>

@@ -7,51 +7,51 @@
 
     <Grid RowDefinitions="Auto,Auto,*,Auto">
         <CommandBar Grid.Row="0" DefaultLabelPosition="Right" OverflowButtonVisibility="Auto">
-            <AppBarButton Icon="Refresh" Label="Обновить" Click="Refresh_Click" />
-            <AppBarButton Icon="Add" Label="Добавить" Click="Add_Click" />
+            <AppBarButton Icon="Refresh" Label="{StaticResource LC2F668E5}" Click="Refresh_Click" />
+            <AppBarButton Icon="Add" Label="{StaticResource L559A87F7}" Click="Add_Click" />
             <AppBarSeparator />
-            <AppBarButton Label="Включить" Click="Enable_Click">
+            <AppBarButton Label="{StaticResource L66BE7E0C}" Click="Enable_Click">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE711;" />
                 </AppBarButton.Icon>
             </AppBarButton>
-            <AppBarButton Label="Отключить" Click="Disable_Click">
+            <AppBarButton Label="{StaticResource L94D07A21}" Click="Disable_Click">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE72E;" />
                 </AppBarButton.Icon>
             </AppBarButton>
-            <AppBarButton Icon="Delete" Label="Удалить" Click="Remove_Click" />
+            <AppBarButton Icon="Delete" Label="{StaticResource L86EA33AE}" Click="Remove_Click" />
             <AppBarSeparator />
-            <AppBarButton Icon="Globe" Label="Открыть" Click="Open_Click" />
-            <AppBarButton Icon="Play" Label="Запустить" Click="Run_Click" />
-            <AppBarButton Icon="Save" Label="Резервная копия" Click="Backup_Click" />
-            <AppBarButton Icon="Download" Label="Экспорт" Click="Export_Click" />
+            <AppBarButton Icon="Globe" Label="{StaticResource L1259571A}" Click="Open_Click" />
+            <AppBarButton Icon="Play" Label="{StaticResource L85AB1C5D}" Click="Run_Click" />
+            <AppBarButton Icon="Save" Label="{StaticResource L72F931BD}" Click="Backup_Click" />
+            <AppBarButton Icon="Download" Label="{StaticResource LDD5016C8}" Click="Export_Click" />
             <CommandBar.Content>
                 <TextBox x:Name="SearchBox" Width="260" Margin="0,0,12,0"
-                         PlaceholderText="Поиск по названию или команде…" TextChanged="Search_Changed" />
+                         PlaceholderText="{StaticResource LBFAF5E9D}" TextChanged="Search_Changed" />
             </CommandBar.Content>
         </CommandBar>
 
         <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Informational" Margin="0,8,0,0"
-                      Title="Изменения сразу влияют на автозагрузку Windows"
-                      Message="Отключение записи сохраняет её в хранилище StartupApproved — вернуть её можно кнопкой «Включить»." />
+                      Title="{StaticResource LC4BCB9DE}"
+                      Message="{StaticResource L2440573F}" />
 
         <Grid Grid.Row="2" Margin="0,12,0,0" RowDefinitions="Auto,*">
             <Grid Margin="8,0,16,0" Padding="0,0,0,6" BorderThickness="0,0,0,1"
                   BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                   ColumnDefinitions="42,2.2*,1.9*,1.1*">
-                <Button Grid.Column="1" Content="Название и источник" Tag="Name" Click="Sort_Click"
+                <Button Grid.Column="1" Content="{StaticResource L562FF2F8}" Tag="Name" Click="Sort_Click"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Padding="0" Background="Transparent" BorderThickness="0"
-                        ToolTipService.ToolTip="Название записи; ниже — откуда она прочитана: реестр или папка автозагрузки" />
-                <Button Grid.Column="2" Content="Команда запуска" Tag="Command" Click="Sort_Click"
+                        ToolTipService.ToolTip="{StaticResource LDE1D4ED0}" />
+                <Button Grid.Column="2" Content="{StaticResource L00A43FF5}" Tag="Command" Click="Sort_Click"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Padding="0" Background="Transparent" BorderThickness="0"
-                        ToolTipService.ToolTip="Программа и аргументы, которые Windows выполняет при входе" />
-                <Button Grid.Column="3" Content="Путь / раздел реестра" Tag="Path" Click="Sort_Click"
+                        ToolTipService.ToolTip="{StaticResource L28F9983F}" />
+                <Button Grid.Column="3" Content="{StaticResource L8F577F27}" Tag="Path" Click="Sort_Click"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Padding="0" Background="Transparent" BorderThickness="0"
-                        ToolTipService.ToolTip="Путь к ярлыку или раздел реестра, где хранится запись" />
+                        ToolTipService.ToolTip="{StaticResource L26F6790D}" />
             </Grid>
 
             <ListView x:Name="StartupList" Grid.Row="1" SelectionMode="Multiple">
@@ -68,7 +68,7 @@
                     <DataTemplate x:DataType="models:StartupItem">
                         <Grid ColumnDefinitions="42,2.2*,1.9*,1.1*" Padding="8,4,16,4" MinHeight="52">
                             <CheckBox Grid.Column="0" IsChecked="{x:Bind IsEnabled, Mode=TwoWay}"
-                                      Click="Enabled_Click" MinWidth="0" ToolTipService.ToolTip="Включено в автозагрузке" />
+                                      Click="Enabled_Click" MinWidth="0" ToolTipService.ToolTip="{StaticResource L0734A901}" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                 <TextBlock Text="{x:Bind Source}" FontSize="12" Opacity="0.6" TextTrimming="CharacterEllipsis" />

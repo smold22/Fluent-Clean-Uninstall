@@ -1,3 +1,4 @@
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using BCU.WinUI.Views.Dialogs;
 using Microsoft.UI.Xaml;
@@ -28,6 +29,13 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        // Must happen before any window/XAML is created: markup extensions read it immediately.
+        LocalizationService.Apply(State.Settings.Current.Language);
+        State.StatusText = LocalizationService.Get("L398C7D4F");
+        var strings = new Microsoft.UI.Xaml.ResourceDictionary();
+        LocalizationService.ApplyResources(strings);
+        Resources.MergedDictionaries.Insert(0, strings);
+
         var arguments = args.Arguments ?? "";
         if (arguments.Contains("--scheduled", StringComparison.OrdinalIgnoreCase))
         {

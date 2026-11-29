@@ -1,5 +1,5 @@
 #define MyAppName "Fluent Clean & Uninstall"
-#define MyAppVersion "1.2.1"
+#define MyAppVersion "1.3.0"
 #define MyAppPublisher "smold22"
 #define MyAppExeName "FCU.exe"
 #define PublishDir "..\publish"
@@ -30,10 +30,19 @@ CloseApplications=yes
 RestartApplications=no
 
 [Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 
+[CustomMessages]
+english.TaskDesktopIcon=Create FCU desktop shortcut
+english.TaskGroupDescription=Additional tasks:
+english.RunProgram=Run Fluent Clean & Uninstall
+russian.TaskDesktopIcon=Создать ярлык FCU на рабочем столе
+russian.TaskGroupDescription=Дополнительные задачи:
+russian.RunProgram=Запустить Fluent Clean & Uninstall
+
 [Tasks]
-Name: "desktopicon"; Description: "Создать ярлык FCU на рабочем столе"; GroupDescription: "Дополнительные задачи:"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:TaskDesktopIcon}"; GroupDescription: "{cm:TaskGroupDescription}"; Flags: unchecked
 
 [Files]
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -43,4 +52,4 @@ Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "
 Name: "{autodesktop}\FCU"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon; IconFilename: "{app}\Assets\AppIcon.ico"
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Запустить Fluent Clean & Uninstall"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:RunProgram}"; Flags: nowait postinstall skipifsilent

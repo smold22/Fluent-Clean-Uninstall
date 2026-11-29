@@ -1,4 +1,5 @@
 using BCU.WinUI.Integration.Winapp2.Services;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -58,7 +59,7 @@ public sealed partial class CookieSettingsView : UserControl
         if (_loading) return;
         _loading = true;
         RefreshButton.IsEnabled = false;
-        StatusText.Text = "Чтение куки браузеров…";
+        StatusText.Text = Loc.Get("LF998640D");
 
         try
         {
@@ -67,8 +68,8 @@ public sealed partial class CookieSettingsView : UserControl
             foreach (var domain in scan.Domains) _detected.Add(domain);
             RefreshLists();
             StatusText.Text = scan.StoresUnavailable > 0
-                ? $"Найдено сайтов: {scan.Domains.Count} в профилях браузеров: {scan.StoresFound} · недоступно: {scan.StoresUnavailable}. Закройте браузеры и обновите список."
-                : $"Найдено сайтов: {scan.Domains.Count} в профилях браузеров: {scan.StoresFound}.";
+                ? Loc.Format("L148B9E07", scan.Domains.Count, scan.StoresFound, scan.StoresUnavailable)
+                : Loc.Format("L58A77CAE", scan.Domains.Count, scan.StoresFound);
         }
         finally
         {
@@ -103,10 +104,10 @@ public sealed partial class CookieSettingsView : UserControl
 
         var confirm = new ContentDialog
         {
-            Title = "Удалить cookie?",
-            Content = $"Будут удалены cookie выбранных сайтов ({domains.Length}) во всех найденных профилях браузеров, кроме доменов из списка сохранения.",
-            PrimaryButtonText = "Удалить",
-            CloseButtonText = "Отмена",
+            Title = Loc.Get("L427473BF"),
+            Content = Loc.Format("LBF419F70", domains.Length),
+            PrimaryButtonText = Loc.Get("L86EA33AE"),
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -114,7 +115,7 @@ public sealed partial class CookieSettingsView : UserControl
 
         _loading = true;
         RefreshButton.IsEnabled = false;
-        StatusText.Text = "Чтение куки браузеров…";
+        StatusText.Text = Loc.Get("LF998640D");
         var unavailable = 0;
         try { unavailable = await Task.Run(() => CookieService.DeleteDomains(domains, _kept)); }
         finally
@@ -125,7 +126,7 @@ public sealed partial class CookieSettingsView : UserControl
 
         await RefreshDomainsAsync();
         if (unavailable > 0)
-            StatusText.Text = $"Не удалось изменить профили браузеров: {unavailable}. Закройте браузеры и попробуйте снова.";
+            StatusText.Text = Loc.Format("LFBC7F503", unavailable);
     }
 
     private async void Import_Click(object sender, RoutedEventArgs e)
@@ -150,7 +151,7 @@ public sealed partial class CookieSettingsView : UserControl
             }
             SaveKeepList();
             RefreshLists();
-            StatusText.Text = $"Импортировано доменов: {_kept.Count}.";
+            StatusText.Text = Loc.Format("L0B676FDD", _kept.Count);
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
@@ -165,7 +166,7 @@ public sealed partial class CookieSettingsView : UserControl
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
             SuggestedFileName = "cookies"
         };
-        picker.FileTypeChoices.Add("Текстовые файлы", [".txt"]);
+        picker.FileTypeChoices.Add(Loc.Get("L986096B5"), [".txt"]);
         InitializePicker(picker);
 
         try
@@ -174,7 +175,7 @@ public sealed partial class CookieSettingsView : UserControl
             if (file is null) return;
             File.WriteAllLines(file.Path,
                 _kept.OrderBy(domain => domain, StringComparer.CurrentCultureIgnoreCase));
-            StatusText.Text = $"Список сохранён: {file.Path}";
+            StatusText.Text = Loc.Format("L9FB13CFC", file.Path);
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
@@ -185,7 +186,7 @@ public sealed partial class CookieSettingsView : UserControl
     private static void InitializePicker(object picker)
     {
         var window = App.MainWindow
-            ?? throw new InvalidOperationException("Главное окно приложения недоступно.");
+            ?? throw new InvalidOperationException(Loc.Get("L0DAABEBD"));
         InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(window));
     }
 

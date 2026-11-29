@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using BCU.WinUI.Localization;
 using Microsoft.UI.Xaml.Controls;
 
 namespace BCU.WinUI.Views.Dialogs;
@@ -20,7 +21,7 @@ public sealed partial class WelcomeDialog : ContentDialog
             _secondPage = true;
             Page1.Visibility = Visibility.Collapsed;
             Page2.Visibility = Visibility.Visible;
-            PrimaryButtonText = "Начать";
+            PrimaryButtonText = Loc.Get("L14EAA871");
         };
     }
 }

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Models;
 using BCU.WinUI.ViewModels;
 using Microsoft.UI.Text;
@@ -91,7 +92,7 @@ public sealed partial class CleanerPage : Page
 
         var code = new TextBox
         {
-            Text = string.IsNullOrWhiteSpace(entry.RawText) ? "Исходный текст правила недоступен." : entry.RawText,
+            Text = string.IsNullOrWhiteSpace(entry.RawText) ? Loc.Get("LC7A51524") : entry.RawText,
             IsReadOnly = true,
             TextWrapping = TextWrapping.NoWrap,
             AcceptsReturn = true
@@ -99,9 +100,9 @@ public sealed partial class CleanerPage : Page
 
         await new ContentDialog
         {
-            Title = $"Исходник правила: {entry.Name}",
+            Title = Loc.Format("L87104460", entry.Name),
             Content = new ScrollViewer { Content = code, Height = 420 },
-            CloseButtonText = "Закрыть",
+            CloseButtonText = Loc.Get("L4AE50D30"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         }.ShowAsync();
@@ -116,15 +117,15 @@ public sealed partial class CleanerPage : Page
     {
         if (ViewModel.SelectedResultCount == 0)
         {
-            await ShowMessage("Нет выбранных объектов", "Выполните анализ и отметьте объекты для удаления.", "Понятно");
+            await ShowMessage(Loc.Get("L18418BDA"), Loc.Get("L5A09EC7C"), Loc.Get("LF127F2A1"));
             return;
         }
 
         var running = RunningBrowsers(only);
         if (running.Count > 0 &&
-            !await Confirm($"Запущены браузеры: {string.Join(", ", running)}",
-                "Открытые браузеры блокируют файлы кэша и истории — такие файлы будут пропущены. Закройте браузеры для лучшего результата.",
-                "Продолжить"))
+            !await Confirm(Loc.Format("LE900AF86", string.Join(", ", running)),
+                Loc.Get("L1C48D393"),
+                Loc.Get("L3F75368A")))
             return;
 
         var warnings = ViewModel.GetWarnings(only);
@@ -132,19 +133,19 @@ public sealed partial class CleanerPage : Page
         {
             var text = new TextBlock
             {
-                Text = "Выбранные правила содержат предупреждения:\n\n" + string.Join("\n\n", warnings),
+                Text = Loc.Get("LA1B84FBE") + string.Join("\n\n", warnings),
                 TextWrapping = TextWrapping.Wrap
             };
-            if (!await Confirm("Предупреждение очистки", text, "Продолжить")) return;
+            if (!await Confirm(Loc.Get("L0641AB0F"), text, Loc.Get("L3F75368A"))) return;
         }
 
-        if (!await Confirm("Удалить выбранные объекты?",
-                $"Будет удалено объектов: {ViewModel.SelectedResultCount} (≈ {ViewModel.SelectedResultSizeText}). Это действие нельзя отменить.",
-                "Удалить"))
+        if (!await Confirm(Loc.Get("LE0764E5D"),
+                Loc.Format("L198251E0", ViewModel.SelectedResultCount, ViewModel.SelectedResultSizeText),
+                Loc.Get("L86EA33AE")))
             return;
 
         await ViewModel.CleanAsync(only);
-        await ShowMessage("Очистка завершена", ViewModel.CleanResultMessage, "Понятно");
+        await ShowMessage(Loc.Get("L6AF73862"), ViewModel.CleanResultMessage, Loc.Get("LF127F2A1"));
     }
 
     private List<string> RunningBrowsers(CleanerEntryItem? only)
@@ -174,7 +175,7 @@ public sealed partial class CleanerPage : Page
             Title = title,
             Content = content,
             PrimaryButtonText = primaryText,
-            CloseButtonText = "Отмена",
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -204,21 +205,21 @@ public sealed partial class CleanerPage : Page
         var panel = new StackPanel { Spacing = 6 };
         panel.Children.Add(new TextBlock
         {
-            Text = $"Правило: {line.EntryName}",
+            Text = Loc.Format("L4FF8A218", line.EntryName),
             FontWeight = FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap
         });
 
         var all = ViewModel.Results.Where(x => ReferenceEquals(x.Entry, line.Entry)).ToList();
-        AddDetailGroup(panel, "Файлы", all.Where(x => !x.IsRegistry).ToList());
-        AddDetailGroup(panel, "Реестр", all.Where(x => x.IsRegistry).ToList());
+        AddDetailGroup(panel, Loc.Get("LCDEA63F8"), all.Where(x => !x.IsRegistry).ToList());
+        AddDetailGroup(panel, Loc.Get("LB543BD83"), all.Where(x => x.IsRegistry).ToList());
 
         var dialog = new ContentDialog
         {
-            Title = "Сведения о найденном",
+            Title = Loc.Get("L25D02C97"),
             Content = new ScrollViewer { Content = panel, Height = 420 },
-            PrimaryButtonText = "Удалить только это правило",
-            CloseButtonText = "Закрыть",
+            PrimaryButtonText = Loc.Get("LC3B5F98B"),
+            CloseButtonText = Loc.Get("L4AE50D30"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -250,7 +251,7 @@ public sealed partial class CleanerPage : Page
         {
             panel.Children.Add(new TextBlock
             {
-                Text = $"… и ещё {lines.Count - 200}",
+                Text = Loc.Format("LAC167D75", lines.Count - 200),
                 FontSize = 12,
                 Opacity = 0.7,
                 TextWrapping = TextWrapping.Wrap

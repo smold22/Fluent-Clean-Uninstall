@@ -1,4 +1,5 @@
 using BCU.WinUI.Models;
+using BCU.WinUI.Localization;
 
 namespace BCU.WinUI.Services;
 
@@ -7,7 +8,7 @@ public sealed class AppState
 {
     public SettingsService Settings { get; } = new();
     public List<InstalledApp> Apps { get; set; } = [];
-    public string StatusText { get; set; } = "Готово";
+    public string StatusText { get; set; } = Loc.Get("L398C7D4F");
 
     public AppState()
     {

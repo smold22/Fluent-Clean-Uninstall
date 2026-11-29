@@ -1,4 +1,5 @@
 using BCU.WinUI.Models;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -33,20 +34,20 @@ public sealed partial class LeftoversAfterUninstallDialog : ContentDialog
         if (_loaded) return;
         _loaded = true;
         IsPrimaryButtonEnabled = false;
-        StatusText.Text = "Поиск остатков…";
+        StatusText.Text = Loc.Get("LEDBBAE7C");
 
         try
         {
             var items = await _service.FindLeftoversAsync(_apps);
             LeftoversList.ItemsSource = items;
             StatusText.Text = items.Count == 0
-                ? "Остатки файлов удалённых программ не найдены."
-                : $"Найдено объектов: {items.Count}. Отметьте ненужные и нажмите «Удалить выбранные».";
+                ? Loc.Get("L3C98EB17")
+                : Loc.Format("LE13B2A56", items.Count);
             IsPrimaryButtonEnabled = items.Count > 0;
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"Ошибка поиска остатков: {ex.Message}";
+            StatusText.Text = Loc.Format("LFC81AF61", ex.Message);
         }
     }
 
@@ -72,7 +73,7 @@ public sealed partial class LeftoversAfterUninstallDialog : ContentDialog
         if (selected.Count == 0)
         {
             args.Cancel = true;
-            StatusText.Text = "Отметьте хотя бы один объект.";
+            StatusText.Text = Loc.Get("LDC47FFF0");
             return;
         }
 
@@ -80,7 +81,7 @@ public sealed partial class LeftoversAfterUninstallDialog : ContentDialog
         var closeText = CloseButtonText;
         CloseButtonText = null;
         IsPrimaryButtonEnabled = false;
-        StatusText.Text = "Удаление остатков…";
+        StatusText.Text = Loc.Get("L4C4836A7");
 
         try
         {
@@ -91,14 +92,14 @@ public sealed partial class LeftoversAfterUninstallDialog : ContentDialog
                     Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                     "FCU", "Backups");
                 Directory.CreateDirectory(directory);
-                backupPath = Path.Combine(directory, $"остатки-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
+                backupPath = Path.Combine(directory, Loc.Format("L6008D83D", DateTime.Now));
 
-                StatusText.Text = "Создание резервной копии…";
+                StatusText.Text = Loc.Get("LB09CAC4B");
                 var backup = await _service.BackupAsync(selected, backupPath);
                 if (backup.Errors.Count > 0)
                 {
                     args.Cancel = true;
-                    ResultMessage = "Резервная копия не создана, удаление отменено.\n" +
+                    ResultMessage = Loc.Get("L124ABBE9") +
                                     string.Join("\n", backup.Errors.Take(3));
                     StatusText.Text = ResultMessage;
                     return;
@@ -106,17 +107,17 @@ public sealed partial class LeftoversAfterUninstallDialog : ContentDialog
             }
 
             var result = await _service.CleanAsync(selected);
-            var lines = new List<string> { $"Удалено объектов: {result.Deleted}." };
-            if (backupPath is not null) lines.Add($"Резервная копия: {backupPath}");
+            var lines = new List<string> { Loc.Format("LCEB63DE2", result.Deleted) };
+            if (backupPath is not null) lines.Add(Loc.Format("L8C17F308", backupPath));
             if (result.Errors.Count > 0)
-                lines.Add($"Ошибок: {result.Errors.Count}.\n" + string.Join("\n", result.Errors.Take(3)));
+                lines.Add(Loc.Format("LB7CB529E", result.Errors.Count) + string.Join("\n", result.Errors.Take(3)));
             ResultMessage = string.Join("\n", lines);
             StatusText.Text = ResultMessage;
         }
         catch (Exception ex)
         {
             args.Cancel = true;
-            ResultMessage = $"Не удалось удалить остатки: {ex.Message}";
+            ResultMessage = Loc.Format("L3570A602", ex.Message);
             StatusText.Text = ResultMessage;
         }
         finally

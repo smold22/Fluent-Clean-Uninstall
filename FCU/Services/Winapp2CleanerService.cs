@@ -1,4 +1,5 @@
 using BCU.WinUI.Integration.Winapp2.Models;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Integration.Winapp2.Services;
 using BCU.WinUI.Models;
 
@@ -61,7 +62,7 @@ public sealed class Winapp2CleanerService
             {
                 token.ThrowIfCancellationRequested();
                 progress?.Report(new LoadProgress(
-                    $"Чтение базы: {Path.GetFileName(paths[i])} ({i + 1}/{paths.Count})",
+                    Loc.Format("L730875C8", Path.GetFileName(paths[i]), i + 1, paths.Count),
                     5 + (i + 1) * 40 / Math.Max(1, paths.Count)));
 
                 // Поздний файл перекрывает одноимённое правило раннего.
@@ -72,7 +73,7 @@ public sealed class Winapp2CleanerService
             _totalRules = merged.Count;
             var candidates = merged.Values.ToList();
 
-            progress?.Report(new LoadProgress("Проверка установленных приложений…", 55));
+            progress?.Report(new LoadProgress(Loc.Get("L90908253"), 55));
             var installed = await Task.Run(
                 () => candidates.AsParallel().WithCancellation(token)
                     .Where(_detection.IsInstalled)
@@ -81,7 +82,7 @@ public sealed class Winapp2CleanerService
 
             if (_state.Settings.Current.Winapp2CustomRulesEnabled)
             {
-                progress?.Report(new LoadProgress("Загрузка пользовательских правил…", 80));
+                progress?.Report(new LoadProgress(Loc.Get("L03CC22E6"), 80));
                 var custom = await _custom.LoadEnabledEntriesAsync();
                 foreach (var entry in custom)
                 {
@@ -117,7 +118,7 @@ public sealed class Winapp2CleanerService
             token.ThrowIfCancellationRequested();
             var entry = list[i];
             progress?.Report(new LoadProgress(
-                $"Анализ: {entry.Name} ({i + 1}/{list.Count})",
+                Loc.Format("L5E71A88A", entry.Name, i + 1, list.Count),
                 list.Count == 0 ? 100 : (i + 1) * 100 / list.Count));
 
             var scan = await _cleaner.AnalyzeAsync(entry, GlobalExclusions, token: token);
@@ -144,7 +145,7 @@ public sealed class Winapp2CleanerService
             token.ThrowIfCancellationRequested();
             var scan = list[i];
             progress?.Report(new LoadProgress(
-                $"Очистка: {scan.Entry.Name} ({i + 1}/{list.Count})",
+                Loc.Format("LA24CB736", scan.Entry.Name, i + 1, list.Count),
                 list.Count == 0 ? 100 : (i + 1) * 100 / list.Count));
 
             try
@@ -209,7 +210,7 @@ public sealed class Winapp2CleanerService
             token.ThrowIfCancellationRequested();
             var entry = entries[i];
             progress?.Report(new LoadProgress(
-                $"Анализ: {entry.Name} ({i + 1}/{entries.Count})",
+                Loc.Format("L5E71A88A", entry.Name, i + 1, entries.Count),
                 entries.Count == 0 ? 100 : (i + 1) * 100 / entries.Count));
 
             var scan = await _cleaner.AnalyzeAsync(entry, GlobalExclusions, token: token);
@@ -281,7 +282,7 @@ public sealed class Winapp2CleanerService
             scan.TotalBytes = scanned.Sum(x => x.SizeBytes);
 
             progress?.Report(new LoadProgress(
-                $"Очистка: {scan.Entry.Name} ({i + 1}/{groupList.Count})",
+                Loc.Format("LA24CB736", scan.Entry.Name, i + 1, groupList.Count),
                 groupList.Count == 0 ? 100 : (i + 1) * 100 / groupList.Count));
 
             try

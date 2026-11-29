@@ -7,28 +7,28 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
         <CommandBar Grid.Row="0" DefaultLabelPosition="Right" OverflowButtonVisibility="Auto">
-            <AppBarButton Icon="Refresh" Label="Обновить" Command="{x:Bind ViewModel.LoadCommand}" />
+            <AppBarButton Icon="Refresh" Label="{StaticResource LC2F668E5}" Command="{x:Bind ViewModel.LoadCommand}" />
             <AppBarSeparator />
-            <AppBarButton Icon="SelectAll" Label="Выбрать все" Command="{x:Bind ViewModel.SelectAllCommand}" />
-            <AppBarButton Icon="ClearSelection" Label="Снять все" Command="{x:Bind ViewModel.SelectNoneCommand}" />
-            <AppBarButton Label="Инвертировать" Command="{x:Bind ViewModel.InvertSelectionCommand}">
+            <AppBarButton Icon="SelectAll" Label="{StaticResource LBDDA7682}" Command="{x:Bind ViewModel.SelectAllCommand}" />
+            <AppBarButton Icon="ClearSelection" Label="{StaticResource L3657A98E}" Command="{x:Bind ViewModel.SelectNoneCommand}" />
+            <AppBarButton Label="{StaticResource L2430D171}" Command="{x:Bind ViewModel.InvertSelectionCommand}">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE8D3;" />
                 </AppBarButton.Icon>
             </AppBarButton>
             <AppBarSeparator />
-            <AppBarButton Label="Мастер удаления" Click="Wizard_Click">
+            <AppBarButton Label="{StaticResource L7F0DE99F}" Click="Wizard_Click">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE7C5;" />
                 </AppBarButton.Icon>
             </AppBarButton>
-            <AppBarButton Icon="Delete" Label="Удалить" Click="Uninstall_Click" />
-            <AppBarButton Icon="Setting" Label="Свойства" Click="Properties_Click" />
-            <AppBarButton Icon="Save" Label="Экспорт" Click="Export_Click" />
+            <AppBarButton Icon="Delete" Label="{StaticResource L86EA33AE}" Click="Uninstall_Click" />
+            <AppBarButton Icon="Setting" Label="{StaticResource L70BC23DE}" Click="Properties_Click" />
+            <AppBarButton Icon="Save" Label="{StaticResource LDD5016C8}" Click="Export_Click" />
             <CommandBar.Content>
                 <Grid Width="300" Margin="0,0,12,0">
                     <TextBox x:Name="SearchBox"
-                             PlaceholderText="Поиск по названию, издателю, версии…"
+                             PlaceholderText="{StaticResource L0A04C555}"
                              Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 </Grid>
             </CommandBar.Content>
@@ -46,19 +46,19 @@
                         <ColumnDefinition Width="0.8*" />
                         <ColumnDefinition Width="1.0*" />
                     </Grid.ColumnDefinitions>
-                    <Button Grid.Column="1" Content="Программа" Tag="Name" Click="Sort_Click"
+                    <Button Grid.Column="1" Content="{StaticResource L87163CE6}" Tag="Name" Click="Sort_Click"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
-                    <Button Grid.Column="2" Content="Издатель" Tag="Publisher" Click="Sort_Click"
+                    <Button Grid.Column="2" Content="{StaticResource LCBD62640}" Tag="Publisher" Click="Sort_Click"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
-                    <Button Grid.Column="3" Content="Версия" Tag="Version" Click="Sort_Click"
+                    <Button Grid.Column="3" Content="{StaticResource L97C248CB}" Tag="Version" Click="Sort_Click"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
-                    <Button Grid.Column="4" Content="Размер" Tag="Size" Click="Sort_Click"
+                    <Button Grid.Column="4" Content="{StaticResource L98713E88}" Tag="Size" Click="Sort_Click"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
-                    <Button Grid.Column="5" Content="Установлена" Tag="Date" Click="Sort_Click"
+                    <Button Grid.Column="5" Content="{StaticResource LB3C5598D}" Tag="Date" Click="Sort_Click"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
                 </Grid>
@@ -80,10 +80,10 @@
                     </ListView.ItemContainerStyle>
                     <ListView.ContextFlyout>
                         <MenuFlyout>
-                            <MenuFlyoutItem Text="Свойства" Click="Properties_Click" />
-                            <MenuFlyoutItem Text="Удалить выбранные" Click="Uninstall_Click" />
-                            <MenuFlyoutItem Text="Открыть папку" Click="OpenFolder_Click" />
-                            <MenuFlyoutItem Text="Изменить" Click="Modify_Click" />
+                            <MenuFlyoutItem Text="{StaticResource L70BC23DE}" Click="Properties_Click" />
+                            <MenuFlyoutItem Text="{StaticResource LD2F57392}" Click="Uninstall_Click" />
+                            <MenuFlyoutItem Text="{StaticResource L54724FEC}" Click="OpenFolder_Click" />
+                            <MenuFlyoutItem Text="{StaticResource L9D809F88}" Click="Modify_Click" />
                         </MenuFlyout>
                     </ListView.ContextFlyout>
                     <ListView.ItemTemplate>
@@ -121,33 +121,33 @@
                     BorderThickness="1" CornerRadius="8">
                 <ScrollViewer>
                     <StackPanel Spacing="10">
-                        <TextBlock Text="Сведения" FontSize="18" FontWeight="SemiBold" />
-                        <TextBlock Text="{x:Bind ViewModel.CurrentApp.Name, FallbackValue='Выберите программу', Mode=OneWay}"
+                        <TextBlock Text="{StaticResource L99BF044D}" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Bind ViewModel.CurrentApp.Name, Mode=OneWay}"
                                    FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
                         <muxc:InfoBar x:Name="DetailsHint" IsOpen="True" Severity="Informational"
-                                      Message="Выберите строку, чтобы увидеть подробности о программе."
+                                      Message="{StaticResource LAB5E0580}"
                                       Visibility="{x:Bind ViewModel.HasCurrentApp, Converter={StaticResource InverseBoolToVisibility}, Mode=OneWay}" />
                         <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" >
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Издатель:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{StaticResource L29CFFB6B}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.Publisher, Mode=OneWay}" TextWrapping="Wrap" />
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Версия:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="{StaticResource LEB707B0C}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.Version, Mode=OneWay}" />
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Установлена:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{StaticResource L60926E76}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.InstallDate, Mode=OneWay}" />
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Размер:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="{StaticResource LF6525808}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.SizeText, Mode=OneWay}" />
-                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Папка:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="{StaticResource LC0F6A8A2}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.InstallLocation, Mode=OneWay}" TextWrapping="Wrap" />
-                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Разрядность:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="{StaticResource L95E8D44C}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.ArchitectureText, Mode=OneWay}" />
-                            <TextBlock Grid.Row="6" Grid.Column="0" Text="Команда удаления:" FontWeight="SemiBold" />
+                            <TextBlock Grid.Row="6" Grid.Column="0" Text="{StaticResource L56F5AA8E}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.UninstallString, Mode=OneWay}" TextWrapping="Wrap" />
                         </Grid>
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="Открыть папку" Click="OpenFolder_Click" />
-                            <Button Content="Изменить" Click="Modify_Click" />
+                            <Button Content="{StaticResource L54724FEC}" Click="OpenFolder_Click" />
+                            <Button Content="{StaticResource L9D809F88}" Click="Modify_Click" />
                         </StackPanel>
-                        <TextBox Header="Заметка" Text="{x:Bind ViewModel.CurrentApp.Comment, Mode=TwoWay}"
+                        <TextBox Header="{StaticResource L917B5836}" Text="{x:Bind ViewModel.CurrentApp.Comment, Mode=TwoWay}"
                                  LostFocus="Comment_LostFocus" AcceptsReturn="True" MinHeight="70" />
                     </StackPanel>
                 </ScrollViewer>
@@ -161,7 +161,7 @@
                 <TextBlock Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" VerticalAlignment="Center" Opacity="0.8" />
             </StackPanel>
             <TextBlock Grid.Column="1" VerticalAlignment="Center" Opacity="0.8">
-                <Run Text="Выбрано: " />
+                <Run Text="{StaticResource L3EF8B742}" />
                 <Run Text="{x:Bind ViewModel.SelectedCount, Mode=OneWay}" />
                 <Run Text=" • " />
                 <Run Text="{x:Bind ViewModel.SelectedSizeText, Mode=OneWay}" />

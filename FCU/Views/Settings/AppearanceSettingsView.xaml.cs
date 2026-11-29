@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using BCU.WinUI.Localization;
 using Microsoft.UI.Xaml.Controls;
 
 namespace BCU.WinUI.Views.Settings;
@@ -33,7 +34,7 @@ public sealed partial class AppearanceSettingsView : UserControl
             "acrylic" => 2,
             _ => 0
         };
-        LanguageCombo.SelectedIndex = settings.Language == "ru" ? 1 : 0;
+        LanguageCombo.SelectedIndex = settings.Language switch { "ru" => 1, "en" => 2, _ => 0 };
     }
 
     private void ThemeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -73,10 +74,10 @@ public sealed partial class AppearanceSettingsView : UserControl
 
         var dialog = new ContentDialog
         {
-            Title = "Требуется перезапуск",
-            Content = "Чтобы применить изменения, FCU нужно перезапустить.",
-            PrimaryButtonText = "Перезапустить сейчас",
-            CloseButtonText = "Позже",
+            Title = Loc.Get("LC236909F"),
+            Content = Loc.Get("L65224F5E"),
+            PrimaryButtonText = Loc.Get("LB643075D"),
+            CloseButtonText = Loc.Get("LFD042C9A"),
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = XamlRoot
         };

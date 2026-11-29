@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using BCU.WinUI.Services;
@@ -16,14 +17,14 @@ public sealed partial class AboutPage : Page
     {
         InitializeComponent();
         _version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "6.3";
-        VersionText.Text = $"Версия {_version} • {RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant()} • Windows";
+        VersionText.Text = Loc.Format("L4CC75508", _version, RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant());
     }
 
     private async void CheckUpdate_Click(object sender, RoutedEventArgs e)
     {
         CheckUpdateButton.IsEnabled = false;
         InstallUpdateButton.Visibility = Visibility.Collapsed;
-        UpdateStatusText.Text = "Проверка обновлений…";
+        UpdateStatusText.Text = Loc.Get("LE321CF3E");
         ReleaseLink.Visibility = Visibility.Collapsed;
         SetupLink.Visibility = Visibility.Collapsed;
         DownloadLink.Visibility = Visibility.Collapsed;
@@ -34,9 +35,9 @@ public sealed partial class AboutPage : Page
             _release = release;
 
             UpdateStatusText.Text = IsNewer(release.Tag, _version)
-                ? $"Доступна новая версия: {release.Name} ({release.Tag}) от {release.Published:dd.MM.yyyy}. " +
-                  $"Текущая сборка FCU: {_version}."
-                : $"У вас последняя версия: {release.Name} ({release.Tag}) от {release.Published:dd.MM.yyyy}.";
+                ? Loc.Format("L00D764E9", release.Name, release.Tag, release.Published) +
+                  Loc.Format("L2EC671EA", _version)
+                : Loc.Format("LB4719482", release.Name, release.Tag, release.Published);
 
             ReleaseLink.NavigateUri = new Uri(release.HtmlUrl);
             ReleaseLink.Visibility = Visibility.Visible;
@@ -56,7 +57,7 @@ public sealed partial class AboutPage : Page
         }
         catch (Exception ex)
         {
-            UpdateStatusText.Text = $"Не удалось проверить обновления: {ex.Message}";
+            UpdateStatusText.Text = Loc.Format("LB3DE2047", ex.Message);
         }
         finally
         {
@@ -74,12 +75,12 @@ public sealed partial class AboutPage : Page
         DownloadLink.IsEnabled = false;
 
         var progress = new Progress<double>(percent =>
-            UpdateStatusText.Text = $"Скачивание установщика… {percent:0}%");
+            UpdateStatusText.Text = Loc.Format("LBB03A8DD", percent));
 
         try
         {
             var setupPath = await UpdateService.DownloadSetupAsync(_release.SetupUrl, progress);
-            UpdateStatusText.Text = "Обновление скачано. Программа закроется, и начнётся установка…";
+            UpdateStatusText.Text = Loc.Get("LC0EC64E7");
 
             Process.Start(new ProcessStartInfo(setupPath)
             {
@@ -92,7 +93,7 @@ public sealed partial class AboutPage : Page
         }
         catch (Exception ex)
         {
-            UpdateStatusText.Text = $"Не удалось установить обновление: {ex.Message}";
+            UpdateStatusText.Text = Loc.Format("LE56292CA", ex.Message);
             CheckUpdateButton.IsEnabled = true;
             InstallUpdateButton.IsEnabled = true;
             SetupLink.IsEnabled = true;

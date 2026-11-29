@@ -1,4 +1,5 @@
 using System.Text;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Models;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -14,14 +15,14 @@ public sealed partial class ClipboardCopyDialog : ContentDialog
 
     private static readonly (string Name, string Token)[] Tokens =
     [
-        ("Название", "{Name}"),
-        ("Издатель", "{Publisher}"),
-        ("Версия", "{Version}"),
-        ("Дата установки", "{Date}"),
-        ("Размер", "{Size}"),
-        ("Тип", "{Kind}"),
-        ("Папка установки", "{Location}"),
-        ("Команда удаления", "{Uninstall}")
+        (Loc.Get("L3DE49828"), "{Name}"),
+        (Loc.Get("LCBD62640"), "{Publisher}"),
+        (Loc.Get("L97C248CB"), "{Version}"),
+        (Loc.Get("LE9CA0FA8"), "{Date}"),
+        (Loc.Get("L98713E88"), "{Size}"),
+        (Loc.Get("LD25691CA"), "{Kind}"),
+        (Loc.Get("L2D398633"), "{Location}"),
+        (Loc.Get("L6BE5B3C4"), "{Uninstall}")
     ];
 
     public ClipboardCopyDialog(IEnumerable<InstalledApp> apps)
@@ -78,6 +79,6 @@ public sealed partial class ClipboardCopyDialog : ContentDialog
             builder.AppendLine(line);
         }
         ResultText.Text = builder.ToString();
-        CountText.Text = $"Строк: {_apps.Count}";
+        CountText.Text = Loc.Format("L47F81387", _apps.Count);
     }
 }

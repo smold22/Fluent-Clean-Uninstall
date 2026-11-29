@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Models;
 using BCU.WinUI.Services;
 using Microsoft.UI.Xaml;
@@ -32,7 +33,7 @@ public sealed partial class StartupPage : Page
         }
         catch (Exception ex)
         {
-            Status.Text = $"Ошибка чтения автозагрузки: {ex.Message}";
+            Status.Text = Loc.Format("LD180CCE3", ex.Message);
         }
     }
 
@@ -50,7 +51,7 @@ public sealed partial class StartupPage : Page
             _ => shown.OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
         };
         StartupList.ItemsSource = (_sortDescending ? ordered.Reverse() : ordered).ToList();
-        Status.Text = $"Записей: {shown.Count} из {_items.Count} • включено: {_items.Count(x => x.IsEnabled)}";
+        Status.Text = Loc.Format("LDEE965CF", shown.Count, _items.Count, _items.Count(x => x.IsEnabled));
     }
 
     /// <summary>Заголовки столбцов сортируют список так же, как на странице «Программы».</summary>
@@ -74,7 +75,7 @@ public sealed partial class StartupPage : Page
     {
         if (sender is not CheckBox box || box.DataContext is not StartupItem item) return;
         var error = _service.Toggle(item, box.IsChecked == true);
-        if (error != null) await ShowMessage("Не удалось изменить запись", error, "Закрыть");
+        if (error != null) await ShowMessage(Loc.Get("LB17B5ABA"), error, Loc.Get("L4AE50D30"));
         Refresh();
     }
 
@@ -87,16 +88,16 @@ public sealed partial class StartupPage : Page
         var selected = StartupList.SelectedItems.Cast<StartupItem>().ToList();
         if (selected.Count == 0)
         {
-            await ShowMessage("Нет выбранных записей", "Выберите записи в списке.", "Понятно");
+            await ShowMessage(Loc.Get("LFBBA1536"), Loc.Get("LD4E07B3C"), Loc.Get("LF127F2A1"));
             return;
         }
 
         var errors = selected.Select(item => _service.Toggle(item, enabled)).Where(x => x != null).ToList();
         Refresh();
         if (errors.Count > 0)
-            await ShowMessage("Часть записей не изменена", string.Join("\n", errors.Take(5)), "Закрыть");
+            await ShowMessage(Loc.Get("LFAF1F277"), string.Join("\n", errors.Take(5)), Loc.Get("L4AE50D30"));
         else
-            Status.Text = $"Изменено записей: {selected.Count}";
+            Status.Text = Loc.Format("LFB9C2FF3", selected.Count);
     }
 
     private async void Remove_Click(object sender, RoutedEventArgs e)
@@ -104,16 +105,16 @@ public sealed partial class StartupPage : Page
         var selected = StartupList.SelectedItems.Cast<StartupItem>().ToList();
         if (selected.Count == 0)
         {
-            await ShowMessage("Нет выбранных записей", "Выберите записи в списке.", "Понятно");
+            await ShowMessage(Loc.Get("LFBBA1536"), Loc.Get("LD4E07B3C"), Loc.Get("LF127F2A1"));
             return;
         }
 
         var confirm = new ContentDialog
         {
-            Title = "Удалить записи автозагрузки?",
-            Content = $"Будет удалено записей: {selected.Count}. Перед удалением рекомендуется создать резервную копию.",
-            PrimaryButtonText = "Удалить",
-            CloseButtonText = "Отмена",
+            Title = Loc.Get("LBFFEBDB8"),
+            Content = Loc.Format("LB5B8BAE4", selected.Count),
+            PrimaryButtonText = Loc.Get("L86EA33AE"),
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -121,17 +122,17 @@ public sealed partial class StartupPage : Page
 
         var errors = selected.Select(item => _service.Remove(item)).Where(x => x != null).ToList();
         Refresh();
-        await ShowMessage("Готово",
-            $"Удалено: {selected.Count - errors.Count} • Ошибок: {errors.Count}", "Понятно");
+        await ShowMessage(Loc.Get("L398C7D4F"),
+            Loc.Format("LB7A9B4E3", selected.Count - errors.Count, errors.Count), Loc.Get("LF127F2A1"));
     }
 
     private async void Add_Click(object sender, RoutedEventArgs e)
     {
-        var nameBox = new TextBox { Header = "Название", PlaceholderText = "Моя программа" };
-        var commandBox = new TextBox { Header = "Команда", PlaceholderText = "C:\\Program Files\\App\\app.exe -autostart" };
-        var scopeBox = new ComboBox { Header = "Область", SelectedIndex = 0 };
-        scopeBox.Items.Add("Текущий пользователь");
-        scopeBox.Items.Add("Все пользователи (администратор)");
+        var nameBox = new TextBox { Header = Loc.Get("L3DE49828"), PlaceholderText = Loc.Get("L7FE1D1E9") };
+        var commandBox = new TextBox { Header = Loc.Get("L0FE2342C"), PlaceholderText = "C:\\Program Files\\App\\app.exe -autostart" };
+        var scopeBox = new ComboBox { Header = Loc.Get("LECF9896F"), SelectedIndex = 0 };
+        scopeBox.Items.Add(Loc.Get("L3D93B99A"));
+        scopeBox.Items.Add(Loc.Get("L50B498D2"));
 
         var panel = new StackPanel { Spacing = 12 };
         panel.Children.Add(nameBox);
@@ -140,10 +141,10 @@ public sealed partial class StartupPage : Page
 
         var dialog = new ContentDialog
         {
-            Title = "Новая запись автозагрузки",
+            Title = Loc.Get("L1E9E3220"),
             Content = panel,
-            PrimaryButtonText = "Добавить",
-            CloseButtonText = "Отмена",
+            PrimaryButtonText = Loc.Get("L559A87F7"),
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = XamlRoot
         };
@@ -151,8 +152,8 @@ public sealed partial class StartupPage : Page
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
         var error = _service.Create(nameBox.Text, commandBox.Text, scopeBox.SelectedIndex == 1);
         Refresh();
-        await ShowMessage(error == null ? "Запись добавлена" : "Ошибка",
-            error ?? $"Добавлена запись «{nameBox.Text}».", "Понятно");
+        await ShowMessage(error == null ? Loc.Get("L3B975457") : Loc.Get("L72AECD9A"),
+            error ?? Loc.Format("L8B186DCB", nameBox.Text), Loc.Get("LF127F2A1"));
     }
 
     private async void Open_Click(object sender, RoutedEventArgs e)
@@ -180,7 +181,7 @@ public sealed partial class StartupPage : Page
         }
         catch (Exception ex)
         {
-            await ShowMessage("Ошибка", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L72AECD9A"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -189,7 +190,7 @@ public sealed partial class StartupPage : Page
         var item = StartupList.SelectedItems.Cast<StartupItem>().FirstOrDefault();
         if (item == null) return;
         var error = _service.Run(item);
-        if (error != null) await ShowMessage("Не удалось запустить", error, "Закрыть");
+        if (error != null) await ShowMessage(Loc.Get("LA5775ABD"), error, Loc.Get("L4AE50D30"));
     }
 
     private async void Backup_Click(object sender, RoutedEventArgs e)
@@ -197,9 +198,9 @@ public sealed partial class StartupPage : Page
         var picker = new FileSavePicker
         {
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = "автозагрузка-резерв"
+            SuggestedFileName = Loc.Get("LC4F11F80")
         };
-        picker.FileTypeChoices.Add("Текстовый файл", [".txt"]);
+        picker.FileTypeChoices.Add(Loc.Get("L6E4A3290"), [".txt"]);
         try
         {
             WinRT.Interop.InitializeWithWindow.Initialize(picker,
@@ -209,11 +210,11 @@ public sealed partial class StartupPage : Page
             var lines = _items.Select(x =>
                 $"{(x.IsEnabled ? "1" : "0")}\t{x.Name}\t{x.Source}\t{x.Command}");
             await FileIO.WriteTextAsync(file, string.Join("\n", lines));
-            Status.Text = $"Резервная копия сохранена: {file.Path}";
+            Status.Text = Loc.Format("L186AE970", file.Path);
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Ошибка резервной копии", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L91C4A9D4"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -222,9 +223,9 @@ public sealed partial class StartupPage : Page
         var picker = new FileSavePicker
         {
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = "автозагрузка"
+            SuggestedFileName = Loc.Get("L8A9FB4BB")
         };
-        picker.FileTypeChoices.Add("Текстовый файл", [".txt"]);
+        picker.FileTypeChoices.Add(Loc.Get("L6E4A3290"), [".txt"]);
         try
         {
             WinRT.Interop.InitializeWithWindow.Initialize(picker,
@@ -233,11 +234,11 @@ public sealed partial class StartupPage : Page
             if (file == null) return;
             var lines = _items.Select(x => $"{x.Name}\t{x.Source}\t{x.Command}");
             await FileIO.WriteTextAsync(file, string.Join("\n", lines));
-            Status.Text = $"Экспортировано записей: {_items.Count}";
+            Status.Text = Loc.Format("L3441017E", _items.Count);
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Ошибка экспорта", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L3FA166D8"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 

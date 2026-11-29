@@ -7,30 +7,30 @@
 
     <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
         <CommandBar Grid.Row="0" DefaultLabelPosition="Right" OverflowButtonVisibility="Auto">
-            <AppBarButton Icon="Refresh" Label="Сканировать" Command="{x:Bind ViewModel.ScanCommand}" />
+            <AppBarButton Icon="Refresh" Label="{StaticResource L00587862}" Command="{x:Bind ViewModel.ScanCommand}" />
             <AppBarSeparator />
-            <AppBarButton Icon="SelectAll" Label="Выбрать все" Command="{x:Bind ViewModel.SelectAllCommand}" />
-            <AppBarButton Icon="ClearSelection" Label="Снять все" Command="{x:Bind ViewModel.SelectNoneCommand}" />
+            <AppBarButton Icon="SelectAll" Label="{StaticResource LBDDA7682}" Command="{x:Bind ViewModel.SelectAllCommand}" />
+            <AppBarButton Icon="ClearSelection" Label="{StaticResource L3657A98E}" Command="{x:Bind ViewModel.SelectNoneCommand}" />
             <AppBarSeparator />
-            <AppBarButton Icon="Save" Label="Резервная копия" Click="Backup_Click" />
-            <AppBarButton Icon="Download" Label="Экспорт" Click="Export_Click" />
-            <AppBarButton Icon="OpenFile" Label="Открыть" Click="Open_Click" />
-            <AppBarButton Icon="List" Label="Сведения" Click="Details_Click" />
-            <AppBarButton Icon="Delete" Label="Удалить выбранное" Click="Clean_Click" />
+            <AppBarButton Icon="Save" Label="{StaticResource L72F931BD}" Click="Backup_Click" />
+            <AppBarButton Icon="Download" Label="{StaticResource LDD5016C8}" Click="Export_Click" />
+            <AppBarButton Icon="OpenFile" Label="{StaticResource L1259571A}" Click="Open_Click" />
+            <AppBarButton Icon="List" Label="{StaticResource L99BF044D}" Click="Details_Click" />
+            <AppBarButton Icon="Delete" Label="{StaticResource L81FE5BCE}" Click="Clean_Click" />
             <CommandBar.Content>
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,12,0">
-                    <TextBlock Text="Режим:" VerticalAlignment="Center" Opacity="0.8" />
+                    <TextBlock Text="{StaticResource L38CCD113}" VerticalAlignment="Center" Opacity="0.8" />
                     <ComboBox Width="210" SelectedIndex="{x:Bind ViewModel.ModeIndex, Mode=TwoWay}">
-                        <ComboBoxItem Content="Остатки приложений" />
-                        <ComboBoxItem Content="Правила Winapp2" />
+                        <ComboBoxItem Content="{StaticResource LBD61A39A}" />
+                        <ComboBoxItem Content="{StaticResource L5F7EDF23}" />
                     </ComboBox>
                 </StackPanel>
             </CommandBar.Content>
         </CommandBar>
 
         <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Warning" Margin="0,8,0,0"
-                      Title="Внимание"
-                      Message="Проверьте список вручную. Удаляются только отмеченные объекты; папки с действующим деинсталлятором пропускаются." />
+                      Title="{StaticResource L5F5F867E}"
+                      Message="{StaticResource L9B49C9E0}" />
 
         <!-- Правила Winapp2 загружаются отдельно и позволяют выбрать нужные записи. -->
         <Grid Grid.Row="2" Height="230" Margin="0,8,0,0"
@@ -45,22 +45,22 @@
                     BorderThickness="1" CornerRadius="8" />
             <StackPanel Grid.Row="0" Orientation="Vertical" Spacing="8" Margin="0,0,0,8">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button Content="Обновить список" Command="{x:Bind ViewModel.ReloadRulesCommand}" />
-                    <Button Content="Выбрать все" Command="{x:Bind ViewModel.SelectAllRulesCommand}" />
-                    <Button Content="Снять все" Command="{x:Bind ViewModel.SelectNoneRulesCommand}" />
+                    <Button Content="{StaticResource L0CD9C0DF}" Command="{x:Bind ViewModel.ReloadRulesCommand}" />
+                    <Button Content="{StaticResource LBDDA7682}" Command="{x:Bind ViewModel.SelectAllRulesCommand}" />
+                    <Button Content="{StaticResource L3657A98E}" Command="{x:Bind ViewModel.SelectNoneRulesCommand}" />
                     <TextBlock Text="{x:Bind ViewModel.RulesStatusText, Mode=OneWay}" VerticalAlignment="Center"
                                TextWrapping="Wrap" Opacity="0.8" />
                 </StackPanel>
                 <Grid Margin="8,0,16,0" Padding="0,0,0,6" BorderThickness="0,0,0,1"
                       BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                       ColumnDefinitions="36,*,180,150">
-                    <Button Grid.Column="1" Content="Правило"
+                    <Button Grid.Column="1" Content="{StaticResource L7A34D10F}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
-                    <Button Grid.Column="2" Content="Категория"
+                    <Button Grid.Column="2" Content="{StaticResource L19C85838}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
-                    <Button Grid.Column="3" Content="Предупреждение"
+                    <Button Grid.Column="3" Content="{StaticResource LE48B13ED}"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Padding="0" Background="Transparent" BorderThickness="0" />
                 </Grid>
@@ -100,13 +100,13 @@
         <Grid Grid.Row="3" Margin="8,0,16,0" Padding="0,0,0,6" BorderThickness="0,0,0,1"
               BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
               ColumnDefinitions="42,2.4*,2.4*,120">
-            <Button Grid.Column="1" Content="Объект"
+            <Button Grid.Column="1" Content="{StaticResource L1F85D203}"
                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                     Padding="0" Background="Transparent" BorderThickness="0" />
-            <Button Grid.Column="2" Content="Правило / причина"
+            <Button Grid.Column="2" Content="{StaticResource L79D77056}"
                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                     Padding="0" Background="Transparent" BorderThickness="0" />
-            <Button Grid.Column="3" Content="Размер"
+            <Button Grid.Column="3" Content="{StaticResource L98713E88}"
                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Right"
                     Padding="0" Background="Transparent" BorderThickness="0" />
         </Grid>
@@ -153,7 +153,7 @@
                            TextWrapping="Wrap" Opacity="0.8" />
             </StackPanel>
             <TextBlock Grid.Column="1" VerticalAlignment="Center" Opacity="0.8">
-                <Run Text="Выбрано: " /><Run Text="{x:Bind ViewModel.SelectedCount, Mode=OneWay}" />
+                <Run Text="{StaticResource L3EF8B742}" /><Run Text="{x:Bind ViewModel.SelectedCount, Mode=OneWay}" />
                 <Run Text=" • " /><Run Text="{x:Bind ViewModel.SelectedSizeText, Mode=OneWay}" />
             </TextBlock>
         </Grid>

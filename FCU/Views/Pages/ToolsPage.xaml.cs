@@ -1,4 +1,5 @@
 using BCU.WinUI.Services;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Views.Dialogs;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -17,16 +18,16 @@ public sealed partial class ToolsPage : Page
     }
 
     private async void ExportJson_Click(object sender, RoutedEventArgs e) =>
-        await ExportAsync(".json", "список-программ", "JSON", text => text);
+        await ExportAsync(".json", Loc.Get("L16BE6D22"), "JSON", text => text);
 
     private async void ExportCsv_Click(object sender, RoutedEventArgs e) =>
-        await ExportAsync(".csv", "список-программ", "CSV", text => text);
+        await ExportAsync(".csv", Loc.Get("L16BE6D22"), "CSV", text => text);
 
     private async Task ExportAsync(string extension, string baseName, string choice, Func<string, string> transform)
     {
         if (App.State.Apps.Count == 0)
         {
-            Status.Text = "Список программ пуст — сначала обновите его на вкладке «Программы».";
+            Status.Text = Loc.Get("L7AB09EF1");
             return;
         }
 
@@ -48,11 +49,11 @@ public sealed partial class ToolsPage : Page
                 ? ToolsService.ToCsv(App.State.Apps)
                 : ToolsService.ToJson(App.State.Apps);
             await FileIO.WriteTextAsync(file, transform(text));
-            Status.Text = $"Сохранено: {file.Path}";
+            Status.Text = Loc.Format("LA6F5EAE1", file.Path);
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            Status.Text = $"Ошибка: {ex.Message}";
+            Status.Text = Loc.Format("L8C2A3EC2", ex.Message);
         }
     }
 
@@ -60,21 +61,21 @@ public sealed partial class ToolsPage : Page
     {
         if (App.State.Apps.Count == 0)
         {
-            Status.Text = "Список программ пуст.";
+            Status.Text = Loc.Get("L79A07069");
             return;
         }
 
         var package = new DataPackage();
         package.SetText(string.Join("\n", App.State.Apps.Select(a => a.Name)));
         Clipboard.SetContent(package);
-        Status.Text = $"Скопировано названий: {App.State.Apps.Count}";
+        Status.Text = Loc.Format("LB3A84D26", App.State.Apps.Count);
     }
 
     private async void ClipboardTemplate_Click(object sender, RoutedEventArgs e)
     {
         if (App.State.Apps.Count == 0)
         {
-            Status.Text = "Список программ пуст.";
+            Status.Text = Loc.Get("L79A07069");
             return;
         }
         var selected = App.State.Apps.Where(a => a.IsSelected).ToList();
@@ -83,7 +84,7 @@ public sealed partial class ToolsPage : Page
             XamlRoot = XamlRoot
         };
         await dialog.ShowAsync();
-        Status.Text = "Сведения скопированы в буфер обмена.";
+        Status.Text = Loc.Get("L94A8E275");
     }
 
     private async void OpenLogs_Click(object sender, RoutedEventArgs e)
@@ -101,10 +102,10 @@ public sealed partial class ToolsPage : Page
 
         var confirm = new ContentDialog
         {
-            Title = "Очистить логи?",
-            Content = "Будут удалены файлы .log в папке приложения. Настройки не затрагиваются.",
-            PrimaryButtonText = "Очистить",
-            CloseButtonText = "Отмена",
+            Title = Loc.Get("L41484A9D"),
+            Content = Loc.Get("LB304F936"),
+            PrimaryButtonText = Loc.Get("L98B2073E"),
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -115,6 +116,6 @@ public sealed partial class ToolsPage : Page
         {
             try { File.Delete(file); count++; } catch { /* file in use */ }
         }
-        Status.Text = $"Удалено файлов: {count}";
+        Status.Text = Loc.Format("L9FB09620", count);
     }
 }

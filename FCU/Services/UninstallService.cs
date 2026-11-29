@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using System.Text.RegularExpressions;
 using BCU.WinUI.Models;
 using Windows.Management.Deployment;
@@ -17,7 +18,7 @@ public sealed class UninstallService
 
         var command = BuildCommand(app, silent);
         if (string.IsNullOrWhiteSpace(command.Command))
-            return new UninstallResult(false, -1, "Для этой программы не найдена команда удаления.");
+            return new UninstallResult(false, -1, Loc.Get("L3A8B42A8"));
 
         try
         {
@@ -31,21 +32,21 @@ public sealed class UninstallService
 
             using var process = Process.Start(psi);
             if (process == null)
-                return new UninstallResult(false, -1, "Не удалось запустить деинсталлятор.");
+                return new UninstallResult(false, -1, Loc.Get("L9FA188ED"));
 
             await process.WaitForExitAsync(token);
             var code = process.ExitCode;
             return new UninstallResult(code == 0, code, code == 0
-                ? "Программа удалена. Перезагрузите компьютер, чтобы завершить очистку."
-                : $"Деинсталлятор завершился с кодом {code}.");
+                ? Loc.Get("LE1661163")
+                : Loc.Format("LE6E2DBEE", code));
         }
         catch (OperationCanceledException)
         {
-            return new UninstallResult(false, -1, "Удаление отменено.");
+            return new UninstallResult(false, -1, Loc.Get("L87B8A31F"));
         }
         catch (Exception ex)
         {
-            return new UninstallResult(false, -1, $"Ошибка запуска: {ex.Message}");
+            return new UninstallResult(false, -1, Loc.Format("LD0D508D7", ex.Message));
         }
     }
 
@@ -109,7 +110,7 @@ public sealed class UninstallService
             var deployment = await manager.RemovePackageAsync(app.Id);
             var text = deployment.ErrorText;
             return string.IsNullOrEmpty(text)
-                ? new UninstallResult(true, 0, "Приложение Microsoft Store удалено.")
+                ? new UninstallResult(true, 0, Loc.Get("L8E1501B9"))
                 : new UninstallResult(false, deployment.ExtendedErrorCode?.HResult ?? -1, text);
         }
         catch (Exception ex)

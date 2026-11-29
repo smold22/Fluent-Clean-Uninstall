@@ -191,7 +191,7 @@ public sealed class CleaningService
                         count += cookies.CookiesRemoved;
                         bytes += cookies.BytesFreed;
                         if (cookies.CookiesRemoved > 0)
-                            progress?.Report($"Очищено cookie: {cookies.CookiesRemoved} • {file}");
+                            progress?.Report(Loc.Format("L1214CE1C", cookies.CookiesRemoved, file));
                     }
                     continue;
                 }
@@ -200,7 +200,7 @@ public sealed class CleaningService
                 File.Delete(file);
                 count++;
                 bytes += size;
-                progress?.Report($"Удалено: {file}");
+                progress?.Report(Loc.Format("LF9172B38", file));
             }
             catch { /* файл занят или уже удалён */ }
         }
@@ -213,7 +213,7 @@ public sealed class CleaningService
                 if (DeleteRegistryItem(regItem, registryExclusions))
                 {
                     count++;
-                    progress?.Report($"Реестр: {regItem}");
+                    progress?.Report(Loc.Format("LE2B15193", regItem));
                 }
             }
             catch { /* нет прав или раздел уже удалён */ }

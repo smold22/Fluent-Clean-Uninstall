@@ -1,4 +1,5 @@
 using BCU.WinUI.Models;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using BCU.WinUI.ViewModels;
 using BCU.WinUI.Views.Dialogs;
@@ -35,7 +36,7 @@ public sealed partial class ApplicationsPage : Page
     {
         if (ViewModel.SelectedCount == 0)
         {
-            await ShowMessage("Нет выбранных программ", "Отметьте программы, которые нужно удалить.", "Понятно");
+            await ShowMessage(Loc.Get("LE9A9E0E9"), Loc.Get("L3DAF6820"), Loc.Get("LF127F2A1"));
             return;
         }
 
@@ -43,11 +44,11 @@ public sealed partial class ApplicationsPage : Page
         {
             var confirm = new ContentDialog
             {
-                Title = "Удалить выбранные программы?",
-                Content = $"Будут запущены собственные деинсталляторы {ViewModel.SelectedCount} программ " +
-                          $"(объём ≈ {ViewModel.SelectedSizeText}). Приложение само не удаляет файлы.",
-                PrimaryButtonText = "Удалить",
-                CloseButtonText = "Отмена",
+                Title = Loc.Get("L9DAEB7E9"),
+                Content = Loc.Format("LC7E587A5", ViewModel.SelectedCount) +
+                          Loc.Format("LA67CC0F7", ViewModel.SelectedSizeText),
+                PrimaryButtonText = Loc.Get("L86EA33AE"),
+                CloseButtonText = Loc.Get("L0EC753BE"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = XamlRoot
             };
@@ -81,8 +82,8 @@ public sealed partial class ApplicationsPage : Page
         // block the automatic post-uninstall scan until the user dismisses it.
         var failures = results.Count(r => !r.Success);
         if (failures > 0)
-            await ShowMessage("Удаление завершено с ошибками",
-                $"Не удалось удалить программ: {failures}. Подробности — в журнале окна удаления.", "Понятно");
+            await ShowMessage(Loc.Get("L8290129F"),
+                Loc.Format("LF2F49E0F", failures), Loc.Get("LF127F2A1"));
     }
 
     private async Task OfferLeftoverCleanupAsync(
@@ -97,7 +98,7 @@ public sealed partial class ApplicationsPage : Page
         var dialog = new LeftoversAfterUninstallDialog(removedApps) { XamlRoot = XamlRoot };
         await dialog.ShowAsync();
         if (!string.IsNullOrWhiteSpace(dialog.ResultMessage))
-            await ShowMessage("Очистка остатков", dialog.ResultMessage, "Понятно");
+            await ShowMessage(Loc.Get("LFA1EC430"), dialog.ResultMessage, Loc.Get("LF127F2A1"));
     }
 
     private async void Wizard_Click(object sender, RoutedEventArgs e)
@@ -106,7 +107,7 @@ public sealed partial class ApplicationsPage : Page
         if (targets.Count == 0) targets = ViewModel.Apps.ToList();
         if (targets.Count == 0)
         {
-            await ShowMessage("Мастер удаления", "Сначала обновите список программ.", "Понятно");
+            await ShowMessage(Loc.Get("L7F0DE99F"), Loc.Get("L2092BC3F"), Loc.Get("LF127F2A1"));
             return;
         }
 
@@ -129,7 +130,7 @@ public sealed partial class ApplicationsPage : Page
         var app = ViewModel.CurrentApp;
         if (app == null)
         {
-            await ShowMessage("Свойства", "Выберите программу в списке.", "Понятно");
+            await ShowMessage(Loc.Get("L70BC23DE"), Loc.Get("LB3918AA0"), Loc.Get("LF127F2A1"));
             return;
         }
 
@@ -138,7 +139,7 @@ public sealed partial class ApplicationsPage : Page
         if (result == ContentDialogResult.Primary)
         {
             try { _uninstaller.Modify(app); }
-            catch (Exception ex) { await ShowMessage("Ошибка", ex.Message, "Закрыть"); }
+            catch (Exception ex) { await ShowMessage(Loc.Get("L72AECD9A"), ex.Message, Loc.Get("L4AE50D30")); }
         }
         else if (result == ContentDialogResult.Secondary)
         {
@@ -154,7 +155,7 @@ public sealed partial class ApplicationsPage : Page
         var picker = new FileSavePicker
         {
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = "список-программ"
+            SuggestedFileName = Loc.Get("L16BE6D22")
         };
         picker.FileTypeChoices.Add("JSON", [".json"]);
         picker.FileTypeChoices.Add("CSV", [".csv"]);
@@ -172,11 +173,11 @@ public sealed partial class ApplicationsPage : Page
                 ? ToolsService.ToCsv(apps)
                 : ToolsService.ToJson(apps);
             await FileIO.WriteTextAsync(file, text);
-            await ShowMessage("Экспорт завершён", $"Файл сохранён: {file.Path}", "Понятно");
+            await ShowMessage(Loc.Get("L32C7246A"), Loc.Format("L9A3B2932", file.Path), Loc.Get("LF127F2A1"));
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Экспорт не выполнен", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L15B42EDC"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -185,7 +186,7 @@ public sealed partial class ApplicationsPage : Page
         var app = ViewModel.CurrentApp;
         if (app == null || !Directory.Exists(app.InstallLocation)) return;
         try { await Launcher.LaunchFolderPathAsync(app.InstallLocation); }
-        catch (Exception ex) { await ShowMessage("Ошибка", ex.Message, "Закрыть"); }
+        catch (Exception ex) { await ShowMessage(Loc.Get("L72AECD9A"), ex.Message, Loc.Get("L4AE50D30")); }
     }
 
     private async void Modify_Click(object sender, RoutedEventArgs e)
@@ -193,7 +194,7 @@ public sealed partial class ApplicationsPage : Page
         var app = ViewModel.CurrentApp;
         if (app == null) return;
         try { _uninstaller.Modify(app); }
-        catch (Exception ex) { await ShowMessage("Ошибка", ex.Message, "Закрыть"); }
+        catch (Exception ex) { await ShowMessage(Loc.Get("L72AECD9A"), ex.Message, Loc.Get("L4AE50D30")); }
     }
 
     private void Comment_LostFocus(object sender, RoutedEventArgs e)

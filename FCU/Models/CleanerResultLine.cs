@@ -1,4 +1,5 @@
 using BCU.WinUI.Integration.Winapp2.Models;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -22,7 +23,7 @@ public sealed class CleanerResultLine : ObservableObject
     public long Bytes { get; }
     public RegistryItemToDelete? Registry { get; }
     public bool IsRegistry => Registry is not null;
-    public string Kind => IsRegistry ? "Реестр" : "Файл";
+    public string Kind => IsRegistry ? Loc.Get("LB543BD83") : Loc.Get("L94B8DF93");
     public string EntryName => Entry.Name;
     public string SizeText => SizeFormatter.Format(Bytes);
 

@@ -1,4 +1,5 @@
 using BCU.WinUI.Integration.Winapp2.Models;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -35,8 +36,8 @@ public sealed class CleanerEntryItem : ObservableObject
     public bool IsCustom => Entry.IsCustom;
 
     public string Details =>
-        (IsCustom ? "Пользовательское правило • " : "") +
-        $"файловых правил: {Entry.FileKeys.Count} • правил реестра: {Entry.RegKeys.Count}";
+        (IsCustom ? Loc.Get("L6A150BC2") : "") +
+        Loc.Format("LF0A24B94", Entry.FileKeys.Count, Entry.RegKeys.Count);
 
     public bool IsSelected
     {

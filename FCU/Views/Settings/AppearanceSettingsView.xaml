@@ -4,23 +4,23 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <StackPanel Spacing="10">
-        <TextBlock Text="Внешний вид" FontSize="13" FontWeight="SemiBold" />
+        <TextBlock Text="{StaticResource L22BF0610}" FontSize="13" FontWeight="SemiBold" />
 
         <Border Padding="18,14" CornerRadius="8"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <StackPanel Spacing="4">
-                    <TextBlock Text="Тема приложения" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock Text="Выберите, как FCU выглядит на вашем устройстве."
+                    <TextBlock Text="{StaticResource LF5E5EB98}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{StaticResource L912D5BB6}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Style="{ThemeResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                 </StackPanel>
                 <ComboBox x:Name="ThemeCombo" Grid.Column="1" MinWidth="140" VerticalAlignment="Center"
                           SelectionChanged="ThemeCombo_SelectionChanged">
-                    <ComboBoxItem Content="Системная" />
-                    <ComboBoxItem Content="Светлая" />
-                    <ComboBoxItem Content="Тёмная" />
+                    <ComboBoxItem Content="{StaticResource LAFEB1940}" />
+                    <ComboBoxItem Content="{StaticResource L8080010C}" />
+                    <ComboBoxItem Content="{StaticResource LBD16B234}" />
                 </ComboBox>
             </Grid>
         </Border>
@@ -30,8 +30,8 @@
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <StackPanel Spacing="4">
-                    <TextBlock Text="Фон окна" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock Text="Материал под вкладками и панелями инструментов. Mica Alt — более насыщенный, Acrylic — полупрозрачный."
+                    <TextBlock Text="{StaticResource L5D4700DF}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{StaticResource L9ACBBB99}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Style="{ThemeResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                 </StackPanel>
@@ -49,15 +49,15 @@
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <StackPanel Spacing="4">
-                    <TextBlock Text="Язык" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <TextBlock Text="Переопределить язык интерфейса. Требуется перезапуск для применения. Доступен русский язык."
+                    <TextBlock Text="{StaticResource LED3F0E50}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{StaticResource LDF034D76}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Style="{ThemeResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                 </StackPanel>
                 <ComboBox x:Name="LanguageCombo" Grid.Column="1" MinWidth="140" VerticalAlignment="Center"
                           SelectionChanged="LanguageCombo_SelectionChanged">
-                    <ComboBoxItem Content="Системный" Tag="system" />
-                    <ComboBoxItem Content="Русский" Tag="ru" />
+                    <ComboBoxItem Content="{StaticResource LECA17171}" Tag="system" />
+                    <ComboBoxItem Content="{StaticResource L5537FC8E}" Tag="ru" />
                 </ComboBox>
             </Grid>
         </Border>

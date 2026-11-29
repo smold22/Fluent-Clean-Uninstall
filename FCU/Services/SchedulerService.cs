@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using System.Globalization;
 
 namespace BCU.WinUI.Services;
@@ -61,7 +62,7 @@ public static class SchedulerService
                 info.ArgumentList.Add(argument);
 
             using var process = Process.Start(info)
-                ?? throw new InvalidOperationException("Не удалось запустить schtasks.exe.");
+                ?? throw new InvalidOperationException(Loc.Get("L549894DB"));
             var output = await process.StandardOutput.ReadToEndAsync();
             var error = await process.StandardError.ReadToEndAsync();
             await process.WaitForExitAsync();

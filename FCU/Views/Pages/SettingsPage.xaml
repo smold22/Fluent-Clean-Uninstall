@@ -19,37 +19,37 @@
                                  PaneDisplayMode="Left"
                                  OpenPaneLength="220"
                                  CompactPaneLength="48"
-                                 PaneTitle="Настройки"
+                                 PaneTitle="{StaticResource L7F17C7C6}"
                                  SelectionChanged="SectionsNav_SelectionChanged">
                 <muxc:NavigationView.MenuItems>
-                    <muxc:NavigationViewItem Content="Внешний вид" Tag="appearance" IsSelected="True">
+                    <muxc:NavigationViewItem Content="{StaticResource L22BF0610}" Tag="appearance" IsSelected="True">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE790;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Сканирование" Tag="scan">
+                    <muxc:NavigationViewItem Content="{StaticResource L55784C0A}" Tag="scan">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE721;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Удаление" Tag="uninstall">
+                    <muxc:NavigationViewItem Content="{StaticResource L04963DB0}" Tag="uninstall">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE74D;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Базы правил" Tag="databases">
+                    <muxc:NavigationViewItem Content="{StaticResource LD8022D99}" Tag="databases">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE8A5;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Правила Winapp2" Tag="rules">
+                    <muxc:NavigationViewItem Content="{StaticResource L5F7EDF23}" Tag="rules">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE82D;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="История" Tag="history">
+                    <muxc:NavigationViewItem Content="{StaticResource LD5FEC747}" Tag="history">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE81C;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Куки" Tag="cookies">
+                    <muxc:NavigationViewItem Content="{StaticResource L917A4934}" Tag="cookies">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE7C3;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Задачи после очистки" Tag="tasks">
+                    <muxc:NavigationViewItem Content="{StaticResource LF54201BB}" Tag="tasks">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE9D5;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Планировщик" Tag="scheduler">
+                    <muxc:NavigationViewItem Content="{StaticResource L79BC70F0}" Tag="scheduler">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE823;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
-                    <muxc:NavigationViewItem Content="Резервная копия" Tag="backup">
+                    <muxc:NavigationViewItem Content="{StaticResource L72F931BD}" Tag="backup">
                         <muxc:NavigationViewItem.Icon><FontIcon Glyph="&#xE74E;" /></muxc:NavigationViewItem.Icon>
                     </muxc:NavigationViewItem>
                 </muxc:NavigationView.MenuItems>
@@ -69,14 +69,14 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Сканирование" FontSize="17" FontWeight="SemiBold" />
-                        <ToggleSwitch Header="Учитывать приложения Microsoft Store"
+                        <TextBlock Text="{StaticResource L55784C0A}" FontSize="17" FontWeight="SemiBold" />
+                        <ToggleSwitch Header="{StaticResource LC5B78929}"
                                       IsOn="{x:Bind Settings.IncludeStoreApps, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <ToggleSwitch Header="Показывать системные компоненты"
+                        <ToggleSwitch Header="{StaticResource LD3D5ADE2}"
                                       IsOn="{x:Bind Settings.IncludeSystemComponents, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <ToggleSwitch Header="Измерять размер папок установки (медленнее)"
+                        <ToggleSwitch Header="{StaticResource L1B90449D}"
                                       IsOn="{x:Bind Settings.MeasureInstallFolders, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
                     </StackPanel>
@@ -86,20 +86,20 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Удаление" FontSize="17" FontWeight="SemiBold" />
-                        <ToggleSwitch Header="Спрашивать подтверждение перед удалением"
+                        <TextBlock Text="{StaticResource L04963DB0}" FontSize="17" FontWeight="SemiBold" />
+                        <ToggleSwitch Header="{StaticResource LBEB737F1}"
                                       IsOn="{x:Bind Settings.ConfirmUninstall, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <ToggleSwitch Header="Использовать тихий режим деинсталлятора"
+                        <ToggleSwitch Header="{StaticResource L6B48A839}"
                                       IsOn="{x:Bind Settings.SilentUninstall, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <ToggleSwitch Header="Искать остатки после удаления программы"
+                        <ToggleSwitch Header="{StaticResource LC9783CDD}"
                                       IsOn="{x:Bind Settings.SearchLeftoversAfterUninstall, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <muxc:NumberBox x:Name="ConcurrencyBox" Header="Одновременных деинсталляторов"
+                        <muxc:NumberBox x:Name="ConcurrencyBox" Header="{StaticResource L4EA4653B}"
                                         Minimum="1" Maximum="8" SpinButtonPlacementMode="Compact"
                                         Width="220" HorizontalAlignment="Left" ValueChanged="Concurrency_Changed" />
-                        <TextBlock Text="Тихий режим поддерживается не всеми деинсталляторами — в этом случае откроется обычное окно удаления. После успешного удаления FCU ищет оставшиеся файлы и папки и предлагает удалить только отмеченное; при желании перед удалением создаётся ZIP-копия."
+                        <TextBlock Text="{StaticResource L82028CE0}"
                                    Opacity="0.7" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -108,34 +108,34 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Базы правил" FontSize="17" FontWeight="SemiBold" />
-                        <ToggleSwitch x:Name="Winapp2Toggle" Header="Winapp2.ini — основная база"
+                        <TextBlock Text="{StaticResource LD8022D99}" FontSize="17" FontWeight="SemiBold" />
+                        <ToggleSwitch x:Name="Winapp2Toggle" Header="{StaticResource L548FE07C}"
                                       IsOn="{x:Bind Settings.EnableWinapp2, Mode=OneWay}" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <TextBlock x:Name="Winapp2StatusText" Grid.Column="0" FontSize="12" Opacity="0.8"
                                        VerticalAlignment="Center" TextWrapping="Wrap" />
-                            <Button x:Name="DownloadWinapp2Button" Grid.Column="1" Content="Обновить"
+                            <Button x:Name="DownloadWinapp2Button" Grid.Column="1" Content="{StaticResource LC2F668E5}"
                                     VerticalAlignment="Center" Click="DownloadWinapp2_Click" />
                         </Grid>
-                        <ToggleSwitch x:Name="Winapp3Toggle" Header="Winapp3.ini — дополнительная база"
+                        <ToggleSwitch x:Name="Winapp3Toggle" Header="{StaticResource L42822134}"
                                       IsOn="{x:Bind Settings.EnableWinapp3, Mode=OneWay}" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <TextBlock x:Name="Winapp3StatusText" Grid.Column="0" FontSize="12" Opacity="0.8"
                                        VerticalAlignment="Center" TextWrapping="Wrap" />
-                            <Button x:Name="DownloadWinapp3Button" Grid.Column="1" Content="Скачать"
+                            <Button x:Name="DownloadWinapp3Button" Grid.Column="1" Content="{StaticResource LFE8F79F2}"
                                     VerticalAlignment="Center" Click="DownloadWinapp3_Click" />
                         </Grid>
-                        <TextBox x:Name="CustomPathBox" Header="Пользовательский файл правил (.ini)"
+                        <TextBox x:Name="CustomPathBox" Header="{StaticResource L860D7E75}"
                                  PlaceholderText="%AppData%\FCU\Custom.ini"
                                  TextChanged="CustomPath_Changed" />
                         <TextBlock x:Name="CustomPathStatusText" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="Выбрать файл…" Click="PickCustomPath_Click" />
-                            <Button Content="Папка баз" Click="OpenDatabaseFolder_Click" />
-                            <Button Content="Вернуть встроенную Winapp2" Click="ResetWinapp2_Click" />
+                            <Button Content="{StaticResource L8CDC5166}" Click="PickCustomPath_Click" />
+                            <Button Content="{StaticResource L87869E75}" Click="OpenDatabaseFolder_Click" />
+                            <Button Content="{StaticResource L17DD1768}" Click="ResetWinapp2_Click" />
                         </StackPanel>
                         <TextBlock x:Name="DatabaseMessageText" FontSize="12" Opacity="0.8" TextWrapping="Wrap" />
-                        <TextBlock Text="Winapp2.ini — CC BY-SA 4.0 с атрибуцией проекта MoscaDotTo/Winapp2. Встроенная копия не изменяется: скачанная база сохраняется отдельно."
+                        <TextBlock Text="{StaticResource L3E425648}"
                                    FontSize="12" Opacity="0.6" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -144,24 +144,24 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Правила Winapp2" FontSize="17" FontWeight="SemiBold" />
-                        <ToggleSwitch Header="Загружать пользовательские правила"
+                        <TextBlock Text="{StaticResource L5F7EDF23}" FontSize="17" FontWeight="SemiBold" />
+                        <ToggleSwitch Header="{StaticResource L9493A186}"
                                       IsOn="{x:Bind Settings.Winapp2CustomRulesEnabled, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <TextBlock Text="Правила из папки %AppData%\FCU\Custom подключаются при сканировании режима «Правила Winapp2»."
+                        <TextBlock Text="{StaticResource LB0539CEB}"
                                    Opacity="0.7" TextWrapping="Wrap" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="Открыть папку пользовательских правил" Click="OpenCustomFolder_Click" />
-                            <Button Content="Просмотр защищённых путей" Click="ShowProtectedPaths_Click" />
+                            <Button Content="{StaticResource L1931781C}" Click="OpenCustomFolder_Click" />
+                            <Button Content="{StaticResource L2596AB17}" Click="ShowProtectedPaths_Click" />
                         </StackPanel>
-                        <ToggleSwitch Header="Применять глобальные исключения"
+                        <ToggleSwitch Header="{StaticResource L7ABAFC52}"
                                       IsOn="{x:Bind Settings.Winapp2GlobalExclusionsEnabled, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <TextBox x:Name="ExclusionsBox" Header="Исключения (по одному правилу на строку)"
+                        <TextBox x:Name="ExclusionsBox" Header="{StaticResource LA589B8AF}"
                                  AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96"
                                  PlaceholderText="FILE|%AppData%\MyApp|*.tmp"
                                  TextChanged="Exclusions_Changed" />
-                        <TextBlock Text="Формат строки: FILE|путь|маска, PATH|путь либо REG|раздел реестра. Пример: FILE|%AppData%\MyApp|*.tmp"
+                        <TextBlock Text="{StaticResource L6E1A15F1}"
                                    Opacity="0.7" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -170,14 +170,14 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="История" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Text="Отслеживайте, сколько мусора накапливается со временем."
+                        <TextBlock Text="{StaticResource LD5FEC747}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource L790C1221}"
                                    Opacity="0.75" TextWrapping="Wrap" />
-                        <ToggleSwitch Header="Записывать историю очистки"
+                        <ToggleSwitch Header="{StaticResource LFCE5E540}"
                                       IsOn="{x:Bind Settings.CleanHistoryEnabled, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="Очистить историю" Click="ClearHistory_Click" />
+                            <Button Content="{StaticResource L8EAD3CD7}" Click="ClearHistory_Click" />
                             <TextBlock x:Name="HistorySummaryText" VerticalAlignment="Center"
                                        FontSize="12" Opacity="0.75" TextWrapping="Wrap" />
                         </StackPanel>
@@ -191,7 +191,7 @@
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>
-                        <TextBlock x:Name="EmptyHistoryText" Text="записей о запусках пока нет"
+                        <TextBlock x:Name="EmptyHistoryText" Text="{StaticResource L7618E961}"
                                    Opacity="0.6" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -206,17 +206,17 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Задачи после очистки" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Text="Одна команда в строке — выполняется последовательно после каждого прохода очистки."
+                        <TextBlock Text="{StaticResource LF54201BB}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource L55529A9A}"
                                    Opacity="0.75" TextWrapping="Wrap" />
-                        <ToggleSwitch Header="Выполнять команды после очистки"
+                        <ToggleSwitch Header="{StaticResource L8F7889CB}"
                                       IsOn="{x:Bind Settings.PostCleanEnabled, Mode=TwoWay}"
                                       Toggled="Setting_Changed" />
-                        <TextBox x:Name="PostCleanBox" Header="Команды (по одной на строку)"
+                        <TextBox x:Name="PostCleanBox" Header="{StaticResource L712BFEFF}"
                                  AcceptsReturn="True" TextWrapping="Wrap" MinHeight="120"
                                  PlaceholderText="cleanmgr.exe /sagerun:1&#x0a;start &quot;&quot; ms-settings:storagesense"
                                  TextChanged="PostClean_Changed" />
-                        <TextBlock Text="Команды выполняются последовательно через cmd.exe /c. Каждая команда ограничена 30 секундами."
+                        <TextBlock Text="{StaticResource LA7E5EB9A}"
                                    Opacity="0.7" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -225,28 +225,28 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Очистка по расписанию" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Text="Выполняет ту же очистку, что и вручную, через Планировщик заданий Windows. Задача запускается только во время вашего сеанса и не требует прав администратора."
+                        <TextBlock Text="{StaticResource L96904C36}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource LE1045119}"
                                    Opacity="0.75" TextWrapping="Wrap" />
-                        <ComboBox x:Name="SchedulerFrequency" Header="Периодичность" Width="260" HorizontalAlignment="Left"
+                        <ComboBox x:Name="SchedulerFrequency" Header="{StaticResource L00D57698}" Width="260" HorizontalAlignment="Left"
                                   SelectionChanged="Scheduler_Changed">
-                            <ComboBoxItem Content="Отключено" />
-                            <ComboBoxItem Content="Ежедневно" />
-                            <ComboBoxItem Content="Еженедельно (понедельник)" />
-                            <ComboBoxItem Content="При входе в систему" />
+                            <ComboBoxItem Content="{StaticResource L9D30B977}" />
+                            <ComboBoxItem Content="{StaticResource L7FCF2E48}" />
+                            <ComboBoxItem Content="{StaticResource LA28CD879}" />
+                            <ComboBoxItem Content="{StaticResource L211B7D02}" />
                         </ComboBox>
-                        <TimePicker x:Name="SchedulerTime" Header="Время"
+                        <TimePicker x:Name="SchedulerTime" Header="{StaticResource LC80D7E81}"
                                     ClockIdentifier="24HourClock" TimeChanged="SchedulerTime_Changed" />
-                        <CheckBox Content="Выключить ПК после очистки"
+                        <CheckBox Content="{StaticResource L4447D76D}"
                                   IsChecked="{x:Bind Settings.ModernSchedulerShutdownAfter, Mode=TwoWay}"
                                   Checked="Setting_Changed" Unchecked="Setting_Changed" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="Применить" Click="InstallScheduler_Click" />
-                            <Button Content="Удалить задачу" Click="RemoveScheduler_Click" />
-                            <Button Content="Открыть планировщик" Click="OpenScheduler_Click" />
+                            <Button Content="{StaticResource L768AF677}" Click="InstallScheduler_Click" />
+                            <Button Content="{StaticResource LBAF47B08}" Click="RemoveScheduler_Click" />
+                            <Button Content="{StaticResource L5D4347CC}" Click="OpenScheduler_Click" />
                         </StackPanel>
                         <TextBlock x:Name="SchedulerStatusText" FontSize="12" Opacity="0.75" TextWrapping="Wrap" />
-                        <TextBlock Text="Задача Windows запускает FCU с выбранными правилами в фоне. Журнал: %AppData%\FCU\scheduled.log."
+                        <TextBlock Text="{StaticResource LA2517512}"
                                    FontSize="12" Opacity="0.6" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -255,19 +255,19 @@
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Резервное копирование" FontSize="17" FontWeight="SemiBold" />
-                        <TextBlock Text="Экспортируйте или импортируйте свои настройки в виде JSON-файла."
+                        <TextBlock Text="{StaticResource LA8BE2AE0}" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="{StaticResource L3643207E}"
                                    Opacity="0.75" TextWrapping="Wrap" />
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button Content="Экспорт" Click="ExportSettings_Click" />
-                            <Button Content="Импорт" Click="ImportSettings_Click" />
+                            <Button Content="{StaticResource LDD5016C8}" Click="ExportSettings_Click" />
+                            <Button Content="{StaticResource L3F8C5517}" Click="ImportSettings_Click" />
                         </StackPanel>
-                        <TextBlock Text="Экспорт сохраняет все настройки, включая базы, исключения, историю и расписание."
+                        <TextBlock Text="{StaticResource LC0AC312C}"
                                    Opacity="0.7" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Настройки сохраняются автоматически в %AppData%\FCU\settings.json"
+                <TextBlock Text="{StaticResource L2D6885BB}"
                            Opacity="0.6" TextWrapping="Wrap" />
             </StackPanel>
         </ScrollViewer>

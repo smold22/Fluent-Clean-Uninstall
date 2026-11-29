@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Models;
 using BCU.WinUI.Services;
 using Microsoft.UI.Xaml;
@@ -99,8 +100,8 @@ public sealed partial class UninstallWizardDialog : ContentDialog
         catch { /* some processes are not accessible */ }
 
         ProcessText.Text = running.Count == 0
-            ? "Процессы с совпадающими именами не найдены."
-            : $"Запущены процессы: {string.Join(", ", running.Take(15))}. Закройте их перед удалением.";
+            ? Loc.Get("LDC8D7ED5")
+            : Loc.Format("L8BB300BB", string.Join(", ", running.Take(15)));
     }
 
     private void Primary_Click(ContentDialog sender, ContentDialogButtonClickEventArgs args)
@@ -141,20 +142,20 @@ public sealed partial class UninstallWizardDialog : ContentDialog
         Step2.Visibility = _step == 1 ? Visibility.Visible : Visibility.Collapsed;
         Step3.Visibility = _step == 2 ? Visibility.Visible : Visibility.Collapsed;
         Step4.Visibility = _step == 3 ? Visibility.Visible : Visibility.Collapsed;
-        SecondaryButtonText = _step == 0 ? "" : "Назад";
+        SecondaryButtonText = _step == 0 ? "" : Loc.Get("LF6DAB074");
         IsSecondaryButtonEnabled = _step > 0;
-        PrimaryButtonText = _step == 3 ? "Начать удаление" : "Далее";
+        PrimaryButtonText = _step == 3 ? Loc.Get("L527A5147") : Loc.Get("L9C714CF2");
 
         if (_step == 3)
         {
             var apps = _targets.Where(x => x.IsSelected).Concat(_related.Where(x => x.IsSelected)).ToList();
             var bytes = apps.Sum(x => x.EstimatedSizeBytes);
-            var size = bytes <= 0 ? "не измерено"
+            var size = bytes <= 0 ? Loc.Get("LAF96A914")
                 : bytes >= 1024L * 1024 * 1024
-                    ? $"{bytes / (1024.0 * 1024 * 1024):F2} ГБ"
-                    : $"{bytes / (1024.0 * 1024):F1} МБ";
-            SummaryText.Text = $"Будет запущено деинсталляторов: {apps.Count}\n" +
-                               $"Примерный объём: {size}\n\n" +
+                    ? Loc.Format("LACA07FFB", bytes / (1024.0 * 1024 * 1024))
+                    : Loc.Format("L63976663", bytes / (1024.0 * 1024));
+            SummaryText.Text = Loc.Format("L06204B71", apps.Count) +
+                               Loc.Format("L30E793FB", size) +
                                string.Join("\n", apps.Select(x => $"• {x.Name}"));
         }
     }

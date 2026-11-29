@@ -2,22 +2,22 @@
     x:Class="BCU.WinUI.Views.Dialogs.ClipboardCopyDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Копирование сведений"
-    PrimaryButtonText="Скопировать"
-    CloseButtonText="Закрыть"
+    Title="{StaticResource LB6E02765}"
+    PrimaryButtonText="{StaticResource LED49501E}"
+    CloseButtonText="{StaticResource L4AE50D30}"
     DefaultButton="Primary"
     MinWidth="560"
     MaxHeight="640">
 
     <StackPanel Spacing="12" MinWidth="520">
-        <TextBlock Text="Шаблон применяется к каждой выбранной программе. Используйте подстановки вида {Name}."
+        <TextBlock Text="{StaticResource LE848506D}"
                    TextWrapping="Wrap" Opacity="0.75" />
-        <ComboBox x:Name="PatternBox" Header="Подстановка" Width="260" SelectionChanged="PatternBox_SelectionChanged" />
-        <TextBox x:Name="PatternText" Header="Шаблон" Text="{x:Bind Pattern, Mode=TwoWay}"
+        <ComboBox x:Name="PatternBox" Header="{StaticResource L58E0AE2B}" Width="260" SelectionChanged="PatternBox_SelectionChanged" />
+        <TextBox x:Name="PatternText" Header="{StaticResource L7BD54E89}" Text="{x:Bind Pattern, Mode=TwoWay}"
                  AcceptsReturn="True" MinHeight="80" TextChanged="Pattern_Changed" />
-        <CheckBox x:Name="UnescapeBox" Content="Обрабатывать escape-последовательности (\n, \t)" IsChecked="True"
+        <CheckBox x:Name="UnescapeBox" Content="{StaticResource L4A156C4A}" IsChecked="True"
                   Checked="Pattern_Changed" Unchecked="Pattern_Changed" />
-        <TextBlock Text="Результат" FontWeight="SemiBold" />
+        <TextBlock Text="{StaticResource L9FA227C5}" FontWeight="SemiBold" />
         <TextBox x:Name="ResultText" IsReadOnly="True" AcceptsReturn="True" MinHeight="180" MaxHeight="240" />
         <TextBlock x:Name="CountText" Opacity="0.6" />
     </StackPanel>

@@ -1,4 +1,5 @@
 using BCU.WinUI.Models;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using BCU.WinUI.ViewModels;
 using Microsoft.UI.Xaml;
@@ -37,39 +38,39 @@ public sealed partial class JunkPage : Page
     {
         if (ViewModel.SelectedCount == 0)
         {
-            await ShowMessage("Нет выбранных объектов", "Отметьте объекты для удаления.", "Понятно");
+            await ShowMessage(Loc.Get("L18418BDA"), Loc.Get("LFCF259F3"), Loc.Get("LF127F2A1"));
             return;
         }
 
         var confirm = new ContentDialog
         {
-            Title = "Удалить выбранные остатки?",
-            Content = $"Будет удалено объектов: {ViewModel.SelectedCount} (≈ {ViewModel.SelectedSizeText}). Это действие нельзя отменить.",
-            PrimaryButtonText = "Удалить",
-            CloseButtonText = "Отмена",
+            Title = Loc.Get("L7B21365F"),
+            Content = Loc.Format("L198251E0", ViewModel.SelectedCount, ViewModel.SelectedSizeText),
+            PrimaryButtonText = Loc.Get("L86EA33AE"),
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
         if (await confirm.ShowAsync() != ContentDialogResult.Primary) return;
 
         await ViewModel.CleanAsync();
-        await ShowMessage("Очистка завершена", ViewModel.CleanResultMessage, "Понятно");
+        await ShowMessage(Loc.Get("L6AF73862"), ViewModel.CleanResultMessage, Loc.Get("LF127F2A1"));
     }
 
     private async void Backup_Click(object sender, RoutedEventArgs e)
     {
         if (ViewModel.SelectedCount == 0)
         {
-            await ShowMessage("Нет выбранных объектов", "Отметьте объекты для резервной копии.", "Понятно");
+            await ShowMessage(Loc.Get("L18418BDA"), Loc.Get("LAA5A8FC1"), Loc.Get("LF127F2A1"));
             return;
         }
 
         var picker = new FileSavePicker
         {
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = "резерв-остатков"
+            SuggestedFileName = Loc.Get("L45FE845A")
         };
-        picker.FileTypeChoices.Add("ZIP-архив", [".zip"]);
+        picker.FileTypeChoices.Add(Loc.Get("L69977EE7"), [".zip"]);
 
         try
         {
@@ -80,14 +81,14 @@ public sealed partial class JunkPage : Page
 
             var result = await _service.BackupAsync(ViewModel.Items, file.Path);
             var text = result.Errors.Count == 0
-                ? $"Скопировано файлов: {result.Count}.\nАрхив: {file.Path}"
-                : $"Скопировано файлов: {result.Count}. Ошибок: {result.Errors.Count}.\n" +
+                ? Loc.Format("L56DBFE5E", result.Count, file.Path)
+                : Loc.Format("LA1902260", result.Count, result.Errors.Count) +
                   string.Join("\n", result.Errors.Take(5));
-            await ShowMessage("Резервная копия", text, "Понятно");
+            await ShowMessage(Loc.Get("L72F931BD"), text, Loc.Get("LF127F2A1"));
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Резервная копия не создана", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L587B733F"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -95,14 +96,14 @@ public sealed partial class JunkPage : Page
     {
         if (ViewModel.Items.Count == 0)
         {
-            await ShowMessage("Экспорт", "Сначала выполните сканирование.", "Понятно");
+            await ShowMessage(Loc.Get("LDD5016C8"), Loc.Get("LEC2F6C2B"), Loc.Get("LF127F2A1"));
             return;
         }
 
         var picker = new FileSavePicker
         {
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = "остатки-программ"
+            SuggestedFileName = Loc.Get("L38A27416")
         };
         picker.FileTypeChoices.Add("CSV", [".csv"]);
 
@@ -113,11 +114,11 @@ public sealed partial class JunkPage : Page
             var file = await picker.PickSaveFileAsync();
             if (file == null) return;
             await FileIO.WriteTextAsync(file, ToolsService.ToJunkCsv(ViewModel.Items));
-            await ShowMessage("Экспорт завершён", $"Файл сохранён: {file.Path}", "Понятно");
+            await ShowMessage(Loc.Get("L32C7246A"), Loc.Format("L9A3B2932", file.Path), Loc.Get("LF127F2A1"));
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Ошибка экспорта", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L3FA166D8"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -133,11 +134,11 @@ public sealed partial class JunkPage : Page
             else if (File.Exists(item.Path))
                 await Launcher.LaunchFileAsync(await StorageFile.GetFileFromPathAsync(item.Path));
             else
-                await ShowMessage("Открыть", "Объект больше не существует.", "Понятно");
+                await ShowMessage(Loc.Get("L1259571A"), Loc.Get("LF7C07D41"), Loc.Get("LF127F2A1"));
         }
         catch (Exception ex)
         {
-            await ShowMessage("Ошибка", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L72AECD9A"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -146,22 +147,22 @@ public sealed partial class JunkPage : Page
         var item = ViewModel.CurrentItem;
         if (item == null)
         {
-            await ShowMessage("Сведения", "Отметьте объект в списке.", "Понятно");
+            await ShowMessage(Loc.Get("L99BF044D"), Loc.Get("LEEBC028C"), Loc.Get("LF127F2A1"));
             return;
         }
 
         var panel = new StackPanel { Spacing = 8 };
         panel.Children.Add(new TextBlock { Text = item.Name, FontSize = 19, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
-        panel.Children.Add(new TextBlock { Text = $"Путь: {item.Path}", TextWrapping = TextWrapping.Wrap });
-        panel.Children.Add(new TextBlock { Text = $"Причина: {item.Reason}", TextWrapping = TextWrapping.Wrap });
-        panel.Children.Add(new TextBlock { Text = $"Тип: {item.TypeText} • Размер: {item.SizeText}" });
-        panel.Children.Add(new TextBlock { Text = $"Изменён: {item.ModifiedText}", Opacity = 0.75 });
+        panel.Children.Add(new TextBlock { Text = Loc.Format("L01D3D97E", item.Path), TextWrapping = TextWrapping.Wrap });
+        panel.Children.Add(new TextBlock { Text = Loc.Format("LA2894EE4", item.Reason), TextWrapping = TextWrapping.Wrap });
+        panel.Children.Add(new TextBlock { Text = Loc.Format("L3F454A01", item.TypeText, item.SizeText) });
+        panel.Children.Add(new TextBlock { Text = Loc.Format("L6C99EA77", item.ModifiedText), Opacity = 0.75 });
 
         await new ContentDialog
         {
-            Title = "Сведения об остатке",
+            Title = Loc.Get("L70491FB6"),
             Content = panel,
-            CloseButtonText = "Закрыть",
+            CloseButtonText = Loc.Get("L4AE50D30"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         }.ShowAsync();

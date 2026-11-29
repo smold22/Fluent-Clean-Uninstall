@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using System.Text;
 
 namespace BCU.WinUI.Services;
@@ -26,7 +27,7 @@ public static class PostCleanService
         {
             token.ThrowIfCancellationRequested();
             var command = list[i];
-            progress?.Report($"Задача после очистки {i + 1}/{list.Count}: {command}");
+            progress?.Report(Loc.Format("L47DA30CF", i + 1, list.Count, command));
 
             try
             {
@@ -41,7 +42,7 @@ public static class PostCleanService
                 };
 
                 using var process = Process.Start(info)
-                    ?? throw new InvalidOperationException("Не удалось запустить cmd.exe.");
+                    ?? throw new InvalidOperationException(Loc.Get("L284B542A"));
 
                 var outputTask = process.StandardOutput.ReadToEndAsync();
                 var errorTask = process.StandardError.ReadToEndAsync();
@@ -55,14 +56,14 @@ public static class PostCleanService
                 catch (OperationCanceledException) when (!token.IsCancellationRequested)
                 {
                     try { process.Kill(entireProcessTree: true); } catch { }
-                    errors.Add($"{command}: превышено время ожидания 30 с");
+                    errors.Add(Loc.Format("LB881DE40", command));
                     continue;
                 }
 
                 var output = (await outputTask).Trim();
                 var error = (await errorTask).Trim();
                 if (process.ExitCode != 0)
-                    errors.Add($"{command}: {error} (код {process.ExitCode})");
+                    errors.Add(Loc.Format("LC893DC1E", command, error, process.ExitCode));
                 else if (output.Length > 0)
                     progress?.Report(output);
             }

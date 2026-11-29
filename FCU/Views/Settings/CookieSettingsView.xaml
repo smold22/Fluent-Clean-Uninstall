@@ -11,8 +11,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Spacing="3">
-            <TextBlock Text="Куки" FontSize="15" FontWeight="SemiBold" />
-            <TextBlock Text="Выберите куки сайтов, которые следует сохранить при очистке браузера"
+            <TextBlock Text="{StaticResource L917A4934}" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="{StaticResource L8D2E4660}"
                        FontSize="12" Opacity="0.75" TextWrapping="Wrap" />
         </StackPanel>
 
@@ -29,9 +29,9 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <TextBlock Text="Найденные куки" FontSize="13" FontWeight="SemiBold" />
+                <TextBlock Text="{StaticResource LBD000C26}" FontSize="13" FontWeight="SemiBold" />
                 <TextBox x:Name="AvailableSearch" Grid.Row="1" FontSize="12"
-                         PlaceholderText="Поиск" TextChanged="Search_TextChanged" />
+                         PlaceholderText="{StaticResource L6433B522}" TextChanged="Search_TextChanged" />
                 <Border Grid.Row="2" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                         BorderThickness="1" CornerRadius="6">
@@ -41,8 +41,8 @@
                               RightTapped="CookieList_RightTapped">
                         <ListView.ContextFlyout>
                             <MenuFlyout Opening="AvailableMenu_Opening">
-                                <MenuFlyoutItem x:Name="KeepMenuItem" Text="Сохранить" Click="Keep_Click" />
-                                <MenuFlyoutItem x:Name="DeleteMenuItem" Text="Удалить" Click="Delete_Click" />
+                                <MenuFlyoutItem x:Name="KeepMenuItem" Text="{StaticResource L4864057D}" Click="Keep_Click" />
+                                <MenuFlyoutItem x:Name="DeleteMenuItem" Text="{StaticResource L86EA33AE}" Click="Delete_Click" />
                             </MenuFlyout>
                         </ListView.ContextFlyout>
                     </ListView>
@@ -50,9 +50,9 @@
             </Grid>
 
             <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center" Width="120">
-                <Button x:Name="KeepButton" Content="Сохранить →" HorizontalAlignment="Stretch"
+                <Button x:Name="KeepButton" Content="{StaticResource L62EE25FB}" HorizontalAlignment="Stretch"
                         Click="Keep_Click" />
-                <Button x:Name="RemoveButton" Content="← Убрать" HorizontalAlignment="Stretch"
+                <Button x:Name="RemoveButton" Content="{StaticResource L736BD914}" HorizontalAlignment="Stretch"
                         Click="Remove_Click" />
             </StackPanel>
 
@@ -62,9 +62,9 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <TextBlock Text="Куки для сохранения" FontSize="13" FontWeight="SemiBold" />
+                <TextBlock Text="{StaticResource LB1D1C08B}" FontSize="13" FontWeight="SemiBold" />
                 <TextBox x:Name="KeptSearch" Grid.Row="1" FontSize="12"
-                         PlaceholderText="Поиск" TextChanged="Search_TextChanged" />
+                         PlaceholderText="{StaticResource L6433B522}" TextChanged="Search_TextChanged" />
                 <Border Grid.Row="2" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                         BorderThickness="1" CornerRadius="6">
@@ -74,10 +74,10 @@
                               RightTapped="CookieList_RightTapped">
                         <ListView.ContextFlyout>
                             <MenuFlyout Opening="KeptMenu_Opening">
-                                <MenuFlyoutItem x:Name="RemoveMenuItem" Text="Убрать из списка" Click="Remove_Click" />
+                                <MenuFlyoutItem x:Name="RemoveMenuItem" Text="{StaticResource LEC2C11CD}" Click="Remove_Click" />
                                 <MenuFlyoutSeparator />
-                                <MenuFlyoutItem x:Name="ImportMenuItem" Text="Импорт…" Click="Import_Click" />
-                                <MenuFlyoutItem x:Name="ExportMenuItem" Text="Экспорт…" Click="Export_Click" />
+                                <MenuFlyoutItem x:Name="ImportMenuItem" Text="{StaticResource L29DBA319}" Click="Import_Click" />
+                                <MenuFlyoutItem x:Name="ExportMenuItem" Text="{StaticResource LC34DC963}" Click="Export_Click" />
                             </MenuFlyout>
                         </ListView.ContextFlyout>
                     </ListView>
@@ -91,10 +91,10 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button x:Name="RefreshButton" Content="Обновить" Click="Refresh_Click" />
-                <Button x:Name="DeleteButton" Content="Удалить выбранные" Click="Delete_Click" />
-                <Button Content="Импорт…" Click="Import_Click" />
-                <Button Content="Экспорт…" Click="Export_Click" />
+                <Button x:Name="RefreshButton" Content="{StaticResource LC2F668E5}" Click="Refresh_Click" />
+                <Button x:Name="DeleteButton" Content="{StaticResource LD2F57392}" Click="Delete_Click" />
+                <Button Content="{StaticResource L29DBA319}" Click="Import_Click" />
+                <Button Content="{StaticResource LC34DC963}" Click="Export_Click" />
             </StackPanel>
             <TextBlock x:Name="StatusText" Grid.Column="1" FontSize="12" VerticalAlignment="Center"
                        TextWrapping="Wrap" Opacity="0.75" />

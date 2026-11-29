@@ -13,39 +13,39 @@
                              OpenPaneLength="260"
                              SelectionChanged="NavView_SelectionChanged">
             <muxc:NavigationView.MenuItems>
-                <muxc:NavigationViewItem Content="Программы" Tag="apps" IsSelected="True">
+                <muxc:NavigationViewItem Content="{StaticResource LA9FEF9C6}" Tag="apps" IsSelected="True">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE7B8;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
-                <muxc:NavigationViewItem Content="Очистка остатков" Tag="junk">
+                <muxc:NavigationViewItem Content="{StaticResource LFA1EC430}" Tag="junk">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE74D;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
-                <muxc:NavigationViewItem Content="Очистка" Tag="cleaner">
+                <muxc:NavigationViewItem Content="{StaticResource L14FA3802}" Tag="cleaner">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE838;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
-                <muxc:NavigationViewItem Content="Автозагрузка" Tag="startup">
+                <muxc:NavigationViewItem Content="{StaticResource L509504DC}" Tag="startup">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE7A1;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
-                <muxc:NavigationViewItem Content="Инструменты" Tag="tools">
+                <muxc:NavigationViewItem Content="{StaticResource LC0ECA9E2}" Tag="tools">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE9D9;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
             </muxc:NavigationView.MenuItems>
             <muxc:NavigationView.FooterMenuItems>
-                <muxc:NavigationViewItem Content="Настройки" Tag="settings">
+                <muxc:NavigationViewItem Content="{StaticResource L7F17C7C6}" Tag="settings">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE713;" />
                     </muxc:NavigationViewItem.Icon>
                 </muxc:NavigationViewItem>
-                <muxc:NavigationViewItem Content="О программе" Tag="about">
+                <muxc:NavigationViewItem Content="{StaticResource L3DA0B9EF}" Tag="about">
                     <muxc:NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE946;" />
                     </muxc:NavigationViewItem.Icon>

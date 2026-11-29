@@ -1,4 +1,5 @@
 using System.Text.Json;
+using BCU.WinUI.Localization;
 using System.Text.Json.Serialization;
 
 namespace BCU.WinUI.Services;
@@ -7,7 +8,7 @@ public sealed class AppSettings
 {
     public string Theme { get; set; } = "system";          // system, light, dark
     public string Backdrop { get; set; } = "mica";         // mica, micaalt, acrylic
-    public string Language { get; set; } = "ru";           // ru (интерфейс по-русски)
+    public string Language { get; set; } = "ru";           // system | ru | en
     public bool IncludeStoreApps { get; set; } = true;
     public bool IncludeSystemComponents { get; set; }
     public bool MeasureInstallFolders { get; set; } = true;
@@ -57,16 +58,16 @@ public sealed class Winapp2HistoryRecord
     public long Bytes { get; set; }
     public List<string> Entries { get; set; } = [];
 
-    public string Summary => $"{Date:dd.MM.yyyy HH:mm} • удалено: {Deleted} • {Format(Bytes)}";
+    public string Summary => Loc.Format("L5CDB4AB8", Date, Deleted, Format(Bytes));
     public string EntriesText => Entries.Count == 0 ? "—" : string.Join(", ", Entries);
 
     private static string Format(long bytes)
     {
-        if (bytes <= 0) return "0 Б";
-        if (bytes < 1024) return $"{bytes} Б";
-        if (bytes < 1024L * 1024) return $"{bytes / 1024.0:F1} КБ";
-        if (bytes < 1024L * 1024 * 1024) return $"{bytes / (1024.0 * 1024):F1} МБ";
-        return $"{bytes / (1024.0 * 1024 * 1024):F2} ГБ";
+        if (bytes <= 0) return Loc.Get("L63B1FA39");
+        if (bytes < 1024) return Loc.Format("L2330A84C", bytes);
+        if (bytes < 1024L * 1024) return Loc.Format("LA3722AD4", bytes / 1024.0);
+        if (bytes < 1024L * 1024 * 1024) return Loc.Format("L63976663", bytes / (1024.0 * 1024));
+        return Loc.Format("LACA07FFB", bytes / (1024.0 * 1024 * 1024));
     }
 }
 
@@ -118,7 +119,7 @@ public sealed class SettingsService
     public void Import(string json)
     {
         var imported = JsonSerializer.Deserialize<AppSettings>(json, JsonOptions)
-            ?? throw new InvalidOperationException("Файл настроек пуст.");
+            ?? throw new InvalidOperationException(Loc.Get("LCE4B2435"));
         Current = imported;
         Save();
     }

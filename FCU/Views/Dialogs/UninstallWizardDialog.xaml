@@ -4,10 +4,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
     xmlns:models="using:BCU.WinUI.Models"
-    Title="Мастер удаления программ"
-    PrimaryButtonText="Далее"
-    SecondaryButtonText="Назад"
-    CloseButtonText="Отмена"
+    Title="{StaticResource LCD54DBA3}"
+    PrimaryButtonText="{StaticResource L9C714CF2}"
+    SecondaryButtonText="{StaticResource LF6DAB074}"
+    CloseButtonText="{StaticResource L0EC753BE}"
     DefaultButton="Primary"
     FullSizeDesired="True"
     MinWidth="720"
@@ -16,16 +16,16 @@
 
     <Grid MinHeight="400" HorizontalAlignment="Stretch">
         <StackPanel x:Name="Step1" Spacing="10">
-            <TextBlock Text="Шаг 1 из 4. Программы для удаления" FontSize="19" FontWeight="SemiBold" />
-            <TextBlock Text="Снимите отметку с программ, которые нужно оставить. Список можно изменить на любом шаге."
+            <TextBlock Text="{StaticResource L88F88EE2}" FontSize="19" FontWeight="SemiBold" />
+            <TextBlock Text="{StaticResource LCE1BF189}"
                        TextWrapping="Wrap" Opacity="0.75" />
             <Grid Margin="8,0,16,0" Padding="0,0,0,6" BorderThickness="0,0,0,1"
                   BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                   ColumnDefinitions="36,*,220">
-                <Button Grid.Column="1" Content="Программа"
+                <Button Grid.Column="1" Content="{StaticResource L87163CE6}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Padding="0" Background="Transparent" BorderThickness="0" />
-                <Button Grid.Column="2" Content="Издатель"
+                <Button Grid.Column="2" Content="{StaticResource LCBD62640}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Padding="0" Background="Transparent" BorderThickness="0" />
             </Grid>
@@ -55,18 +55,18 @@
         </StackPanel>
 
         <StackPanel x:Name="Step2" Spacing="10" Visibility="Collapsed">
-            <TextBlock Text="Шаг 2 из 4. Связанные приложения" FontSize="19" FontWeight="SemiBold" />
-            <TextBlock Text="Отметьте дополнительные программы того же издателя, если они тоже должны быть удалены."
+            <TextBlock Text="{StaticResource LF6DEFB0F}" FontSize="19" FontWeight="SemiBold" />
+            <TextBlock Text="{StaticResource LAECDE233}"
                        TextWrapping="Wrap" Opacity="0.75" />
-            <Button Content="Проверить запущенные процессы" Click="CheckProcesses_Click" HorizontalAlignment="Left" />
+            <Button Content="{StaticResource L65BF0E9F}" Click="CheckProcesses_Click" HorizontalAlignment="Left" />
             <TextBlock x:Name="ProcessText" TextWrapping="Wrap" Opacity="0.8" />
             <Grid Margin="8,0,16,0" Padding="0,0,0,6" BorderThickness="0,0,0,1"
                   BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                   ColumnDefinitions="36,*,220">
-                <Button Grid.Column="1" Content="Программа"
+                <Button Grid.Column="1" Content="{StaticResource L87163CE6}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Padding="0" Background="Transparent" BorderThickness="0" />
-                <Button Grid.Column="2" Content="Издатель"
+                <Button Grid.Column="2" Content="{StaticResource LCBD62640}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Padding="0" Background="Transparent" BorderThickness="0" />
             </Grid>
@@ -96,21 +96,21 @@
         </StackPanel>
 
         <StackPanel x:Name="Step3" Spacing="12" Visibility="Collapsed">
-            <TextBlock Text="Шаг 3 из 4. Настройки удаления" FontSize="19" FontWeight="SemiBold" />
-            <ToggleSwitch x:Name="SilentToggle" Header="Использовать тихий режим деинсталляторов" />
-            <ToggleSwitch x:Name="ConfirmToggle" Header="Запрашивать подтверждение перед запуском" />
-            <muxc:NumberBox x:Name="ConcurrencyBox" Header="Одновременных деинсталляторов" Minimum="1" Maximum="8"
+            <TextBlock Text="{StaticResource LB399F076}" FontSize="19" FontWeight="SemiBold" />
+            <ToggleSwitch x:Name="SilentToggle" Header="{StaticResource L2A1514AB}" />
+            <ToggleSwitch x:Name="ConfirmToggle" Header="{StaticResource L5B3169EA}" />
+            <muxc:NumberBox x:Name="ConcurrencyBox" Header="{StaticResource L4EA4653B}" Minimum="1" Maximum="8"
                             SpinButtonPlacementMode="Compact" Width="240" HorizontalAlignment="Left" />
-            <TextBlock Text="Не все деинсталляторы поддерживают тихий режим. При сбое откроется обычное окно удаления."
+            <TextBlock Text="{StaticResource L64FA1464}"
                        TextWrapping="Wrap" Opacity="0.75" />
         </StackPanel>
 
         <StackPanel x:Name="Step4" Spacing="12" Visibility="Collapsed">
-            <TextBlock Text="Шаг 4 из 4. Подтверждение" FontSize="19" FontWeight="SemiBold" />
+            <TextBlock Text="{StaticResource L35CCF8E7}" FontSize="19" FontWeight="SemiBold" />
             <TextBlock x:Name="SummaryText" TextWrapping="Wrap" />
-            <TextBox x:Name="NoteBox" Header="Общая заметка для выбранных программ" AcceptsReturn="True"
+            <TextBox x:Name="NoteBox" Header="{StaticResource L3EB4529E}" AcceptsReturn="True"
                      MinHeight="90" TextWrapping="Wrap" />
-            <TextBlock Text="Приложение запускает собственные деинсталляторы выбранных программ. Файлы не удаляются напрямую."
+            <TextBlock Text="{StaticResource LA684D21E}"
                        TextWrapping="Wrap" Opacity="0.75" />
         </StackPanel>
     </Grid>

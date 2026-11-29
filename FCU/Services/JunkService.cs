@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using System.IO.Compression;
 using BCU.WinUI.Models;
 using Microsoft.Win32;
@@ -24,11 +25,11 @@ public sealed class JunkService
         return await Task.Run(() =>
         {
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            progress?.Report(new LoadProgress("Поиск остатков удалённых программ…", 20));
+            progress?.Report(new LoadProgress(Loc.Get("LE8771115"), 20));
             var found = ScanAppFolders(apps, seen, token, skipInstalled: true, includeNested: true);
-            progress?.Report(new LoadProgress("Поиск оставшихся файлов…", 70));
+            progress?.Report(new LoadProgress(Loc.Get("L2B72FB65"), 70));
             found.AddRange(ScanAppFiles(apps, seen, token));
-            progress?.Report(new LoadProgress("Готово", 100));
+            progress?.Report(new LoadProgress(Loc.Get("L398C7D4F"), 100));
             return found.OrderByDescending(x => x.SizeBytes).ToList();
         }, token);
     }
@@ -43,10 +44,10 @@ public sealed class JunkService
             var found = new List<JunkItem>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            progress?.Report(new LoadProgress("Поиск остатков приложений…", 20));
+            progress?.Report(new LoadProgress(Loc.Get("LA0F24D5E"), 20));
             found.AddRange(ScanAppFolders(apps, seen, token, skipInstalled: false));
 
-            progress?.Report(new LoadProgress("Поиск временных файлов…", 70));
+            progress?.Report(new LoadProgress(Loc.Get("L6F9C3E4B"), 70));
             foreach (var temp in new[]
             {
                 Path.GetTempPath(),
@@ -66,7 +67,7 @@ public sealed class JunkService
                         {
                             Path = file,
                             Name = info.Name,
-                            Reason = "Временный файл старше 7 дней",
+                            Reason = Loc.Get("L9F15690F"),
                             SizeBytes = info.Length
                         });
                     }
@@ -77,7 +78,7 @@ public sealed class JunkService
                 }
             }
 
-            progress?.Report(new LoadProgress("Готово", 100));
+            progress?.Report(new LoadProgress(Loc.Get("L398C7D4F"), 100));
             return found.OrderByDescending(x => x.SizeBytes).ToList();
         }, token);
     }
@@ -133,7 +134,7 @@ public sealed class JunkService
                 token.ThrowIfCancellationRequested();
                 try
                 {
-                    progress?.Report($"Архивируется: {item.Name}");
+                    progress?.Report(Loc.Format("LBC3BCD41", item.Name));
 
                     if (Directory.Exists(item.Path))
                     {
@@ -232,7 +233,7 @@ public sealed class JunkService
         {
             Path = path,
             Name = name,
-            Reason = $"Остаток после «{app.Name}»",
+            Reason = Loc.Format("L5BA6DCF7", app.Name),
             SizeBytes = SafeFolderSize(path, token),
             // Only exact name matches are pre-checked; similar folders need a human look.
             IsSelected = ExactName(name, app.Name)
@@ -267,7 +268,7 @@ public sealed class JunkService
                         {
                             Path = file,
                             Name = Path.GetFileName(file),
-                            Reason = $"Файл после «{app.Name}»",
+                            Reason = Loc.Format("LB089D045", app.Name),
                             SizeBytes = SafeFileSize(file),
                             IsSelected = ExactName(name, app.Name)
                         });

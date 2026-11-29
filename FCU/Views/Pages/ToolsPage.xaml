@@ -6,40 +6,40 @@
 
     <ScrollViewer>
         <StackPanel Spacing="12" MaxWidth="800" HorizontalAlignment="Left">
-            <TextBlock Text="Инструменты" FontSize="24" FontWeight="SemiBold" />
-            <TextBlock Text="Работа с списком программ, отчётами и служебными файлами."
+            <TextBlock Text="{StaticResource LC0ECA9E2}" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="{StaticResource L8DD0FDCC}"
                        Opacity="0.75" TextWrapping="Wrap" />
 
             <muxc:InfoBar IsOpen="True" Severity="Informational"
-                          Message="Сначала загрузите список на вкладке «Программы» — здесь используются загруженные данные." />
+                          Message="{StaticResource L5C12FD00}" />
 
             <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">
-                <Button Grid.Row="0" Grid.Column="0" Content="Экспорт в JSON" Click="ExportJson_Click" HorizontalAlignment="Stretch" />
-                <TextBlock Grid.Row="0" Grid.Column="1" Text="Все загруженные программы с основными сведениями." VerticalAlignment="Center" Opacity="0.8" />
+                <Button Grid.Row="0" Grid.Column="0" Content="{StaticResource L993EE8AF}" Click="ExportJson_Click" HorizontalAlignment="Stretch" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{StaticResource L9D1BF3DA}" VerticalAlignment="Center" Opacity="0.8" />
 
-                <Button Grid.Row="1" Grid.Column="0" Content="Экспорт в CSV" Click="ExportCsv_Click" HorizontalAlignment="Stretch" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Text="Таблица для Excel или других программ." VerticalAlignment="Center" Opacity="0.8" />
+                <Button Grid.Row="1" Grid.Column="0" Content="{StaticResource LB402C34A}" Click="ExportCsv_Click" HorizontalAlignment="Stretch" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{StaticResource L0A3E3201}" VerticalAlignment="Center" Opacity="0.8" />
 
-                <Button Grid.Row="2" Grid.Column="0" Content="Копировать список" Click="Copy_Click" HorizontalAlignment="Stretch" />
-                <TextBlock Grid.Row="2" Grid.Column="1" Text="Скопировать названия программ в буфер обмена." VerticalAlignment="Center" Opacity="0.8" />
+                <Button Grid.Row="2" Grid.Column="0" Content="{StaticResource L31F1C763}" Click="Copy_Click" HorizontalAlignment="Stretch" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{StaticResource L0028371E}" VerticalAlignment="Center" Opacity="0.8" />
 
-                <Button Grid.Row="3" Grid.Column="0" Content="Открыть папку логов" Click="OpenLogs_Click" HorizontalAlignment="Stretch" />
-                <TextBlock Grid.Row="3" Grid.Column="1" Text="Папка с настройками и журналами приложения." VerticalAlignment="Center" Opacity="0.8" />
+                <Button Grid.Row="3" Grid.Column="0" Content="{StaticResource L3824F176}" Click="OpenLogs_Click" HorizontalAlignment="Stretch" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{StaticResource LEF0C796C}" VerticalAlignment="Center" Opacity="0.8" />
 
-                <Button Grid.Row="4" Grid.Column="0" Content="Очистить логи" Click="ClearLogs_Click" HorizontalAlignment="Stretch" />
-                <TextBlock Grid.Row="4" Grid.Column="1" Text="Удалить файлы журналов из папки приложения." VerticalAlignment="Center" Opacity="0.8" />
+                <Button Grid.Row="4" Grid.Column="0" Content="{StaticResource L651F2F13}" Click="ClearLogs_Click" HorizontalAlignment="Stretch" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="{StaticResource L7472002B}" VerticalAlignment="Center" Opacity="0.8" />
 
-                <Button Grid.Row="5" Grid.Column="0" Content="Копировать по шаблону" Click="ClipboardTemplate_Click" HorizontalAlignment="Stretch" />
-                <TextBlock Grid.Row="5" Grid.Column="1" Text="Генератор текста с подстановками {Name}, {Publisher} и другими." VerticalAlignment="Center" Opacity="0.8" />
+                <Button Grid.Row="5" Grid.Column="0" Content="{StaticResource L43E92B24}" Click="ClipboardTemplate_Click" HorizontalAlignment="Stretch" />
+                <TextBlock Grid.Row="5" Grid.Column="1" Text="{StaticResource L700B6CE2}" VerticalAlignment="Center" Opacity="0.8" />
             </Grid>
 
             <Border Padding="16" CornerRadius="8" Margin="0,12,0,0"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="Репозиторий программы" FontWeight="SemiBold" />
-                    <TextBlock Text="Fluent Clean &amp;&amp; Uninstall — порт интерфейса на WinUI 3. Основа: Bulk Crap Uninstaller (Klocman)." TextWrapping="Wrap" Opacity="0.8" />
-                    <HyperlinkButton Content="Открыть страницу проекта" NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall" />
+                    <TextBlock Text="{StaticResource LBF2E4664}" FontWeight="SemiBold" />
+                    <TextBlock Text="{StaticResource L5C4EA51D}" TextWrapping="Wrap" Opacity="0.8" />
+                    <HyperlinkButton Content="{StaticResource LE988679B}" NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall" />
                 </StackPanel>
             </Border>
 

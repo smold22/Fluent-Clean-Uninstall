@@ -1,4 +1,5 @@
-﻿using BCU.WinUI.Integration.Winapp2.Models;
+using BCU.WinUI.Localization;
+using BCU.WinUI.Integration.Winapp2.Models;
 
 namespace BCU.WinUI.Integration.Winapp2.Services;
 
@@ -10,10 +11,10 @@ public static class CategoryResolver
         new Dictionary<int, CategoryInfo>
         {
             [3006] = new("Microsoft Edge", 5),
-            [3021] = new("Приложения", 10),
-            [3022] = new("Интернет", 20),
-            [3023] = new("Мультимедиа", 30),
-            [3024] = new("Утилиты", 40),
+            [3021] = new(Loc.Get("L9249618A"), 10),
+            [3022] = new(Loc.Get("L60A68004"), 20),
+            [3023] = new(Loc.Get("LEAFCDF54"), 30),
+            [3024] = new(Loc.Get("L7747B727"), 40),
             [3025] = new("Windows", 1),   // первая: то, что есть у всех
             [3026] = new("Firefox", 60),
             [3027] = new("Opera", 70),
@@ -42,7 +43,7 @@ public static class CategoryResolver
         if (!string.IsNullOrWhiteSpace(entry.Section))
             return new CategoryInfo(entry.Section, 1000); // If we have a section, use that as the category, but put it after all the known LangSecRef categories.
 
-        return new CategoryInfo("Другие приложения", 2000);
+        return new CategoryInfo(Loc.Get("LC29AE0ED"), 2000);
     }
 
     public readonly struct CategoryInfo

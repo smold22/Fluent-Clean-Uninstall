@@ -1,4 +1,5 @@
 using BCU.WinUI.Integration.Winapp2.Services;
+using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -77,7 +78,7 @@ public sealed partial class SettingsPage : Page
         Settings.EnableWinapp3 = Winapp3Toggle.IsOn;
         DatabaseService.Invalidate(App.State);
         RefreshDatabaseStatus();
-        DatabaseMessageText.Text = "Набор правил будет перечитан при открытии страниц «Очистка» и «Очистка остатков».";
+        DatabaseMessageText.Text = Loc.Get("L4D4A8799");
     }
 
     private void CustomPath_Changed(object sender, RoutedEventArgs e)
@@ -91,25 +92,25 @@ public sealed partial class SettingsPage : Page
     private void RefreshDatabaseStatus()
     {
         Winapp2StatusText.Text = !Settings.EnableWinapp2
-            ? "Отключено"
+            ? Loc.Get("L9D30B977")
             : File.Exists(DatabaseService.UserWinapp2Path)
-                ? $"Локальная копия: {DatabaseService.Describe(DatabaseService.UserWinapp2Path)}"
-                : $"Встроенная копия: {DatabaseService.Describe(DatabaseService.BundledWinapp2Path)}";
+                ? Loc.Format("LC5FF436A", DatabaseService.Describe(DatabaseService.UserWinapp2Path))
+                : Loc.Format("LE3B9C985", DatabaseService.Describe(DatabaseService.BundledWinapp2Path));
 
         Winapp3StatusText.Text = !Settings.EnableWinapp3
-            ? "Отключено"
+            ? Loc.Get("L9D30B977")
             : DatabaseService.Describe(DatabaseService.Winapp3Path);
 
         if (string.IsNullOrWhiteSpace(Settings.CustomWinapp2Path))
         {
-            CustomPathStatusText.Text = "Не задан — используется только основная база.";
+            CustomPathStatusText.Text = Loc.Get("LED022DCA");
             return;
         }
 
         var path = DatabaseService.Expand(Settings.CustomWinapp2Path);
         CustomPathStatusText.Text = File.Exists(path)
-            ? $"Файл найден: {DatabaseService.Describe(path)}"
-            : "Файл не найден — будет проигнорирован.";
+            ? Loc.Format("L31D804B6", DatabaseService.Describe(path))
+            : Loc.Get("L22BA18AD");
     }
 
     private async void DownloadWinapp2_Click(object sender, RoutedEventArgs e) =>
@@ -129,7 +130,7 @@ public sealed partial class SettingsPage : Page
     private async Task DownloadDatabaseAsync(string url, string destination, Button button, string title)
     {
         button.IsEnabled = false;
-        DatabaseMessageText.Text = $"Загрузка {title}…";
+        DatabaseMessageText.Text = Loc.Format("L84B3B17A", title);
         try
         {
             var progress = new Progress<string>(message => DatabaseMessageText.Text = message);
@@ -140,12 +141,12 @@ public sealed partial class SettingsPage : Page
                 Winapp2Toggle.IsOn = true;
             RefreshDatabaseStatus();
             DatabaseMessageText.Text = result;
-            await ShowMessage(title, result, "Понятно");
+            await ShowMessage(title, result, Loc.Get("LF127F2A1"));
         }
         catch (Exception ex)
         {
-            DatabaseMessageText.Text = $"Ошибка загрузки: {ex.Message}";
-            await ShowMessage("Ошибка загрузки", ex.Message, "Закрыть");
+            DatabaseMessageText.Text = Loc.Format("L8C55E73D", ex.Message);
+            await ShowMessage(Loc.Get("LBADC6064"), ex.Message, Loc.Get("L4AE50D30"));
         }
         finally
         {
@@ -175,7 +176,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Выбор файла", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L61E5CA82"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -189,7 +190,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            await ShowMessage("Не удалось открыть папку", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L40B0437C"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -197,16 +198,16 @@ public sealed partial class SettingsPage : Page
     {
         if (!File.Exists(DatabaseService.UserWinapp2Path))
         {
-            DatabaseMessageText.Text = "Локальная копия не создана — используется встроенная база.";
+            DatabaseMessageText.Text = Loc.Get("LCB602057");
             return;
         }
 
         var confirm = new ContentDialog
         {
-            Title = "Вернуть встроенную базу?",
-            Content = "Загруженная копия Winapp2.ini будет удалена. Встроенная база останется доступной.",
-            PrimaryButtonText = "Вернуть",
-            CloseButtonText = "Отмена",
+            Title = Loc.Get("L3083D603"),
+            Content = Loc.Get("LF96606C2"),
+            PrimaryButtonText = Loc.Get("LC7AAA967"),
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -217,11 +218,11 @@ public sealed partial class SettingsPage : Page
             File.Delete(DatabaseService.UserWinapp2Path);
             DatabaseService.Invalidate(App.State);
             RefreshDatabaseStatus();
-            DatabaseMessageText.Text = "Используется встроенная копия Winapp2.ini.";
+            DatabaseMessageText.Text = Loc.Get("LDB8910A6");
         }
         catch (Exception ex)
         {
-            await ShowMessage("Не удалось удалить копию", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L6FD48812"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -234,7 +235,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            await ShowMessage("Не удалось открыть папку", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L40B0437C"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -251,7 +252,7 @@ public sealed partial class SettingsPage : Page
         };
         await new ContentDialog
         {
-            Title = "Защищённые пути",
+            Title = Loc.Get("LC217B158"),
             Content = new StackPanel
             {
                 Spacing = 12,
@@ -259,13 +260,13 @@ public sealed partial class SettingsPage : Page
                 {
                     new TextBlock
                     {
-                        Text = "Эти пути всегда пропускаются, независимо от правил базы данных. В них хранятся данные расширений браузера, без которых некоторые приложения (менеджеры паролей, блокировщики рекламы) работают некорректно.",
+                        Text = Loc.Get("L6B0BA304"),
                         TextWrapping = TextWrapping.Wrap
                     },
                     text
                 }
             },
-            CloseButtonText = "Закрыть",
+            CloseButtonText = Loc.Get("L4AE50D30"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         }.ShowAsync();
@@ -289,7 +290,7 @@ public sealed partial class SettingsPage : Page
         }
         catch (Exception ex)
         {
-            SchedulerStatusText.Text = $"Не удалось открыть планировщик: {ex.Message}";
+            SchedulerStatusText.Text = Loc.Format("LDE34B65B", ex.Message);
         }
     }
 
@@ -308,10 +309,10 @@ public sealed partial class SettingsPage : Page
     {
         var confirm = new ContentDialog
         {
-            Title = "Очистить историю?",
-            Content = "Все записи истории очистки будут удалены.",
-            PrimaryButtonText = "Очистить",
-            CloseButtonText = "Отмена",
+            Title = Loc.Get("L45A13244"),
+            Content = Loc.Get("LAFC828C4"),
+            PrimaryButtonText = Loc.Get("L98B2073E"),
+            CloseButtonText = Loc.Get("L0EC753BE"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = XamlRoot
         };
@@ -328,17 +329,17 @@ public sealed partial class SettingsPage : Page
     {
         var history = Settings.Winapp2History;
         HistorySummaryText.Text = history.Count == 0
-            ? "записей о запусках пока нет"
-            : $"{history.Count} запусков · всего освобождено {FormatBytes(history.Sum(x => x.Bytes))}";
+            ? Loc.Get("L7618E961")
+            : Loc.Format("L248ECA28", history.Count, FormatBytes(history.Sum(x => x.Bytes)));
     }
 
     private static string FormatBytes(long bytes)
     {
-        if (bytes <= 0) return "0 Б";
-        if (bytes < 1024) return $"{bytes} Б";
-        if (bytes < 1024L * 1024) return $"{bytes / 1024.0:F1} КБ";
-        if (bytes < 1024L * 1024 * 1024) return $"{bytes / (1024.0 * 1024):F1} МБ";
-        return $"{bytes / (1024.0 * 1024 * 1024):F2} ГБ";
+        if (bytes <= 0) return Loc.Get("L63B1FA39");
+        if (bytes < 1024) return Loc.Format("L2330A84C", bytes);
+        if (bytes < 1024L * 1024) return Loc.Format("LA3722AD4", bytes / 1024.0);
+        if (bytes < 1024L * 1024 * 1024) return Loc.Format("L63976663", bytes / (1024.0 * 1024));
+        return Loc.Format("LACA07FFB", bytes / (1024.0 * 1024 * 1024));
     }
 
     private void SchedulerTime_Changed(object sender, Wuxc.TimePickerValueChangedEventArgs args) =>
@@ -363,14 +364,14 @@ public sealed partial class SettingsPage : Page
         Scheduler_Changed(sender, e);
         if (Settings.ModernSchedulerFrequency == "Off")
         {
-            SchedulerStatusText.Text = "Выберите частоту: ежедневно, еженедельно или при входе.";
+            SchedulerStatusText.Text = Loc.Get("L67EF67D4");
             return;
         }
 
         var (exit, output) = await SchedulerService.InstallAsync();
         SchedulerStatusText.Text = exit == 0
-            ? "Задача создана или обновлена."
-            : $"Ошибка создания задачи: {output}";
+            ? Loc.Get("L2A35AC2B")
+            : Loc.Format("L0C0FA9DF", output);
         await RefreshSchedulerAsync();
     }
 
@@ -378,8 +379,8 @@ public sealed partial class SettingsPage : Page
     {
         var (exit, output) = await SchedulerService.RemoveAsync();
         SchedulerStatusText.Text = exit == 0
-            ? "Задача удалена."
-            : $"Ошибка удаления задачи: {output}";
+            ? Loc.Get("LE386554A")
+            : Loc.Format("L4C98F67E", output);
         await RefreshSchedulerAsync();
     }
 
@@ -387,8 +388,8 @@ public sealed partial class SettingsPage : Page
     {
         var exists = await SchedulerService.ExistsAsync();
         SchedulerStatusText.Text = exists
-            ? "Задача планировщика установлена."
-            : "Задача планировщика не установлена.";
+            ? Loc.Get("LCC6AFC36")
+            : Loc.Get("L8EDB70F9");
     }
 
     private async void ExportSettings_Click(object sender, RoutedEventArgs e)
@@ -396,7 +397,7 @@ public sealed partial class SettingsPage : Page
         var picker = new Windows.Storage.Pickers.FileSavePicker
         {
             SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
-            SuggestedFileName = "настройки-fcu"
+            SuggestedFileName = Loc.Get("L0EEB286B")
         };
         picker.FileTypeChoices.Add("JSON", [".json"]);
 
@@ -407,11 +408,11 @@ public sealed partial class SettingsPage : Page
             var file = await picker.PickSaveFileAsync();
             if (file is null) return;
             await FileIO.WriteTextAsync(file, App.State.Settings.Export());
-            await ShowMessage("Экспорт настроек", $"Файл сохранён: {file.Path}", "Понятно");
+            await ShowMessage(Loc.Get("LAF2D9899"), Loc.Format("L9A3B2932", file.Path), Loc.Get("LF127F2A1"));
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Ошибка экспорта", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L3FA166D8"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 
@@ -435,12 +436,12 @@ public sealed partial class SettingsPage : Page
             App.ApplyTheme(Settings.Theme);
             AppearanceView.ReloadSettings();
             CookieView.ReloadSettings();
-            await ShowMessage("Импорт настроек", "Настройки применены. Страница будет обновлена.", "Понятно");
+            await ShowMessage(Loc.Get("LC776EFA3"), Loc.Get("L5B332FC6"), Loc.Get("LF127F2A1"));
             Frame.Navigate(typeof(SettingsPage));
         }
         catch (Exception ex) when (ex.HResult != unchecked((int)0x800704C7))
         {
-            await ShowMessage("Ошибка импорта", ex.Message, "Закрыть");
+            await ShowMessage(Loc.Get("L97FE4F63"), ex.Message, Loc.Get("L4AE50D30"));
         }
     }
 

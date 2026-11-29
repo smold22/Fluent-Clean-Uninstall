@@ -1,4 +1,5 @@
 using BCU.WinUI.Integration.Winapp2.Models;
+using BCU.WinUI.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace BCU.WinUI.Models;
@@ -30,16 +31,16 @@ public partial class JunkItem : ObservableObject
         get
         {
             if (SizeBytes <= 0) return "—";
-            if (SizeBytes < 1024) return $"{SizeBytes} Б";
-            if (SizeBytes < 1024L * 1024) return $"{SizeBytes / 1024.0:F1} КБ";
-            if (SizeBytes < 1024L * 1024 * 1024) return $"{SizeBytes / (1024.0 * 1024):F1} МБ";
-            return $"{SizeBytes / (1024.0 * 1024 * 1024):F2} ГБ";
+            if (SizeBytes < 1024) return Loc.Format("L2330A84C", SizeBytes);
+            if (SizeBytes < 1024L * 1024) return Loc.Format("LA3722AD4", SizeBytes / 1024.0);
+            if (SizeBytes < 1024L * 1024 * 1024) return Loc.Format("L63976663", SizeBytes / (1024.0 * 1024));
+            return Loc.Format("LACA07FFB", SizeBytes / (1024.0 * 1024 * 1024));
         }
     }
 
     public string TypeText => IsRegistryKey
-        ? "Раздел реестра"
-        : Directory.Exists(Path) ? "Папка" : File.Exists(Path) ? "Файл" : "Недоступно";
+        ? Loc.Get("LF107D1FC")
+        : Directory.Exists(Path) ? Loc.Get("LBC5431B5") : File.Exists(Path) ? Loc.Get("L94B8DF93") : Loc.Get("L949AC1F2");
 
     public string ModifiedText
     {

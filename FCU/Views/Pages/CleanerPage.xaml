@@ -17,27 +17,27 @@
 
     <Grid RowDefinitions="Auto,Auto,*,Auto">
         <CommandBar Grid.Row="0" DefaultLabelPosition="Right" OverflowButtonVisibility="Auto">
-            <AppBarButton Icon="Refresh" Label="Обновить правила" Command="{x:Bind ViewModel.ReloadCommand}" />
-            <AppBarButton Icon="SelectAll" Label="Выбрать все" Command="{x:Bind ViewModel.SelectAllCommand}" />
-            <AppBarButton Icon="ClearSelection" Label="Снять все" Command="{x:Bind ViewModel.SelectNoneCommand}" />
-            <AppBarButton Icon="Accept" Label="По умолчанию" Command="{x:Bind ViewModel.SelectDefaultCommand}" />
+            <AppBarButton Icon="Refresh" Label="{StaticResource L862A779C}" Command="{x:Bind ViewModel.ReloadCommand}" />
+            <AppBarButton Icon="SelectAll" Label="{StaticResource LBDDA7682}" Command="{x:Bind ViewModel.SelectAllCommand}" />
+            <AppBarButton Icon="ClearSelection" Label="{StaticResource L3657A98E}" Command="{x:Bind ViewModel.SelectNoneCommand}" />
+            <AppBarButton Icon="Accept" Label="{StaticResource L469631CB}" Command="{x:Bind ViewModel.SelectDefaultCommand}" />
             <AppBarSeparator />
-            <AppBarButton Icon="Find" Label="Анализировать" Command="{x:Bind ViewModel.AnalyzeCommand}" />
-            <AppBarButton Icon="Delete" Label="Очистить" Click="Clean_Click" />
-            <AppBarButton Icon="Cancel" Label="Отмена" Command="{x:Bind ViewModel.CancelCommand}" />
+            <AppBarButton Icon="Find" Label="{StaticResource L0761AD24}" Command="{x:Bind ViewModel.AnalyzeCommand}" />
+            <AppBarButton Icon="Delete" Label="{StaticResource L98B2073E}" Click="Clean_Click" />
+            <AppBarButton Icon="Cancel" Label="{StaticResource L0EC753BE}" Command="{x:Bind ViewModel.CancelCommand}" />
             <CommandBar.Content>
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,12,0">
-                    <TextBox x:Name="SearchBox" Width="240" PlaceholderText="Поиск правил и категорий"
-                             TextChanged="Search_Changed" AutomationProperties.Name="Поиск правил" />
+                    <TextBox x:Name="SearchBox" Width="240" PlaceholderText="{StaticResource L3086AB24}"
+                             TextChanged="Search_Changed" AutomationProperties.Name="{StaticResource L034AF591}" />
                     <TextBlock Text="{x:Bind ViewModel.SelectedRulesCount, Mode=OneWay}" VerticalAlignment="Center"
-                               AutomationProperties.Name="Выбрано правил" />
+                               AutomationProperties.Name="{StaticResource L7A4A26DB}" />
                 </StackPanel>
             </CommandBar.Content>
         </CommandBar>
 
         <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Warning" Margin="0,8,0,8"
-                      Title="Проверьте список вручную"
-                      Message="Удаляются только отмеченные объекты. Правила Winapp2 могут удалять данные программ, поэтому сначала сохраните нужные файлы." />
+                      Title="{StaticResource L72C3A7AB}"
+                      Message="{StaticResource LA64F1942}" />
 
         <!-- Дерево категорий и записей Winapp2 -->
         <Grid Grid.Row="2" ColumnDefinitions="*,*">
@@ -46,7 +46,7 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1" CornerRadius="8">
                 <Grid RowDefinitions="Auto,Auto,*">
-                    <TextBlock Grid.Row="0" Text="Правила Winapp2" FontSize="17" FontWeight="SemiBold"
+                    <TextBlock Grid.Row="0" Text="{StaticResource L5F7EDF23}" FontSize="17" FontWeight="SemiBold"
                                TextWrapping="Wrap" Margin="0,0,0,4" />
                     <TextBlock Grid.Row="1" Text="{x:Bind ViewModel.RulesStatusText, Mode=OneWay}"
                                FontSize="12" Opacity="0.75" TextWrapping="Wrap" Margin="0,0,0,8" />
@@ -63,13 +63,13 @@
                                                 Background="Transparent">
                                             <Button.ContextFlyout>
                                                 <MenuFlyout>
-                                                    <MenuFlyoutItem Text="Выбрать все" Command="{x:Bind SelectAllCommand}" />
-                                                    <MenuFlyoutItem Text="Снять все" Command="{x:Bind SelectNoneCommand}" />
-                                                    <MenuFlyoutItem Text="По умолчанию" Command="{x:Bind SelectDefaultsCommand}" />
+                                                    <MenuFlyoutItem Text="{StaticResource LBDDA7682}" Command="{x:Bind SelectAllCommand}" />
+                                                    <MenuFlyoutItem Text="{StaticResource L3657A98E}" Command="{x:Bind SelectNoneCommand}" />
+                                                    <MenuFlyoutItem Text="{StaticResource L469631CB}" Command="{x:Bind SelectDefaultsCommand}" />
                                                     <MenuFlyoutSeparator />
-                                                    <MenuFlyoutItem Text="Анализировать категорию" Tag="{x:Bind}"
+                                                    <MenuFlyoutItem Text="{StaticResource L7EE60240}" Tag="{x:Bind}"
                                                                     Click="CategoryAnalyze_Click" />
-                                                    <MenuFlyoutItem Text="Очистить категорию" Tag="{x:Bind}"
+                                                    <MenuFlyoutItem Text="{StaticResource L2D3B7E0A}" Tag="{x:Bind}"
                                                                     Click="CategoryClean_Click" />
                                                 </MenuFlyout>
                                             </Button.ContextFlyout>
@@ -94,11 +94,11 @@
                                                     <Grid ColumnDefinitions="3,*,Auto" Padding="0,2,2,2" MinHeight="30">
                                                         <Grid.ContextFlyout>
                                                             <MenuFlyout>
-                                                                <MenuFlyoutItem Text="Анализировать правило" Tag="{x:Bind}"
+                                                                <MenuFlyoutItem Text="{StaticResource LF581B7A2}" Tag="{x:Bind}"
                                                                                 Click="EntryAnalyze_Click" />
-                                                                <MenuFlyoutItem Text="Очистить правило" Tag="{x:Bind}"
+                                                                <MenuFlyoutItem Text="{StaticResource L04A1B8C7}" Tag="{x:Bind}"
                                                                                 Click="EntryClean_Click" />
-                                                                <MenuFlyoutItem Text="Показать исходник правила" Tag="{x:Bind}"
+                                                                <MenuFlyoutItem Text="{StaticResource L6D879A29}" Tag="{x:Bind}"
                                                                                 Click="EntrySource_Click" />
                                                             </MenuFlyout>
                                                         </Grid.ContextFlyout>
@@ -142,15 +142,15 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1" CornerRadius="8">
                 <Grid RowDefinitions="Auto,Auto,*,Auto">
-                    <TextBlock Grid.Row="0" Text="Найденные объекты" FontSize="17" FontWeight="SemiBold"
+                    <TextBlock Grid.Row="0" Text="{StaticResource L9CF3702B}" FontSize="17" FontWeight="SemiBold"
                                TextWrapping="Wrap" Margin="0,0,0,8" />
                     <Grid Grid.Row="1" ColumnDefinitions="36,*,Auto" Margin="8,0,16,0"
                           Padding="0,0,0,6" BorderThickness="0,0,0,1"
                           BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
-                        <Button Grid.Column="1" Content="Путь"
+                        <Button Grid.Column="1" Content="{StaticResource L1B46C650}"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                                 Padding="0" Background="Transparent" BorderThickness="0" />
-                        <Button Grid.Column="2" Content="Размер"
+                        <Button Grid.Column="2" Content="{StaticResource L98713E88}"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Right"
                                 Padding="0" Background="Transparent" BorderThickness="0" />
                     </Grid>
@@ -162,9 +162,9 @@
                                       DoubleTapped="ResultRow_DoubleTapped">
                                     <Grid.ContextFlyout>
                                         <MenuFlyout>
-                                            <MenuFlyoutItem Text="Исключить файл" Tag="{x:Bind Path}"
+                                            <MenuFlyoutItem Text="{StaticResource L8CECFBA0}" Tag="{x:Bind Path}"
                                                             Click="ExcludeFile_Click" />
-                                            <MenuFlyoutItem Text="Исключить папку" Tag="{x:Bind Path}"
+                                            <MenuFlyoutItem Text="{StaticResource L323FEF19}" Tag="{x:Bind Path}"
                                                             Click="ExcludeFolder_Click" />
                                         </MenuFlyout>
                                     </Grid.ContextFlyout>
@@ -199,7 +199,7 @@
                            VerticalAlignment="Center" Opacity="0.8" />
             </StackPanel>
             <TextBlock Grid.Column="1" VerticalAlignment="Center" Opacity="0.8" TextWrapping="Wrap">
-                <Run Text="Выбрано: " /><Run Text="{x:Bind ViewModel.SelectedResultCount, Mode=OneWay}" />
+                <Run Text="{StaticResource L3EF8B742}" /><Run Text="{x:Bind ViewModel.SelectedResultCount, Mode=OneWay}" />
                 <Run Text=" • " /><Run Text="{x:Bind ViewModel.SelectedResultSizeText, Mode=OneWay}" />
             </TextBlock>
         </Grid>

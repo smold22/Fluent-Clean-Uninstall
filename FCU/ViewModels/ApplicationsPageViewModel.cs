@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using BCU.WinUI.Localization;
 using System.Windows.Input;
 using BCU.WinUI.Models;
 using BCU.WinUI.Services;
@@ -14,7 +15,7 @@ public sealed class ApplicationsPageViewModel : ObservableObject
     private readonly AppState _state = App.State;
     private List<InstalledApp> _allApps = [];
     private string _searchText = "";
-    private string _statusText = "Нажмите «Обновить», чтобы загрузить список программ.";
+    private string _statusText = Loc.Get("L1F754496");
     private string _sortColumn = "Name";
     private bool _descending;
     private bool _isBusy;
@@ -76,8 +77,8 @@ public sealed class ApplicationsPageViewModel : ObservableObject
         {
             long bytes = Apps.Where(a => a.IsSelected).Sum(a => a.EstimatedSizeBytes);
             return bytes <= 0 ? "—" : bytes >= 1024L * 1024 * 1024
-                ? $"{bytes / (1024.0 * 1024 * 1024):F2} ГБ"
-                : $"{bytes / (1024.0 * 1024):F1} МБ";
+                ? Loc.Format("LACA07FFB", bytes / (1024.0 * 1024 * 1024))
+                : Loc.Format("L63976663", bytes / (1024.0 * 1024));
         }
     }
 
@@ -98,7 +99,7 @@ public sealed class ApplicationsPageViewModel : ObservableObject
     {
         if (IsBusy) return;
         IsBusy = true;
-        StatusText = "Загрузка списка программ…";
+        StatusText = Loc.Get("L30852392");
 
         var settings = _state.Settings.Current;
         var progress = new Progress<LoadProgress>(p =>
@@ -117,11 +118,11 @@ public sealed class ApplicationsPageViewModel : ObservableObject
             foreach (var app in _allApps) app.Comment = NotesService.Get(app.Id);
             _state.Apps = _allApps;
             ApplyFilter();
-            StatusText = $"Загружено программ: {_allApps.Count}";
+            StatusText = Loc.Format("L5B778BBB", _allApps.Count);
         }
         catch (Exception ex)
         {
-            StatusText = $"Ошибка чтения списка: {ex.Message}";
+            StatusText = Loc.Format("L47C2280B", ex.Message);
         }
         finally
         {
@@ -142,14 +143,14 @@ public sealed class ApplicationsPageViewModel : ObservableObject
             await gate.WaitAsync();
             try
             {
-                log?.Report($"Удаление {app.Name} ({i + 1}/{selected.Count})…");
+                log?.Report(Loc.Format("LE5F99E37", app.Name, i + 1, selected.Count));
                 results[i] = await _uninstaller.UninstallAsync(app, silent);
                 log?.Report($"{app.Name}: {results[i].Message}");
             }
             catch (Exception ex)
             {
                 results[i] = new UninstallResult(false, -1, ex.Message);
-                log?.Report($"{app.Name}: ошибка — {ex.Message}");
+                log?.Report(Loc.Format("LBBCF6BA7", app.Name, ex.Message));
             }
             finally
             {
@@ -170,7 +171,7 @@ public sealed class ApplicationsPageViewModel : ObservableObject
         }
 
         _state.Apps = _allApps;
-        StatusText = $"Удаление завершено. Успешно: {removed}, ошибок: {selected.Count - removed}";
+        StatusText = Loc.Format("LA1008404", removed, selected.Count - removed);
         NotifySelection();
         return results.ToList();
     }
@@ -216,7 +217,7 @@ public sealed class ApplicationsPageViewModel : ObservableObject
         Apps.Clear();
         foreach (var app in filtered) Apps.Add(app);
         NotifySelection();
-        StatusText = $"Показано: {Apps.Count} из {_allApps.Count} • Выбрано: {SelectedCount} • {SelectedSizeText}";
+        StatusText = Loc.Format("LB7BDCB06", Apps.Count, _allApps.Count, SelectedCount, SelectedSizeText);
     }
 
     private void SetSelection(bool selected)

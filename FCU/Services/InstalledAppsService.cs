@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using BCU.WinUI.Localization;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Security;
@@ -33,13 +34,13 @@ public sealed class InstalledAppsService
         CancellationToken cancellationToken = default)
     {
         var result = new List<InstalledApp>();
-        progress?.Report(new LoadProgress("Чтение реестра…", 10));
+        progress?.Report(new LoadProgress(Loc.Get("L6E3E5ED2"), 10));
         var registryApps = await Task.Run(() => ReadRegistry(includeSystemComponents, measureFolders, cancellationToken), cancellationToken);
         result.AddRange(registryApps);
 
         if (includeStoreApps)
         {
-            progress?.Report(new LoadProgress("Поиск приложений Microsoft Store…", 65));
+            progress?.Report(new LoadProgress(Loc.Get("L018C396F"), 65));
             try
             {
                 result.AddRange(await ReadStoreAppsAsync(cancellationToken));
@@ -50,9 +51,9 @@ public sealed class InstalledAppsService
             }
         }
 
-        progress?.Report(new LoadProgress("Сортировка списка…", 95));
+        progress?.Report(new LoadProgress(Loc.Get("L561E5EA4"), 95));
         result.Sort((a, b) => string.CompareOrdinal(a.Name, b.Name));
-        progress?.Report(new LoadProgress("Готово", 100));
+        progress?.Report(new LoadProgress(Loc.Get("L398C7D4F"), 100));
         return result;
     }
 
@@ -228,7 +229,7 @@ public sealed class InstalledAppsService
         if (name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
             name = name[prefix.Length..];
 
-        return name.Length > 0 ? name : "Неизвестное приложение";
+        return name.Length > 0 ? name : Loc.Get("LAF084217");
     }
 
     /// <summary>

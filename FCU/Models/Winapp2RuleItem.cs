@@ -21,7 +21,7 @@ public sealed partial class Winapp2RuleItem : ObservableObject
     public string Category { get; }
     public string Warning => Entry.Warning ?? "";
     public string RuleDetails =>
-        $"Файловых правил: {Entry.FileKeys.Count} • правил реестра: {Entry.RegKeys.Count}";
+        Loc.Format("L44F085A0", Entry.FileKeys.Count, Entry.RegKeys.Count);
 
     private bool _isSelected;
     public bool IsSelected

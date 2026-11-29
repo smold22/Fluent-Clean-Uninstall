@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using BCU.WinUI.Localization;
 using System.Windows.Input;
 using BCU.WinUI.Integration.Winapp2.Models;
 using BCU.WinUI.Integration.Winapp2.Services;
@@ -22,8 +23,8 @@ public sealed class CleanerPageViewModel : ObservableObject
     private readonly List<Winapp2Analysis> _analyses = [];
     private CancellationTokenSource? _cts;
 
-    private string _statusText = "Правила ещё не загружены.";
-    private string _rulesStatusText = "Правила ещё не загружены.";
+    private string _statusText = Loc.Get("LA9300FBC");
+    private string _rulesStatusText = Loc.Get("LA9300FBC");
     private string _cleanResultMessage = "";
     private string _searchText = "";
     private CleanerEntryItem? _currentEntry;
@@ -130,9 +131,9 @@ public sealed class CleanerPageViewModel : ObservableObject
     }
 
     public string CurrentEntryDetails => CurrentEntry is null
-        ? "Отметьте правило в дереве, чтобы увидеть его описание."
+        ? Loc.Get("L29D8701C")
         : $"{CurrentEntry.Name}\n{CurrentEntry.Details}\n" +
-          (CurrentEntry.HasWarning ? $"Предупреждение: {CurrentEntry.Warning}" : "Предупреждений нет.");
+          (CurrentEntry.HasWarning ? Loc.Format("LB3C012BE", CurrentEntry.Warning) : Loc.Get("LF080D280"));
 
     public async Task LoadAsync(bool forceReload = false)
     {
@@ -148,7 +149,7 @@ public sealed class CleanerPageViewModel : ObservableObject
         }
 
         IsBusy = true;
-        StatusText = "Загрузка правил…";
+        StatusText = Loc.Get("LF2F13719");
         var progress = NewProgress();
         try
         {
@@ -172,15 +173,15 @@ public sealed class CleanerPageViewModel : ObservableObject
 
             ApplyFilter();
             UpdateRulesStatus();
-            StatusText = $"Правила загружены: {_service.TotalRules} в базе, применимо: {_allEntries.Count}. Выберите правила и нажмите «Анализировать».";
+            StatusText = Loc.Format("LC8CB8B45", _service.TotalRules, _allEntries.Count);
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Загрузка отменена.";
+            StatusText = Loc.Get("L48DC864E");
         }
         catch (Exception ex)
         {
-            StatusText = $"Ошибка загрузки правил: {ex.Message}";
+            StatusText = Loc.Format("LBB0A20A1", ex.Message);
         }
         finally
         {
@@ -231,7 +232,7 @@ public sealed class CleanerPageViewModel : ObservableObject
         if (IsBusy) return;
         if (targets.Count == 0)
         {
-            StatusText = "Выберите хотя бы одно правило в дереве.";
+            StatusText = Loc.Get("L1B70D8DD");
             return;
         }
 
@@ -274,15 +275,15 @@ public sealed class CleanerPageViewModel : ObservableObject
 
             OnPropertyChanged(nameof(HasResults));
             NotifyResults();
-            StatusText = $"Найдено объектов: {Results.Count} • Выбрано: {SelectedResultCount} • {SelectedResultSizeText}";
+            StatusText = Loc.Format("L2BEA1A92", Results.Count, SelectedResultCount, SelectedResultSizeText);
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Анализ отменён.";
+            StatusText = Loc.Get("LFD57A794");
         }
         catch (Exception ex)
         {
-            StatusText = $"Ошибка анализа: {ex.Message}";
+            StatusText = Loc.Format("L8AD2E088", ex.Message);
         }
         finally
         {
@@ -298,7 +299,7 @@ public sealed class CleanerPageViewModel : ObservableObject
         if (IsBusy) return;
         if (Results.Count == 0)
         {
-            StatusText = "Сначала выполните анализ.";
+            StatusText = Loc.Get("LD8B49B81");
             return;
         }
 
@@ -318,7 +319,7 @@ public sealed class CleanerPageViewModel : ObservableObject
 
         if (scans.All(x => x.FilesToDelete.Count == 0 && x.RegistryToDelete.Count == 0))
         {
-            StatusText = "Отметьте объекты для удаления.";
+            StatusText = Loc.Get("LFCF259F3");
             return;
         }
 
@@ -351,18 +352,18 @@ public sealed class CleanerPageViewModel : ObservableObject
                 }
             }
 
-            StatusText = $"Удалено: {result.Deleted} • Освобождено: {SizeFormatter.Format(result.Bytes)} • Ошибок: {result.Errors.Count}";
+            StatusText = Loc.Format("L7D10689F", result.Deleted, SizeFormatter.Format(result.Bytes), result.Errors.Count);
             CleanResultMessage = result.Errors.Count == 0
-                ? $"Удалено объектов: {result.Deleted}. Освобождено: {SizeFormatter.Format(result.Bytes)}."
-                : $"Удалено: {result.Deleted}. Ошибок: {result.Errors.Count}.\n" + string.Join("\n", result.Errors.Take(5));
+                ? Loc.Format("LD563DD98", result.Deleted, SizeFormatter.Format(result.Bytes))
+                : Loc.Format("L7CE607B5", result.Deleted, result.Errors.Count) + string.Join("\n", result.Errors.Take(5));
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Очистка отменена.";
+            StatusText = Loc.Get("L1FD63A33");
         }
         catch (Exception ex)
         {
-            CleanResultMessage = $"Ошибка очистки: {ex.Message}";
+            CleanResultMessage = Loc.Format("L667D3661", ex.Message);
             StatusText = CleanResultMessage;
         }
         finally
@@ -404,7 +405,7 @@ public sealed class CleanerPageViewModel : ObservableObject
             settings.Winapp2GlobalExclusions.Add(rule);
         settings.Winapp2GlobalExclusionsEnabled = true;
         _state.SaveSettings();
-        StatusText = $"Исключено: {rule}";
+        StatusText = Loc.Format("L4789F4E0", rule);
     }
 
     public void NotifyResults()
@@ -451,6 +452,6 @@ public sealed class CleanerPageViewModel : ObservableObject
     private void UpdateRulesStatus()
     {
         if (_service.TotalRules == 0) return;
-        RulesStatusText = $"Правил в базе: {_service.TotalRules} • применимо: {_allEntries.Count} • выбрано: {SelectedRulesCount}";
+        RulesStatusText = Loc.Format("L01665E44", _service.TotalRules, _allEntries.Count, SelectedRulesCount);
     }
 }
