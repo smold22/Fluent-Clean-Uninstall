@@ -9,8 +9,8 @@
             <TextBlock Text="FCU • порт интерфейса на WinUI 3 • русская сборка" Opacity="0.75" />
             <TextBlock x:Name="VersionText" Opacity="0.75" />
             <TextBlock TextWrapping="Wrap" Text="Утилита для массового удаления программ. Показывает список установленного ПО, позволяет искать, сортировать, просматривать свойства, запускать собственные деинсталляторы, находить остатки и управлять автозагрузкой." />
-            <HyperlinkButton Content="https://github.com/smold22/FluentCleaner"
-                             NavigateUri="https://github.com/smold22/FluentCleaner" Padding="0" />
+            <HyperlinkButton Content="https://github.com/smold22/Fluent-Clean-Uninstall"
+                             NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall" Padding="0" />
 
             <Border Padding="16" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
@@ -38,8 +38,8 @@
                     <TextBlock Text="Winapp2.ini — оригинальная работа проекта Winapp2, лицензия CC BY-SA 4.0. Текст атрибуции находится в Resources\Winapp2-LICENSE.txt." TextWrapping="Wrap" Opacity="0.8" />
                     <HyperlinkButton Content="https://github.com/MoscaDotTo/Winapp2"
                                      NavigateUri="https://github.com/MoscaDotTo/Winapp2" />
-                    <HyperlinkButton Content="https://github.com/smold22/FluentCleaner"
-                                     NavigateUri="https://github.com/smold22/FluentCleaner" />
+                    <HyperlinkButton Content="https://github.com/smold22/Fluent-Clean-Uninstall"
+                                     NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall" />
                     <TextBlock Text="Иконка приложения от naderi (из Fluent Cleaner)." TextWrapping="Wrap" Opacity="0.8" />
                     <HyperlinkButton Content="https://github.com/naderi"
                                      NavigateUri="https://github.com/naderi" />
@@ -50,16 +50,21 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
                 <StackPanel Spacing="8">
                     <TextBlock Text="Обновление программы" FontWeight="SemiBold" />
-                    <TextBlock Text="Проверяет последний выпуск в этом репозитории. Обновление — скачивание портативной сборки; установка не требуется."
+                    <TextBlock Text="Проверяет последний выпуск в этом репозитории. Обновление скачивается exe-установщиком: после загрузки программа закроется и установка начнётся автоматически."
                                TextWrapping="Wrap" Opacity="0.8" />
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button x:Name="CheckUpdateButton" Content="Проверить обновления" Click="CheckUpdate_Click" />
+                        <Button x:Name="InstallUpdateButton" Content="Скачать и установить" Click="InstallUpdate_Click"
+                                Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" />
                         <HyperlinkButton Content="Все выпуски"
-                                         NavigateUri="https://github.com/smold22/FluentCleaner/releases" />
+                                         NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall/releases" />
                     </StackPanel>
                     <TextBlock x:Name="UpdateStatusText" TextWrapping="Wrap" Opacity="0.8" />
-                    <HyperlinkButton x:Name="ReleaseLink" Content="Открыть выпуск" Visibility="Collapsed" />
-                    <HyperlinkButton x:Name="DownloadLink" Content="Скачать сборку" Visibility="Collapsed" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <HyperlinkButton x:Name="ReleaseLink" Content="Открыть выпуск" Visibility="Collapsed" />
+                        <HyperlinkButton x:Name="SetupLink" Content="Скачать установщик" Visibility="Collapsed" />
+                        <HyperlinkButton x:Name="DownloadLink" Content="Скачать архив" Visibility="Collapsed" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

@@ -39,7 +39,7 @@
                 <StackPanel Spacing="8">
                     <TextBlock Text="Репозиторий программы" FontWeight="SemiBold" />
                     <TextBlock Text="Fluent Clean &amp;&amp; Uninstall — порт интерфейса на WinUI 3. Основа: Bulk Crap Uninstaller (Klocman)." TextWrapping="Wrap" Opacity="0.8" />
-                    <HyperlinkButton Content="Открыть страницу проекта" NavigateUri="https://github.com/smold22/FluentCleaner" />
+                    <HyperlinkButton Content="Открыть страницу проекта" NavigateUri="https://github.com/smold22/Fluent-Clean-Uninstall" />
                 </StackPanel>
             </Border>
 

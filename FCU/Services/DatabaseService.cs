@@ -9,7 +9,7 @@ namespace BCU.WinUI.Services;
 /// </summary>
 public sealed class DatabaseService
 {
-    public const string Winapp2Url = "https://raw.githubusercontent.com/smold22/FluentCleaner/main/FCU/Resources/Winapp2.ini";
+    public const string Winapp2Url = "https://raw.githubusercontent.com/smold22/Fluent-Clean-Uninstall/main/FCU/Resources/Winapp2.ini";
     public const string Winapp3Url = "https://raw.githubusercontent.com/MoscaDotTo/Winapp2/master/Winapp3/Winapp3.ini";
 
     private static readonly string ConfigDir = Path.Combine(

@@ -2,7 +2,7 @@
 
 **Fluent Clean & Uninstall** (сокращённо **FCU**) — русскоязычная утилита для удаления программ и очистки Windows с интерфейсом WinUI 3. Это порт рабочей логики [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller) и очистки по правилам FluentCleaner — без AI, без LLM-ключей и без генерации правил.
 
-С этого выпуска репозиторий `smold22/FluentCleaner` полностью переведён на FCU: старые проекты FluentCleaner, Classic и Core удалены из исходников, история Git сохранена.
+Репозиторий переименован в `smold22/Fluent-Clean-Uninstall` и полностью переведён на FCU: старые проекты FluentCleaner, Classic и Core удалены из исходников, история Git сохранена.
 
 ## Что умеет
 
@@ -19,11 +19,12 @@
 
 ## Установка
 
-Приложение портативное — установка не требуется.
+Основной способ — установщик. Приложение также можно использовать портативно.
 
-1. Скачайте `FCU-v1.0.0-win-x64.zip` из [последнего релиза](https://github.com/smold22/FluentCleaner/releases/latest).
-2. Распакуйте архив в любую папку.
-3. Запустите `FCU.exe`. При желании создайте ярлык с именем `FCU`.
+1. Скачайте `FCU-Setup-v1.1.0.exe` из [последнего релиза](https://github.com/smold22/Fluent-Clean-Uninstall/releases/latest) и запустите его. Установка выполняется в `%LOCALAPPDATA%\Programs\FCU`, ярлык называется `FCU`.
+2. Портативный вариант: `FCU-v1.1.0-win-x64.zip` — распакуйте архив и запустите `FCU.exe`.
+
+**Обновление:** в разделе «О программе» нажмите «Проверить обновления». Если доступна новая версия, появится кнопка «Скачать и установить» — FCU скачает exe-установщик, закроется и запустит установку автоматически.
 
 **Требования:** Windows 10 версии 19041 или новее, x64. Если WinUI 3 не запускается, однократно установите [среду выполнения Windows App SDK 2.0.1](https://aka.ms/windowsappsdk/2.0/2.0.1/windowsappruntimeinstall-x64.exe).
 
@@ -31,15 +32,16 @@
 
 ## Сборка из исходников
 
-Нужен .NET SDK 10.0 с Windows-нагрузкой (WinUI 3):
+Нужны .NET SDK 10.0 с Windows-нагрузкой (WinUI 3) и Inno Setup 6:
 
 ```powershell
 dotnet restore FCU/FCU.csproj -p:Platform=x64
 dotnet build FCU/FCU.csproj --configuration Release -p:Platform=x64
 dotnet publish FCU/FCU.csproj --configuration Release -p:Platform=x64 -r win-x64 --self-contained false -o publish
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\FCU.iss
 ```
 
-Готовое приложение появится в `publish`. Архив релиза содержит именно содержимое этой папки.
+Портативная сборка появится в `publish`, установщик — в `installer\output\FCU-Setup-v1.1.0.exe`.
 
 ## Лицензии и благодарности
 
