@@ -97,6 +97,21 @@ public sealed partial class CookieSettingsView : UserControl
         RefreshLists();
     }
 
+    private void AddGoogle_Click(object sender, RoutedEventArgs e) => AddPreset(CookiePresets.GoogleDomains);
+
+    private void AddYandex_Click(object sender, RoutedEventArgs e) => AddPreset(CookiePresets.YandexDomains);
+
+    private void AddPreset(IEnumerable<string> domains)
+    {
+        var added = 0;
+        foreach (var domain in domains.Select(CookieService.NormalizeDomain))
+            if (domain.Length > 0 && _kept.Add(domain)) added++;
+
+        SaveKeepList();
+        RefreshLists();
+        StatusText.Text = Loc.Format("L853EC131", added);
+    }
+
     private async void Delete_Click(object sender, RoutedEventArgs e)
     {
         var domains = AvailableList.SelectedItems.Cast<string>().ToArray();
