@@ -29,8 +29,8 @@
 
 Основной способ — установщик. Приложение также можно использовать портативно.
 
-1. Скачайте `FCU-Setup-v1.3.0.exe` из [последнего релиза](https://github.com/smold22/Fluent-Clean-Uninstall/releases/latest) и запустите его. Установка выполняется в `%LOCALAPPDATA%\Programs\FCU`, ярлык называется `FCU`.
-2. Портативный вариант: `FCU-v1.3.0-win-x64.zip` — распакуйте архив и запустите `FCU.exe`.
+1. Скачайте `FCU-Setup-v1.4.0.exe` из [последнего релиза](https://github.com/smold22/Fluent-Clean-Uninstall/releases/latest) и запустите его. Установка выполняется в `%LOCALAPPDATA%\Programs\FCU`, ярлык называется `FCU`.
+2. Портативный вариант: `FCU-v1.4.0-win-x64.zip` — распакуйте архив и запустите `FCU.exe`.
 
 **Обновление:** в разделе «О программе» нажмите «Проверить обновления». Если доступна новая версия, появится кнопка «Скачать и установить» — FCU скачает exe-установщик, закроется и запустит установку автоматически.
 
@@ -49,7 +49,7 @@ dotnet publish FCU/FCU.csproj --configuration Release -p:Platform=x64 -r win-x64
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\FCU.iss
 ```
 
-Портативная сборка появится в `publish`, установщик — в `installer\output\FCU-Setup-v1.3.0.exe`.
+Портативная сборка появится в `publish`, установщик — в `installer\output\FCU-Setup-v1.4.0.exe`.
 
 ## Лицензии и благодарности
 
