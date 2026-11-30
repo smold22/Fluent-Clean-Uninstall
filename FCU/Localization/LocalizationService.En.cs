@@ -10,7 +10,7 @@ public static partial class LocalizationService
         ["L63781204"] = "32-bit",
         ["L1497D966"] = "64-bit",
         ["L45D5F0C7"] = "Bulk Crap Uninstaller — Klocman and contributors (Apache-2.0).",
-        ["LCB2AFFE3"] = "FCU • WinUI 3 interface port • Russian build",
+        ["LCB2AFFE3"] = "FCU • WinUI 3 interface port",
         ["L5C4EA51D"] = "Fluent Clean && Uninstall — WinUI 3 interface port. Based on Bulk Crap Uninstaller (Klocman).",
         ["LE29E31B3"] = "WinUI 3 interface",
         ["L3E425648"] = "Winapp2.ini — CC BY-SA 4.0 with attribution to the MoscaDotTo/Winapp2 project. The bundled copy is not modified: downloaded databases are stored separately.",
