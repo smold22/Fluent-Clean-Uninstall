@@ -50,7 +50,6 @@
             </ListView.ItemTemplate>
         </ListView>
 
-        <CheckBox x:Name="BackupToggle" Content="{StaticResource L2306DC48}" IsChecked="True" />
         <TextBlock x:Name="StatusText" TextWrapping="Wrap" Opacity="0.8" />
     </StackPanel>
 </ContentDialog>

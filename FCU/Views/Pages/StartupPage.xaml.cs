@@ -21,6 +21,7 @@ public sealed partial class StartupPage : Page
     public StartupPage()
     {
         InitializeComponent();
+        HintService.Bind(StartupHint, "startup.hint");
         Loaded += (_, _) => Refresh();
     }
 

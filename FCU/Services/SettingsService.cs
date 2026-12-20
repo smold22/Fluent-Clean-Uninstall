@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using BCU.WinUI.Localization;
 using System.Text.Json.Serialization;
 
@@ -35,10 +35,10 @@ public sealed class AppSettings
     public List<string> Winapp2GlobalExclusions { get; set; } = [];
     public List<Winapp2HistoryRecord> Winapp2History { get; set; } = [];
 
-    // Cookies: домены, которые сохраняются при очистке файлов cookie.
+    // Cookies: домены, чьи cookie нужно сохранять при очистке.
     public List<string> CookieDomainsToKeep { get; set; } = [];
 
-    // Задачи после очистки, история и планировщик (без AI).
+    // Задача после очистки, которую выполняет пользователь (в т.ч. AI).
     public bool PostCleanEnabled { get; set; }
     public List<string> PostCleanCommands { get; set; } = [];
     public bool CleanHistoryEnabled { get; set; } = true;
@@ -46,7 +46,10 @@ public sealed class AppSettings
     public TimeSpan ModernSchedulerTime { get; set; } = new(3, 0, 0);
     public bool ModernSchedulerShutdownAfter { get; set; }
 
-    // Неизвестные ключи сохраняются при импорте — совместимость с будущими версиями.
+    // Закрытые пользователем подсказки (InfoBar), чтобы не показывать их снова.
+    public List<string> DismissedHints { get; set; } = [];
+
+    // Неизвестные поля для совместимости при чтении старых/будущих настроек.
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Extra { get; set; }
 }
@@ -124,3 +127,4 @@ public sealed class SettingsService
         Save();
     }
 }
+

@@ -85,30 +85,8 @@ public sealed partial class LeftoversAfterUninstallDialog : ContentDialog
 
         try
         {
-            string? backupPath = null;
-            if (BackupToggle.IsChecked == true)
-            {
-                var directory = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                    "FCU", "Backups");
-                Directory.CreateDirectory(directory);
-                backupPath = Path.Combine(directory, Loc.Format("L6008D83D", DateTime.Now));
-
-                StatusText.Text = Loc.Get("LB09CAC4B");
-                var backup = await _service.BackupAsync(selected, backupPath);
-                if (backup.Errors.Count > 0)
-                {
-                    args.Cancel = true;
-                    ResultMessage = Loc.Get("L124ABBE9") +
-                                    string.Join("\n", backup.Errors.Take(3));
-                    StatusText.Text = ResultMessage;
-                    return;
-                }
-            }
-
             var result = await _service.CleanAsync(selected);
             var lines = new List<string> { Loc.Format("LCEB63DE2", result.Deleted) };
-            if (backupPath is not null) lines.Add(Loc.Format("L8C17F308", backupPath));
             if (result.Errors.Count > 0)
                 lines.Add(Loc.Format("LB7CB529E", result.Errors.Count) + string.Join("\n", result.Errors.Take(3)));
             ResultMessage = string.Join("\n", lines);

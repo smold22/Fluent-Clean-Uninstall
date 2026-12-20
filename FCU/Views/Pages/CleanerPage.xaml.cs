@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using BCU.WinUI.Localization;
 using BCU.WinUI.Models;
+using BCU.WinUI.Services;
 using BCU.WinUI.ViewModels;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
@@ -28,6 +29,7 @@ public sealed partial class CleanerPage : Page
     {
         ViewModel = new CleanerPageViewModel();
         InitializeComponent();
+        HintService.Bind(CleanerHint, "cleaner.hint");
         Loaded += CleanerPage_Loaded;
     }
 

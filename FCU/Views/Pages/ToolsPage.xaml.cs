@@ -15,6 +15,7 @@ public sealed partial class ToolsPage : Page
     public ToolsPage()
     {
         InitializeComponent();
+        HintService.Bind(ToolsHint, "tools.hint");
     }
 
     private async void ExportJson_Click(object sender, RoutedEventArgs e) =>

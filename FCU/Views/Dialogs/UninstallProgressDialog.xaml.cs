@@ -27,11 +27,13 @@ public sealed partial class UninstallProgressDialog : ContentDialog
         return await work(progress);
     }
 
-    /// <summary>Marks the work as finished and allows the user to close the dialog.</summary>
-    public void Complete()
+    /// <summary>Marks the work as finished. On success the dialog closes automatically; on errors it stays open so the log can be read.</summary>
+    public void Complete(bool hasFailures)
     {
         Bar.IsIndeterminate = false;
         Bar.Value = 100;
         IsPrimaryButtonEnabled = true;
+        if (!hasFailures)
+            Hide();
     }
 }

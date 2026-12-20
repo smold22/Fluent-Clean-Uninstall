@@ -33,7 +33,7 @@
             </CommandBar.Content>
         </CommandBar>
 
-        <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Informational" Margin="0,8,0,0"
+        <muxc:InfoBar x:Name="StartupHint" Grid.Row="1" IsOpen="True" Severity="Informational" IsClosable="True" Margin="0,8,0,0"
                       Title="{StaticResource LC4BCB9DE}"
                       Message="{StaticResource L2440573F}" />
 

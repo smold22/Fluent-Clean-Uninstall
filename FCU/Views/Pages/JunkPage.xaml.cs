@@ -20,6 +20,7 @@ public sealed partial class JunkPage : Page
     {
         ViewModel = new JunkPageViewModel();
         InitializeComponent();
+        HintService.Bind(JunkHint, "junk.hint");
     }
 
     private void Selection_Changed(object sender, RoutedEventArgs e)

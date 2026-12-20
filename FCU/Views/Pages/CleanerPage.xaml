@@ -36,7 +36,7 @@
             </CommandBar.Content>
         </CommandBar>
 
-        <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Warning" Margin="0,8,0,8"
+        <muxc:InfoBar x:Name="CleanerHint" Grid.Row="1" IsOpen="True" Severity="Warning" IsClosable="True" Margin="0,8,0,8"
                       Title="{StaticResource L72C3A7AB}"
                       Message="{StaticResource LA64F1942}" />
 

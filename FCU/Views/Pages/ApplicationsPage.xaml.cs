@@ -1,4 +1,4 @@
-using BCU.WinUI.Models;
+﻿using BCU.WinUI.Models;
 using BCU.WinUI.Localization;
 using BCU.WinUI.Services;
 using BCU.WinUI.ViewModels;
@@ -21,6 +21,7 @@ public sealed partial class ApplicationsPage : Page
     {
         ViewModel = new ApplicationsPageViewModel();
         InitializeComponent();
+        HintService.Bind(DetailsHint, "applications.detailsHint");
         Loaded += async (_, _) => await ViewModel.LoadAsync();
     }
 
@@ -61,29 +62,38 @@ public sealed partial class ApplicationsPage : Page
 
         var progress = new UninstallProgressDialog { XamlRoot = XamlRoot };
         var showing = progress.ShowAsync();
-        List<UninstallResult> results;
+        List<UninstallResult> results = [];
         try
         {
             results = await progress.RunAsync(report => ViewModel.UninstallSelectedAsync(report));
         }
         finally
         {
-            progress.Complete();
-            // The dialog closes by itself so the leftover scan can start immediately.
-            await Task.Delay(700);
-            try { progress.Hide(); } catch { /* already closed by the user */ }
+            var hasFailures = results.Count > 0 && results.Any(r => !r.Success);
+            progress.Complete(hasFailures);
+            // При ошибках оставляем окно открытым, чтобы пользователь мог прочитать журнал.
+            if (!hasFailures)
+            {
+                await Task.Delay(700);
+                try { progress.Hide(); } catch { /* already closed by the user */ }
+            }
         }
         await showing;
 
         if (App.State.Settings.Current.SearchLeftoversAfterUninstall)
             await OfferLeftoverCleanupAsync(results, targets);
 
-        // Report errors only after the leftover dialog: a modal message here would
-        // block the automatic post-uninstall scan until the user dismisses it.
+        // Сообщаем об ошибках после диалога остатков: модальное окно здесь
+        // заблокировало бы автоматический поиск остатков до закрытия пользователем.
         var failures = results.Count(r => !r.Success);
         if (failures > 0)
-            await ShowMessage(Loc.Get("L8290129F"),
-                Loc.Format("LF2F49E0F", failures), Loc.Get("LF127F2A1"));
+        {
+            var details = string.Join("\n", results.Where(r => !r.Success).Select(r => r.Message).Distinct().Take(5));
+            var message = Loc.Format("LF2F49E0F", failures);
+            if (!string.IsNullOrWhiteSpace(details))
+                message += "\n\n" + details;
+            await ShowMessage(Loc.Get("L8290129F"), message, Loc.Get("LF127F2A1"));
+        }
     }
 
     private async Task OfferLeftoverCleanupAsync(
@@ -215,3 +225,5 @@ public sealed partial class ApplicationsPage : Page
         await dialog.ShowAsync();
     }
 }
+
+

@@ -29,7 +29,7 @@
             </CommandBar.Content>
         </CommandBar>
 
-        <muxc:InfoBar Grid.Row="1" IsOpen="True" Severity="Warning" Margin="0,8,0,0"
+        <muxc:InfoBar x:Name="JunkHint" Grid.Row="1" IsOpen="True" Severity="Warning" IsClosable="True" Margin="0,8,0,0"
                       Title="{StaticResource L5F5F867E}"
                       Message="{StaticResource L9B49C9E0}" />
 

@@ -11,7 +11,7 @@
             <TextBlock Text="{StaticResource L8DD0FDCC}"
                        Opacity="0.75" TextWrapping="Wrap" />
 
-            <muxc:InfoBar IsOpen="True" Severity="Informational"
+            <muxc:InfoBar x:Name="ToolsHint" IsOpen="True" Severity="Informational" IsClosable="True"
                           Message="{StaticResource L5C12FD00}" />
 
             <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">

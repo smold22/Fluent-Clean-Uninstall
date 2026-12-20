@@ -120,21 +120,21 @@
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                     BorderThickness="1" CornerRadius="8">
-                <ScrollViewer>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0">
                     <StackPanel Spacing="10">
                         <TextBlock Text="{StaticResource L99BF044D}" FontSize="18" FontWeight="SemiBold" />
                         <TextBlock Text="{x:Bind ViewModel.CurrentApp.Name, Mode=OneWay}"
                                    FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
-                        <muxc:InfoBar x:Name="DetailsHint" IsOpen="True" Severity="Informational"
+                        <muxc:InfoBar x:Name="DetailsHint" IsOpen="True" Severity="Informational" IsClosable="True"
                                       Message="{StaticResource LAB5E0580}"
                                       Visibility="{x:Bind ViewModel.HasCurrentApp, Converter={StaticResource InverseBoolToVisibility}, Mode=OneWay}" />
-                        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" >
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="8" RowSpacing="6">
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="{StaticResource L29CFFB6B}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.Publisher, Mode=OneWay}" TextWrapping="Wrap" />
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="{StaticResource LEB707B0C}" FontWeight="SemiBold" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.Version, Mode=OneWay}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.Version, Mode=OneWay}" TextWrapping="Wrap" />
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="{StaticResource L60926E76}" FontWeight="SemiBold" />
-                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.InstallDate, Mode=OneWay}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.InstallDate, Mode=OneWay}" TextWrapping="Wrap" />
                             <TextBlock Grid.Row="3" Grid.Column="0" Text="{StaticResource LF6525808}" FontWeight="SemiBold" />
                             <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.CurrentApp.SizeText, Mode=OneWay}" />
                             <TextBlock Grid.Row="4" Grid.Column="0" Text="{StaticResource LC0F6A8A2}" FontWeight="SemiBold" />
